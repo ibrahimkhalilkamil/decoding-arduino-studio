@@ -28508,6 +28508,12 @@ async function exLoad() {
   try {
     EXM.s = await exApi('status');
     EXM.off = false;
+    // رابط الصف ‎?class=رمز‎ يضم الطالب وحده بعد الدخول
+    const c = new URLSearchParams(location.search).get('class');
+    if (c && c != EXM.cls && EXM.s.user && !EXM.s.mfa && !EXM.s.change && !EXM.s.owner && !EXM.s.classes.length) {
+      EXM.cls = c;
+      EXM.s = await exApi('class', { code: c }).catch(() => EXM.s);
+    }
   } catch (e) {
     EXM.s = null;
     EXM.off = true;
@@ -28532,16 +28538,14 @@ function exSide() {
     s.full
       ? ''
       : `<label>اسمك الكامل كما يظهر في الشهادة<input class="fld" id="xf" maxlength="60" autocomplete="name" placeholder="مثال: علي حسن محمد"></label>`
-  }${s.owner ? '' : s.classes.length ? `<p class="xsm">صفك: ${s.classes.map(esc).join('، ')}</p>` : `<details class="xow"><summary>عندي رمز صف</summary><div class="xrw"><input class="fld" id="xcc" dir="ltr" autocomplete="off" maxlength="20" placeholder="رمز الصف" aria-label="رمز الصف"><button class="b2" id="xcj">انضم</button></div></details>`}${!s.owner && !s.cert && won == 5 && s.needid && !s.ident ? '<p class="xap">اجتزت المستويات كلها. تصدر الشهادة بعد أن يؤكد أستاذك هويتك.</p>' : ''}${s.cert?.void ? `<p class="xap">${s.cert.held ? 'شهادتك معلّقة، لأن نتيجة أحد المستويات قيد المراجعة. ترجع وحدها إذا ثبت نجاحك.' : 'شهادتك ملغاة. راجع أستاذك.'}</p>` : s.cert ? `<button class="b1" id="xct">${exI('star')}افتح شهادتي</button>` : ''}${s.last?.labs?.length ? '<button class="b2" id="xlr">آخر نتيجة</button>' : ''}<p id="xer" class="xer" role="alert" hidden></p>${
+  }${s.owner ? '' : s.classes.length ? `<p class="xsm">صفك: ${s.classes.map(esc).join('، ')}</p>` : ''}${!s.owner && !s.cert && won == 5 && s.needid && !s.ident ? '<p class="xap">اجتزت المستويات كلها. تصدر الشهادة بعد أن يؤكد أستاذك هويتك.</p>' : ''}${s.cert?.void ? `<p class="xap">${s.cert.held ? 'شهادتك معلّقة، لأن نتيجة أحد المستويات قيد المراجعة. ترجع وحدها إذا ثبت نجاحك.' : 'شهادتك ملغاة. راجع أستاذك.'}</p>` : s.cert ? `<button class="b1" id="xct">${exI('star')}افتح شهادتي</button>` : ''}${s.last?.labs?.length ? '<button class="b2" id="xlr">آخر نتيجة</button>' : ''}<p id="xer" class="xer" role="alert" hidden></p>${
     !isDoor()
       ? s.owner || s.staff
         ? '<p class="xsm">أنت في صفحة الطلاب. النتائج ولوحة الإدارة في رابط الإدارة.</p>'
         : ''
       : s.owner
       ? `<button class="b2" id="xow">${exI('grid')}نتائج الطلاب</button><a class="b2" href="#admin">${exI('shield')}لوحة الإدارة</a>`
-      : s.staff
-        ? `<a class="b2" href="#admin">${exI('shield')}لوحة الإدارة</a>`
-      : `<details class="xow" id="xtk"><summary>أنا أستاذ أو المدير</summary><div class="xrw"><input class="fld" id="xk" dir="ltr" autocomplete="off" placeholder="الرمز" aria-label="الرمز"><button class="b2" id="xkb">تأكيد</button></div><p class="xsm">رمز الأستاذ أو رمز المدير من نافذة تشغيل الخادم.</p></details>`
+      : `<a class="b2" href="#admin">${exI('shield')}لوحة الإدارة</a>`
   }</div>`;
 }
 function exHome() {
@@ -28586,6 +28590,7 @@ function exHome() {
           password = $('xp').value;
         const r = await exApi(act, act == 'login' ? { name: u, password } : { full: $('xf').value, email: u, password }, '/campus');
         exSt.daSession = r.token;
+        LOCAL.wait = LOCAL.me = null; // لوحة الإدارة تسأل من جديد عن صاحب الحساب
         await exLoad();
       } catch (x) {
         exErr(x);
@@ -28608,10 +28613,6 @@ function exHome() {
     exHome();
     $('xu').value = v;
   });
-  on('xcj', async () => {
-    EXM.s = await exApi('class', { code: $('xcc').value });
-    exHome();
-  });
   if ($('xnp'))
     $('xnp').onsubmit = async (e) => {
       e.preventDefault();
@@ -28625,11 +28626,8 @@ function exHome() {
   on('xout', async () => {
     await exApi('logout', {}, '/campus');
     delete exSt.daSession;
+    LOCAL.wait = LOCAL.me = null;
     await exLoad();
-  });
-  on('xkb', async () => {
-    EXM.s = await exApi('key', { key: $('xk').value });
-    exHome();
   });
   on('xow', exTeacher);
   on('xlr', () => exResult(EXM.s.last));
@@ -29104,7 +29102,7 @@ async function exTeacher() {
     leaves = (p) => p.tries.reduce((a, t) => a + t[4], 0),
     last = (p, n) => p.tries.filter((t) => t[0] == n && t[3]).pop();
   if (!$('xtc')) scrollTo(0, 0);
-  exBox().innerHTML = `<div class="xam" id="xtc"><p class="crm0"><a href="${location.hash == '#admin-results' ? '#admin' : '#exam'}" id="xbk">${location.hash == '#admin-results' ? 'لوحة الإدارة' : 'الامتحان'}</a> / النتائج</p><div class="hh"><div><h1>نتائج الطلاب</h1><p class="ld">${people.length ? `الطلاب: ${people.length}، الشهادات: ${people.filter((p) => p.certs).length}` : 'لم يبدأ أي طالب بعد.'}</p></div><div class="xrw">${admin ? `<button class="b2" id="xbn">جودة الأسئلة</button><button class="b2" id="xgt">${shut ? 'افتح الامتحان' : 'أغلق الامتحان'}</button>` : ''}<button class="b2" id="xcs" ${people.length ? '' : 'hidden'}>${exI('down')}تنزيل CSV</button></div></div>${shut ? '<p class="xsm">الامتحان مغلق: لا يستطيع أي طالب بدء ورقة جديدة. من بدأ قبل الإغلاق يكمل.</p>' : ''}<p class="xsm" id="xgr" role="status">${node ? 'الخادم يفحص العملي بنفسه.' : `<b class="no">الامتحان متوقف: ${esc(block)}.</b>`}${left ? ` ينتظر الفحص: ${left}.` : ''}${stuck.length ? ` <b class="no">تعذر الفحص الآلي لـ ${stuck.length}، افتح درجته وقيّمه أو أعد فحصه.</b>` : ''}${health ? ` منذ التشغيل: ${health.requests} طلبًا، وأخطاء ${health.errors}، وأبطأ رد ${health.slowest} ثانية.` : ''}</p>${admin && !mfa ? '<p class="xsm">حسابك مدير بكلمة مرور فقط. <button class="lk" id="xmf">فعّل التحقق بخطوتين</button></p>' : ''}<p id="xer" class="xer" role="alert" hidden></p><section class="xcl"><h2>صفوفي</h2>${classes.length ? `<ul class="xls">${classes.map(([c, t, n]) => `<li><b>${esc(t)}</b><span>رمز الانضمام <b dir="ltr" class="cd1">${esc(c)}</b></span><span>${n} طالبًا</span></li>`).join('')}</ul>` : '<p class="xsm">أنشئ صفًا وأعط رمزه للطلاب. تظهر لك نتائج من ينضم إليه فقط.</p>'}<button class="b2 sm" id="xnc">صف جديد</button></section>${
+  exBox().innerHTML = `<div class="xam" id="xtc"><p class="crm0"><a href="${location.hash == '#admin-results' ? '#admin' : '#exam'}" id="xbk">${location.hash == '#admin-results' ? 'لوحة الإدارة' : 'الامتحان'}</a> / النتائج</p><div class="hh"><div><h1>نتائج الطلاب</h1><p class="ld">${people.length ? `الطلاب: ${people.length}، الشهادات: ${people.filter((p) => p.certs).length}` : 'لم يبدأ أي طالب بعد.'}</p></div><div class="xrw">${admin ? `<button class="b2" id="xbn">جودة الأسئلة</button><button class="b2" id="xgt">${shut ? 'افتح الامتحان' : 'أغلق الامتحان'}</button>` : ''}<button class="b2" id="xcs" ${people.length ? '' : 'hidden'}>${exI('down')}تنزيل CSV</button></div></div>${shut ? '<p class="xsm">الامتحان مغلق: لا يستطيع أي طالب بدء ورقة جديدة. من بدأ قبل الإغلاق يكمل.</p>' : ''}<p class="xsm" id="xgr" role="status">${node ? 'الخادم يفحص العملي بنفسه.' : `<b class="no">الامتحان متوقف: ${esc(block)}.</b>`}${left ? ` ينتظر الفحص: ${left}.` : ''}${stuck.length ? ` <b class="no">تعذر الفحص الآلي لـ ${stuck.length}، افتح درجته وقيّمه أو أعد فحصه.</b>` : ''}${health ? ` منذ التشغيل: ${health.requests} طلبًا، وأخطاء ${health.errors}، وأبطأ رد ${health.slowest} ثانية.` : ''}</p>${admin && !mfa ? '<p class="xsm">حسابك مدير بكلمة مرور فقط. <button class="lk" id="xmf">فعّل التحقق بخطوتين</button></p>' : ''}<p id="xer" class="xer" role="alert" hidden></p><section class="xcl"><h2>صفوفي</h2>${classes.length ? `<ul class="xls">${classes.map(([c, t, n]) => `<li><b>${esc(t)}</b><span>رابط الصف <b dir="ltr" class="cd1">${esc(location.origin + pubPath() + '?class=' + c + '#exam')}</b></span><span>${n} طالبًا</span></li>`).join('')}</ul>` : '<p class="xsm">أنشئ صفًا وأرسل رابطه للطلاب. تظهر لك نتائج من ينضم إليه فقط.</p>'}<button class="b2 sm" id="xnc">صف جديد</button></section>${
     appeals.length ? `<section><h2>اعتراضات بلا رد</h2><ul class="xls">${appeals.map(([i, n, t, b]) => `<li><b>${esc(people.find((p) => p.name == n)?.full || n)}</b><span class="wr">${esc(b)}</span><div class="xrw"><button class="b2 sm" data-w="${t}" data-n="${esc(people.find((p) => p.name == n)?.full || n)}">افتح الورقة</button><button class="b1 sm" data-ap="${i}">رد</button></div></li>`).join('')}</ul></section>` : ''
   }${
     people.length
@@ -31876,6 +31874,7 @@ const EN_ = {
  "ادخل بحساب آخر": "Use another account",
  "دخول لوحة الإدارة": "Admin sign-in",
  "بحسابك نفسه في صفحة الامتحان.": "Use the same account as on the exam page.",
+ "الإيميل": "Email",
  "اسم المستخدم": "Username",
  "كلمة المرور": "Password",
  "دخول": "Sign in",
@@ -32187,7 +32186,7 @@ const EN_ = {
  "الدور": "Role",
  "التحقق بخطوتين": "Two-step verification",
  "دعوة أستاذ": "Invite a teacher",
- "أعطه هذا الرمز، ويكتبه من صفحة الامتحان في \"أنا أستاذ أو المدير\".": "Give them this code. They enter it on the exam page, under the teacher or admin section.",
+ "أعطه رابط الإدارة وهذا الرمز. يدخل بحسابه ويكتب الرمز هناك.": "Give them the admin link and this code. They sign in there and enter the code.",
  "الأدوار": "Roles",
  "إضافة إلى الفريق": "Add to the team",
  "اسم الحساب. ينشئه صاحبه أولًا من صفحة الامتحان": "Username. They create the account first on the exam page",
@@ -32515,8 +32514,8 @@ const EN_ = {
  "الامتحان مغلق: لا يستطيع أي طالب بدء ورقة جديدة. من بدأ قبل الإغلاق يكمل.": "The exam is closed: no student can start a new paper. Those who started before closing can finish.",
  "الخادم يفحص العملي بنفسه.": "The server checks practical work itself.",
  "حسابك مدير بكلمة مرور فقط.": "Your admin account has a password only.",
- "رمز الانضمام": "Joining code",
- "أنشئ صفًا وأعط رمزه للطلاب. تظهر لك نتائج من ينضم إليه فقط.": "Create a class and give its code to students. You see results only for those who join it.",
+ "رابط الصف": "Class link",
+ "أنشئ صفًا وأرسل رابطه للطلاب. تظهر لك نتائج من ينضم إليه فقط.": "Create a class and send its link to your students. You see only the results of those who join.",
  "افتح الورقة": "Open paper",
  "رد": "Reply",
  "اعتراضات بلا رد": "Objections without a reply",
@@ -35430,7 +35429,7 @@ function stuGate() {
     ? F('رمز التحقق', 'اكتب الأرقام الستة من تطبيق المصادقة. إذا ضاع هاتفك فاكتب أحد رموز الاسترداد.', '<label>الرمز<input class="fld" id="sg-1" dir="ltr" autocomplete="one-time-code" autocapitalize="characters" maxlength="14" required></label>', 'تأكيد')
     : m.user
       ? F('هذه الصفحة لفريق الموقع', `أنت داخل بحساب ${esc(m.user)}، وليس له دور في الفريق. إذا كنت صاحب الموقع وهذه أول مرة، فاكتب رمز المدير الظاهر في نافذة تشغيل الخادم.`, '<label>الرمز<input class="fld" id="sg-1" dir="ltr" autocomplete="off" required></label>', 'تأكيد') + '<p class="gtx"><button class="b2" data-out>ادخل بحساب آخر</button></p>'
-      : F('دخول لوحة الإدارة', 'بحسابك نفسه في صفحة الامتحان.', '<label>اسم المستخدم<input class="fld" id="sg-1" dir="ltr" autocomplete="username" autocapitalize="none" required></label><label>كلمة المرور<input class="fld" id="sg-2" type="password" dir="ltr" autocomplete="current-password" required></label>', 'دخول') + '<p class="gtx">ليس لك حساب؟ أنشئه من <a href="#exam">صفحة الامتحان</a> ثم ارجع هنا.</p>';
+      : F('دخول لوحة الإدارة', 'بحسابك نفسه في صفحة الامتحان.', '<label>الإيميل<input class="fld" id="sg-1" dir="ltr" autocomplete="username" autocapitalize="none" required></label><label>كلمة المرور<input class="fld" id="sg-2" type="password" dir="ltr" autocomplete="current-password" required></label>', 'دخول') + '<p class="gtx">ليس لك حساب؟ أنشئه من <a href="#exam">صفحة الامتحان</a> ثم ارجع هنا.</p>';
   $('sg').onsubmit = async (e) => {
     e.preventDefault();
     const b = $('sg').querySelector('.b1');
@@ -35911,7 +35910,7 @@ function sQimport() {
 function sTeam() {
   stuLoad('admin-team', 'الفريق والصلاحيات', () => stu('team'), (r, b) => {
     b.innerHTML = `<div class="tbw"><table class="s-tb"><thead><tr><th>الحساب</th><th>الدور</th><th>آخر دخول</th><th>التحقق بخطوتين</th><th></th></tr></thead><tbody>${r.items.map((x) => `<tr><td><span class="s-av">${x.pic ? `<img src="${esc(x.pic)}" alt="">` : ''}<b dir="ltr">${esc(x.name)}</b></span></td><td>${esc(x.title)}${x.custom ? '<small>بصلاحيات مخصصة</small>' : ''}</td><td>${when(x.last)}</td><td>${x.mfa ? '<span class="bdg gld">مفعّل</span>' : '<span class="bdg wrn">غير مفعّل</span>'}</td><td>${x.name == r.me ? '<span class="s-mu">حسابك</span>' : `<button class="b2 sm" data-e="${esc(x.name)}">الصلاحيات</button>`}</td></tr>`).join('')}</tbody></table></div>
-<div class="g2 shm"><div class="card"><h2>دعوة أستاذ</h2><p class="ld">أعطه هذا الرمز، ويكتبه من صفحة الامتحان في "أنا أستاذ أو المدير".</p><p class="s-cd" dir="ltr">${esc(r.code || '')}</p><button class="b2 sm" id="t-c">${r.code ? 'غيّر الرمز' : 'أنشئ رمزًا'}</button></div><div class="card"><h2>الأدوار</h2><dl class="sdl rl">${Object.values(r.roles).map((v) => `<dt>${v.title}</dt><dd>${v.perms.length == Object.keys(r.perms).length ? 'كل شيء، ومعه إدارة الفريق' : v.perms.map((p) => r.perms[p]).join('. ')}</dd>`).join('')}</dl></div></div>${r.banned.length ? `<p class="xsm">أُخرجوا من الفريق، ولا يرجعون بالرمز: ${r.banned.map(esc).join('، ')}. أضفهم من الزر فوق ليرجعوا.</p>` : ''}`;
+<div class="g2 shm"><div class="card"><h2>دعوة أستاذ</h2><p class="ld">أعطه رابط الإدارة وهذا الرمز. يدخل بحسابه ويكتب الرمز هناك.</p><p class="s-cd" dir="ltr">${esc(r.code || '')}</p><button class="b2 sm" id="t-c">${r.code ? 'غيّر الرمز' : 'أنشئ رمزًا'}</button></div><div class="card"><h2>الأدوار</h2><dl class="sdl rl">${Object.values(r.roles).map((v) => `<dt>${v.title}</dt><dd>${v.perms.length == Object.keys(r.perms).length ? 'كل شيء، ومعه إدارة الفريق' : v.perms.map((p) => r.perms[p]).join('. ')}</dd>`).join('')}</dl></div></div>${r.banned.length ? `<p class="xsm">أُخرجوا من الفريق، ولا يرجعون بالرمز: ${r.banned.map(esc).join('، ')}. أضفهم من الزر فوق ليرجعوا.</p>` : ''}`;
     const edit = (x) => {
       const d = dlg(`<h2>${x.name ? `صلاحيات ${esc(x.name)}` : 'إضافة إلى الفريق'}</h2><form>${x.name ? '' : '<label>اسم الحساب. ينشئه صاحبه أولًا من صفحة الامتحان<input class="fld" name="name" dir="ltr" required maxlength="32"></label>'}<label>الدور<select class="fld" name="role">${opt(Object.entries(r.roles).map(([k, v]) => [k, v.title]), x.role || 'teacher')}</select></label><fieldset class="pms"><legend>ماذا يستطيع؟</legend>${Object.entries(r.perms).map(([k, t]) => `<label class="ckl"><input type="checkbox" name="p" value="${k}"${x.can?.includes(k) ? ' checked' : ''}>${t}</label>`).join('')}</fieldset><label>كلمة مرور حسابك أنت للتأكيد<input class="fld" type="password" name="pw" autocomplete="current-password" required></label><p class="err1" role="alert"></p><div class="xrw"><button class="b1">احفظ</button>${x.name && x.mfa ? '<button class="b2" value="mfa" title="إذا ضاع هاتفه ومعه رموز الاسترداد">ألغِ تحققه بخطوتين</button>' : ''}${x.name ? '<button class="b2 dgr2" value="drop">أخرجه من الفريق</button>' : ''}<button class="b2" type="button" data-x>إلغاء</button></div></form>`),
         f = d.querySelector('form'),
