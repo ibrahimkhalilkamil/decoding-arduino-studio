@@ -6028,6 +6028,16 @@ dialog[open] {
 .lim{margin-top:12px;font-size:14px;color:var(--mut)}
 .lim summary{cursor:pointer;padding:8px 0;font-weight:600}
 .lim p{margin:0;line-height:1.7}
+@media (min-width: 821px) {
+  #brd {
+    flex-shrink: 0;
+  }
+}
+@media (max-width: 1060px) {
+  #pj span {
+    display: none;
+  }
+}
 
 </style><style>
 .vh {
@@ -7948,7 +7958,7 @@ html.stu #pgb {
 .afd .fld:focus ~ kbd {
   display: none;
 }
-.tb {
+.ptb {
   position: relative;
   display: grid;
   place-items: center;
@@ -7961,17 +7971,17 @@ html.stu #pgb {
   background: none;
   color: var(--mut);
 }
-.tb.tx {
+.ptb.tx {
   font: 600 14px/1 Plex;
 }
-.tb:hover,
-.tb[aria-expanded='true'],
+.ptb:hover,
+.ptb[aria-expanded='true'],
 .tme:hover,
 .tme[aria-expanded='true'] {
   background: var(--soft2);
   color: var(--tx);
 }
-.tb em {
+.ptb em {
   position: absolute;
   top: 3px;
   inset-inline-end: 3px;
@@ -7983,7 +7993,7 @@ html.stu #pgb {
   color: #fff;
   font: 600 12px/18px Plex;
 }
-.tb em.old {
+.ptb em.old {
   min-width: 8px;
   width: 8px;
   height: 8px;
@@ -8620,7 +8630,7 @@ html.stu #page .amn .xam section {
     padding-inline: 38px 8px;
     font-size: 16px;
   }
-  .tb {
+  .ptb {
     width: 40px;
     height: 44px;
   }
@@ -33413,9 +33423,9 @@ const LOGO = '<svg viewBox="0 0 100 100" width="36" height="36" aria-hidden="tru
 function shell(h, t, body, act = '') {
   const L = HOST?.local,
     w = who_(),
-    tb = (k, i, n, x = '') => `<button class="tb" data-top="${k}" aria-label="${n}" title="${n}"${x}>${I(i)}</button>`,
+    tb = (k, i, n, x = '') => `<button class="ptb" data-top="${k}" aria-label="${n}" title="${n}"${x}>${I(i)}</button>`,
     nav = L ? stuNav(h) : ANAV.map(([k, i, n]) => `<a href="#${k}" data-g="1" title="${n}"${k == h ? ' aria-current="page"' : ''}>${I(i)}<span>${n}</span></a>`).join('');
-  return `<div class="ads"><aside class="asd" id="asd"><a class="alg" href="#admin">${LOGO}<span><b dir="ltr">Decoding Arduino</b><small dir="ltr">ADMIN STUDIO</small></span></a><nav aria-label="أقسام الإدارة">${nav}</nav><div class="asf"><a href="#" title="شاهد الموقع">${I('eye')}<span>شاهد الموقع</span></a><button data-top="mini" aria-pressed="${ADM.mini}" title="طي القائمة">${I('side')}<span>طي القائمة</span></button></div></aside><div class="avl" data-top="nav"></div><div class="amx"><header class="atop">${tb('nav', 'menu', 'القائمة', ' aria-expanded="false"')}<label class="afd"><span class="vh">بحث في اللوحة</span>${I('search')}<input class="fld" id="a-find" type="search" autocomplete="off" placeholder="ابحث عن صفحة أو قطعة أو حساب" role="combobox" aria-expanded="false" aria-controls="a-pop"><kbd dir="ltr">Ctrl K</kbd></label><span class="sp"></span>${tb('add', 'plus', 'إضافة')}${L ? tb('bell', 'bell', 'الإشعارات') : ''}${tb('dark', ADM.dark ? 'sun' : 'moon', ADM.dark ? 'الوضع النهاري' : 'الوضع الليلي')}<button class="tb tx" data-top="lang" translate="no" aria-label="${ADM.en ? 'العربية' : 'English'}">${ADM.en ? 'ع' : 'EN'}</button><button class="tme" data-top="me" aria-label="حسابك">${face(w)}<span><b translate="no">${esc(w.n)}</b><small>${esc(w.r)}</small></span></button></header><main class="amn"><div class="atp"><h1>${t}</h1><div class="ac">${act}</div></div>${body}</main></div></div>`;
+  return `<div class="ads"><aside class="asd" id="asd"><a class="alg" href="#admin">${LOGO}<span><b dir="ltr">Decoding Arduino</b><small dir="ltr">ADMIN STUDIO</small></span></a><nav aria-label="أقسام الإدارة">${nav}</nav><div class="asf"><a href="#" title="شاهد الموقع">${I('eye')}<span>شاهد الموقع</span></a><button data-top="mini" aria-pressed="${ADM.mini}" title="طي القائمة">${I('side')}<span>طي القائمة</span></button></div></aside><div class="avl" data-top="nav"></div><div class="amx"><header class="atop">${tb('nav', 'menu', 'القائمة', ' aria-expanded="false"')}<label class="afd"><span class="vh">بحث في اللوحة</span>${I('search')}<input class="fld" id="a-find" type="search" autocomplete="off" placeholder="ابحث عن صفحة أو قطعة أو حساب" role="combobox" aria-expanded="false" aria-controls="a-pop"><kbd dir="ltr">Ctrl K</kbd></label><span class="sp"></span>${tb('add', 'plus', 'إضافة')}${L ? tb('bell', 'bell', 'الإشعارات') : ''}${tb('dark', ADM.dark ? 'sun' : 'moon', ADM.dark ? 'الوضع النهاري' : 'الوضع الليلي')}<button class="ptb tx" data-top="lang" translate="no" aria-label="${ADM.en ? 'العربية' : 'English'}">${ADM.en ? 'ع' : 'EN'}</button><button class="tme" data-top="me" aria-label="حسابك">${face(w)}<span><b translate="no">${esc(w.n)}</b><small>${esc(w.r)}</small></span></button></header><main class="amn"><div class="atp"><h1>${t}</h1><div class="ac">${act}</div></div>${body}</main></div></div>`;
 }
 // بعد كل رسم: يُعاد مكان القائمة وعدد الإشعارات واللغة
 function shellUp() {
