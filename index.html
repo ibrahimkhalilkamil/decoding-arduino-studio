@@ -28434,20 +28434,6 @@ const exLv = [
 const exR = (i) => EXM.s?.rules?.levels[i];
 const exSpan = (s) => (s < 3600 ? Math.round(s / 60) + ' دقيقة' : s % 86400 || s < 172800 ? Math.round(s / 360) / 10 + ' ساعة' : s / 86400 + ' أيام');
 const exDay = (t) => new Date(t * 1000).toLocaleString('ar-IQ-u-nu-latn', { dateStyle: 'medium', timeStyle: 'short' });
-// كيف يجري الامتحان: يُكتب من الإعدادات الحالية، فلا يختلف عنها أبدًا
-function exHow() {
-  const R = EXM.s?.rules;
-  if (!R) return [['نظري', 'اختيار، وكشف خطأ، وتوصيل دائرة، وترتيب كود. أجوبتك تُحفظ أولًا بأول.'], ['عملي في المختبر', 'تبدأ من طاولة فارغة: تضع القطع وتوصلها وتكتب الكود. ثم يشغّل الخادم مشروعك ويجربه بنفسه.']];
-  if (!R.levels.some((l) => l.on)) return [];
-  const M = [...new Set(R.levels.filter((l) => l.on).map((l) => l.mcq))].sort((a, b) => a - b),
-    min = [R.thpass && `${R.thpass} على الأقل في النظري وحده`, R.labpass && `${R.labpass} في العملي وحده`, R.taskmin && `${R.taskmin} في كل مهمة عملية وحدها`].filter(Boolean);
-  return [
-    [M.length == 1 ? `${M[0] + 4} سؤالًا نظريًا` : 'أسئلة نظرية', `${M.length == 1 ? M[0] : `من ${M[0]} إلى ${M.at(-1)}`} اختيار، وسؤالا كشف خطأ، وتوصيل دائرة، وترتيب كود. أجوبتك تُحفظ أولًا بأول.`],
-    ['عملي في المختبر', 'تبدأ من طاولة فارغة: تضع القطع وتوصلها وتكتب الكود. ثم يشغّل الخادم مشروعك ويجربه بنفسه.'],
-    ['شرط النجاح', `تحتاج درجة النجاح في المجموع${min.length ? '، و' + min.join('، و') : ''}. قصر أو قطعة محترقة يعني أن العملي لم ينجح.`],
-    [R.wait ? `إعادة بعد ${exSpan(R.wait)}` : 'إعادة بلا انتظار', `من لم ينجح يعيد المستوى نفسه بورقة جديدة، ولا يخسر المستويات السابقة.${R.tries ? ` لكل مستوى ${R.tries} محاولات كحد أعلى.` : ''}`],
-  ];
-}
 const exWait = (s) => {
   const h = Math.ceil(s / 3600);
   return h > 1 ? `بعد ${h} ساعة` : 'خلال ساعة';
@@ -28531,10 +28517,12 @@ async function exLoad() {
 function exSide() {
   const s = EXM.s;
   if (EXM.off)
-    return `<div class="xcd"><h2>الامتحان الرسمي</h2><p>يعمل عندما يشغّل الأستاذ الخادم، لأن التصحيح يجري عليه وليس في المتصفح.</p><p class="xsm">للأستاذ: افتح <b dir="ltr">Start-Exam-Classroom.bat</b> من مجلد المشروع، ثم أعط الطلاب الرابط الذي يظهر في النافذة.</p><button class="b1" id="xdm">جرّب نموذجًا الآن</button><p class="xsm">6 أسئلة في 10 دقائق، بلا حساب ولا شهادة. كل مرة يتغير الترتيب.</p></div>`;
+    return `<div class="xcd">${window.DA_EXAM ? `<h2>ادخل الامتحان</h2><p>سجّل باسمك وإيميلك، واجتز المستويات، وتصدر شهادتك باسمك.</p><a class="b1" href="${esc(window.DA_EXAM)}/#exam">سجّل وابدأ</a>` : '<h2>جرّب نفسك</h2>'}<button class="${window.DA_EXAM ? 'b2' : 'b1'}" id="xdm">نموذج قصير: 6 أسئلة</button></div>`;
   if (!s) return '<div class="xcd"><p>جارٍ الاتصال بالخادم…</p></div>';
   if (!s.user)
-    return `<form class="xcd" id="xlg"><h2>ادخل لتبدأ</h2><label>اسم المستخدم<input class="fld" id="xu" autocomplete="username" required maxlength="32"></label><label>كلمة المرور<input class="fld" id="xp" type="password" autocomplete="current-password" required minlength="10"></label><p class="xsm">عشرة أحرف على الأقل. إذا كانت أول مرة فاضغط حساب جديد.</p><div class="xrw"><button class="b1" type="submit" value="login">دخول</button><button class="b2" type="submit" value="register">حساب جديد</button></div><p id="xer" class="xer" role="alert" hidden></p></form>`;
+    return EXM.old
+      ? `<form class="xcd" id="xlg"><h2>الدخول</h2><label>الإيميل<input class="fld" id="xu" dir="ltr" inputmode="email" autocapitalize="none" autocomplete="username" required maxlength="120"></label><label>كلمة المرور<input class="fld" id="xp" type="password" autocomplete="current-password" required></label><button class="b1" type="submit" value="login">دخول</button><button class="b2" type="button" id="xsw">حساب جديد</button><p id="xer" class="xer" role="alert" hidden></p></form>`
+      : `<form class="xcd" id="xlg"><h2>حساب جديد</h2><label>الاسم الكامل، كما يُطبع في الشهادة<input class="fld" id="xf" autocomplete="name" required maxlength="60" placeholder="علي حسن محمد"></label><label>الإيميل<input class="fld" id="xu" type="email" dir="ltr" autocomplete="email" required maxlength="120"></label><label>كلمة المرور، 10 أحرف على الأقل<input class="fld" id="xp" type="password" autocomplete="new-password" required minlength="10" maxlength="128"></label><button class="b1" type="submit" value="register">سجّل وابدأ</button><button class="b2" type="button" id="xsw">عندي حساب</button><p id="xer" class="xer" role="alert" hidden></p></form>`;
   if (s.mfa)
     return `<form class="xcd" id="xmc"><h2>رمز التحقق</h2><p class="xsm">افتح تطبيق المصادقة واكتب الرمز، أو اكتب رمز استرداد. قبلها يعمل حسابك كحساب طالب.</p><label>الرمز<input class="fld" id="xm" dir="ltr" autocomplete="one-time-code" autocapitalize="characters" maxlength="14" required></label><div class="xrw"><button class="b1">تأكيد</button><button class="b2" type="button" id="xout">خروج</button></div><p id="xer" class="xer" role="alert" hidden></p></form>`;
   if (s.change)
@@ -28543,8 +28531,8 @@ function exSide() {
   return `<div class="xcd"><div class="xhd"><div><h2>${esc(s.full || s.user)}</h2><p class="xsm">${won ? `اجتزت ${won} من 5` : 'لم تبدأ بعد'}</p></div><button class="b2 sm" id="xout">خروج</button></div>${
     s.full
       ? ''
-      : `<label>اسمك الكامل كما يظهر في الشهادة<input class="fld" id="xf" maxlength="60" autocomplete="name" placeholder="مثال: علي حسن محمد"></label><p class="xsm">يُثبت عند بدء أول امتحان ولا يتغير بعدها إلا من الأستاذ.</p>`
-  }${s.owner ? '' : s.classes.length ? `<p class="xsm">صفك: ${s.classes.map(esc).join('، ')}</p>` : `<div class="xrw"><input class="fld" id="xcc" dir="ltr" autocomplete="off" maxlength="20" placeholder="رمز الصف" aria-label="رمز الصف"><button class="b2" id="xcj">انضم</button></div><p class="xsm">اطلب رمز الصف من أستاذك حتى تصله نتيجتك.</p>`}${!s.owner && !s.cert && won == 5 && !s.ident ? '<p class="xap">اجتزت المستويات كلها. تصدر الشهادة بعد أن يؤكد أستاذك هويتك.</p>' : ''}${s.cert?.void ? `<p class="xap">${s.cert.held ? 'شهادتك معلّقة، لأن نتيجة أحد المستويات قيد المراجعة. ترجع وحدها إذا ثبت نجاحك.' : 'شهادتك ملغاة. راجع أستاذك.'}</p>` : s.cert ? `<button class="b1" id="xct">${exI('star')}افتح شهادتي</button>` : ''}${s.last?.labs?.length ? '<button class="b2" id="xlr">آخر نتيجة</button>' : ''}<p id="xer" class="xer" role="alert" hidden></p>${
+      : `<label>اسمك الكامل كما يظهر في الشهادة<input class="fld" id="xf" maxlength="60" autocomplete="name" placeholder="مثال: علي حسن محمد"></label>`
+  }${s.owner ? '' : s.classes.length ? `<p class="xsm">صفك: ${s.classes.map(esc).join('، ')}</p>` : `<details class="xow"><summary>عندي رمز صف</summary><div class="xrw"><input class="fld" id="xcc" dir="ltr" autocomplete="off" maxlength="20" placeholder="رمز الصف" aria-label="رمز الصف"><button class="b2" id="xcj">انضم</button></div></details>`}${!s.owner && !s.cert && won == 5 && s.needid && !s.ident ? '<p class="xap">اجتزت المستويات كلها. تصدر الشهادة بعد أن يؤكد أستاذك هويتك.</p>' : ''}${s.cert?.void ? `<p class="xap">${s.cert.held ? 'شهادتك معلّقة، لأن نتيجة أحد المستويات قيد المراجعة. ترجع وحدها إذا ثبت نجاحك.' : 'شهادتك ملغاة. راجع أستاذك.'}</p>` : s.cert ? `<button class="b1" id="xct">${exI('star')}افتح شهادتي</button>` : ''}${s.last?.labs?.length ? '<button class="b2" id="xlr">آخر نتيجة</button>' : ''}<p id="xer" class="xer" role="alert" hidden></p>${
     !isDoor()
       ? s.owner || s.staff
         ? '<p class="xsm">أنت في صفحة الطلاب. النتائج ولوحة الإدارة في رابط الإدارة.</p>'
@@ -28553,7 +28541,7 @@ function exSide() {
       ? `<button class="b2" id="xow">${exI('grid')}نتائج الطلاب</button><a class="b2" href="#admin">${exI('shield')}لوحة الإدارة</a>`
       : s.staff
         ? `<a class="b2" href="#admin">${exI('shield')}لوحة الإدارة</a>`
-      : `<details class="xow"><summary>أنا أستاذ أو المدير</summary><div class="xrw"><input class="fld" id="xk" dir="ltr" autocomplete="off" placeholder="الرمز" aria-label="الرمز"><button class="b2" id="xkb">تأكيد</button></div><p class="xsm">رمز الأستاذ أو رمز المدير من نافذة تشغيل الخادم.</p></details>`
+      : `<details class="xow" id="xtk"><summary>أنا أستاذ أو المدير</summary><div class="xrw"><input class="fld" id="xk" dir="ltr" autocomplete="off" placeholder="الرمز" aria-label="الرمز"><button class="b2" id="xkb">تأكيد</button></div><p class="xsm">رمز الأستاذ أو رمز المدير من نافذة تشغيل الخادم.</p></details>`
   }</div>`;
 }
 function exHome() {
@@ -28585,16 +28573,18 @@ function exHome() {
           : ''
       }</li>`;
     })
-    .join('')}</ol><aside>${exSide()}</aside></div>${exHow().length ? `<section class="xru"><h2>كيف يجري الامتحان</h2><dl>${exHow().map(([t, d]) => `<div><dt>${t}</dt><dd>${d}</dd></div>`).join('')}</dl><p class="xsm">مغادرة صفحة الامتحان أثناء الحل تُسجل وتظهر للأستاذ.</p></section>` : ''}<section><div class="hh"><div><h2>شهادتك</h2><p class="ld">هذا نموذج. نسختك تحمل اسمك وتقديرك ورقمًا يمكن التحقق منه.</p></div><a class="b2" href="#verify">تحقق من شهادة</a></div><div class="crb">${certHtml(exSample)}</div></section></div>`;
+    .join('')}</ol><aside>${exSide()}</aside></div><section><div class="hh"><div><h2>شهادتك</h2></div><a class="b2" href="#verify">تحقق من شهادة</a></div><div class="crb">${certHtml(exSample)}</div></section></div>`;
   certFit();
   const on = (id, f) => $(id) && ($(id).onclick = () => Promise.resolve(f()).catch(exErr));
   if ($('xlg'))
     $('xlg').onsubmit = async (e) => {
       e.preventDefault();
-      const act = e.submitter?.value || 'login';
+      const act = EXM.old ? 'login' : 'register';
       e.submitter && (e.submitter.disabled = true);
       try {
-        const r = await exApi(act, { name: $('xu').value.trim(), password: $('xp').value }, '/campus');
+        const u = $('xu').value.trim(),
+          password = $('xp').value;
+        const r = await exApi(act, act == 'login' ? { name: u, password } : { full: $('xf').value, email: u, password }, '/campus');
         exSt.daSession = r.token;
         await exLoad();
       } catch (x) {
@@ -28612,6 +28602,12 @@ function exHome() {
         exErr(x);
       }
     };
+  on('xsw', () => {
+    const v = $('xu').value;
+    EXM.old = !EXM.old;
+    exHome();
+    $('xu').value = v;
+  });
   on('xcj', async () => {
     EXM.s = await exApi('class', { code: $('xcc').value });
     exHome();
@@ -28688,7 +28684,7 @@ function exAgree(n, v, R, old) {
   return new Promise((ok) => {
     const d = document.createElement('dialog');
     d.className = 'xak agr';
-    d.innerHTML = `<h2>المستوى ${n}: ${exLv[n - 1][0]}</h2>${old ? '<p class="xap" role="alert">غيّرت الإدارة قواعد هذا المستوى بعد أن فتحت الصفحة. راجعها قبل أن توافق.</p>' : ''}<table>${row('الوقت', 'minutes', (x) => x.minutes + ' دقيقة')}${row('درجة النجاح', 'need', (x) => x.need + ' من 100')}${row('وزن العملي', 'lab', (x) => x.lab + '%')}${row('الأسئلة النظرية', 'mcq', (x) => x.mcq + 4)}${row('المهمات العملية', 'tasks', (x) => x.tasks)}${min ? `<tr><th>أقل درجة</th><td>${min}</td></tr>` : ''}<tr><th>الإعادة</th><td>${R.wait ? `بعد ${exSpan(R.wait)}` : 'بلا انتظار'}${R.tries ? `، و${R.tries} محاولات كحد أعلى` : ''}</td></tr></table><p class="xsm">يبدأ الوقت عندما تضغط ابدأ، وتبقى هذه القواعد لورقتك حتى لو تغيرت بعدها.</p><div class="xrw"><button class="b1" type="button">${old ? 'أوافق على القواعد الجديدة وأبدأ' : 'ابدأ'}</button><button class="b2" type="button">ليس الآن</button></div>`;
+    d.innerHTML = `<h2>المستوى ${n}: ${exLv[n - 1][0]}</h2>${old ? '<p class="xap" role="alert">غيّرت الإدارة قواعد هذا المستوى بعد أن فتحت الصفحة. راجعها قبل أن توافق.</p>' : ''}<table>${row('الوقت', 'minutes', (x) => x.minutes + ' دقيقة')}${row('درجة النجاح', 'need', (x) => x.need + ' من 100')}${row('وزن العملي', 'lab', (x) => x.lab + '%')}${row('الأسئلة النظرية', 'mcq', (x) => x.mcq + 4)}${row('المهمات العملية', 'tasks', (x) => x.tasks)}${min ? `<tr><th>أقل درجة</th><td>${min}</td></tr>` : ''}<tr><th>الإعادة</th><td>${R.wait ? `بعد ${exSpan(R.wait)}` : 'بلا انتظار'}${R.tries ? `، و${R.tries} محاولات كحد أعلى` : ''}</td></tr></table><p class="xsm">يبدأ الوقت عندما تضغط ابدأ، وتبقى هذه القواعد لورقتك حتى لو تغيرت بعدها. مغادرة الصفحة أثناء الحل تُسجل وتظهر للأستاذ.</p><div class="xrw"><button class="b1" type="button">${old ? 'أوافق على القواعد الجديدة وأبدأ' : 'ابدأ'}</button><button class="b2" type="button">ليس الآن</button></div>`;
     let r = false;
     d.querySelector('.b1').onclick = () => ((r = true), d.close());
     d.querySelector('.b2').onclick = () => d.close();
@@ -29115,7 +29111,7 @@ async function exTeacher() {
       ? `<p class="xsm">اضغط على درجة أي مستوى لترى تفاصيل العملي وتفتح دائرة الطالب.</p><div class="xtb"><table><thead><tr><th>الطالب</th>${[1, 2, 3, 4, 5].map((n) => `<th>م${n}</th>`).join('')}<th>محاولات</th><th>مغادرة الصفحة</th><th>الشهادة</th><th><span class="vh">إجراءات</span></th></tr></thead><tbody>${people
           .map(
             (p, i) =>
-              `<tr><th>${esc(p.full)}<small>${esc(p.name)}</small>${twin(p) ? '<small class="no">الاسم مكرر في حساب آخر</small>' : ''}<small class="${p.ok ? 'ok' : ''}">${p.ok ? 'هويته مؤكدة' : 'هويته غير مؤكدة'}</small></th>${p.levels
+              `<tr><th>${esc(p.full)}<small>${esc(p.name)}</small>${twin(p) ? '<small class="no">الاسم مكرر في حساب آخر</small>' : ''}${EXM.s?.needid ? `<small class="${p.ok ? 'ok' : ''}">${p.ok ? 'هويته مؤكدة' : 'هويته غير مؤكدة'}</small>` : ''}</th>${p.levels
                 .map((l) => {
                   const t = last(p, l.n);
                   return `<td class="${l.won ? 'ok' : l.best != null ? 'no' : ''}">${t ? `<button data-w="${t[5]}" data-n="${esc(p.full)}، المستوى ${l.n}" aria-label="تفاصيل المستوى ${l.n}">${l.pend ? 'يُفحص' : l.best}</button>` : ''}</td>`;
@@ -32002,7 +31998,7 @@ const EN_ = {
  "المعدل": "Average",
  "التاريخ": "Date",
  "لا توجد شهادة بهذا البحث.": "No certificate matches this search.",
- "لم تصدر أي شهادة بعد. تصدر وحدها عندما يجتاز الطالب المستويات الخمسة ويؤكد أستاذ هويته.": "No certificates yet. One is issued automatically when a student passes all five levels and a teacher confirms their identity.",
+ "لم تصدر أي شهادة بعد. تصدر وحدها عندما يجتاز الطالب المستويات الخمسة.": "No certificates yet. One is issued automatically when a student passes all five levels.",
  "ترجع الشهادة سارية ويقبلها التحقق. تكمل؟": "The certificate becomes valid again and verification accepts it. Continue?",
  "إلغاء الشهادة. من يتحقق منها يراها ملغاة": "Cancel the certificate. Anyone who verifies it will see it as cancelled",
  "إعادة الإصدار: رقم ورمز جديدان بالاسم والمعدل الحاليين، والقديمة تُستبدل": "Reissue: a new number and code with the current name and average. The old one is replaced",
@@ -32272,7 +32268,7 @@ const EN_ = {
  "النتائج": "Results",
  "محرك المحاكاة والتصحيح": "Simulation and grading engine",
  "كل ورقة تُفحص بالمحرك الذي بدأت به، حتى لو حدّثت الموقع بعدها.": "Every paper is checked with the engine it started with, even if you update the site later.",
- "الاستضافة": "Hosting", "الروابط": "Links",
+ "الاستضافة": "Hosting", "تأكيد الهوية قبل الشهادة": "Confirm identity before the certificate", "إذا كان متوقفًا تصدر الشهادة وحدها بعد المستوى الخامس": "When off, the certificate is issued by itself after level five", "البيانات محفوظة في مستودع GitHub الخاص.": "Data is saved in your private GitHub repository.", "لم تُحفظ البيانات بعد.": "Data has not been saved yet.", "حفظ البيانات متوقف:": "Saving data has stopped:", "آخر حفظ": "Last saved", "الروابط": "Links",
  "رابط الطلاب": "Student link",
  "رابط الإدارة، لك ولفريقك فقط": "Admin link, for you and your team only",
  "الطالب لا يرى أدوات الإدارة ولا تعمل من رابطه. لتغيير الرابط اكتب الاسم الجديد في ملف": "Students never see the admin tools, and they do not work from the student link. To change this link, write the new name in",
@@ -35602,7 +35598,7 @@ function sCerts() {
     const n = Math.ceil(r.total / 50);
     $('ce-t').innerHTML = r.items.length
       ? `<div class="tbw"><table class="s-tb"><thead><tr><th>الرقم</th><th>الطالب</th><th>المعدل</th><th>التاريخ</th><th>الحالة</th><th></th></tr></thead><tbody>${r.items.map((x, i) => `<tr><td><bdi dir="ltr">${x.serial}</bdi><small><bdi dir="ltr">${x.code}</bdi></small></td><td><b translate="no">${esc(x.full)}</b><small><bdi>${esc(x.name)}</bdi></small></td><td>${x.avg}</td><td>${when(x.stamp)}</td><td><span class="bdg ${CTB[x.state][0]}">${CTB[x.state][1]}</span>${x.again ? `<small>بدل <bdi>${x.again}</bdi></small>` : ''}${x.why ? `<small class="s-wr" translate="no">${esc(x.why)}</small>` : ''}</td><td><div class="act"><a class="b2 sm" href="#verify-${x.code}">افتحها</a>${x.state == 'old' ? '' : x.state == 'void' ? `<button class="b2 sm" data-a="unvoid" data-i="${i}">أعد تفعيلها</button>` : `<button class="b2 sm" data-a="reissue" data-i="${i}">أعد إصدارها</button><button class="b2 sm dgr2" data-a="void" data-i="${i}">ألغها</button>`}</div></td></tr>`).join('')}</tbody></table></div>${n > 1 ? `<div class="s-pg"><button class="b2 sm" data-p="${SC.page - 1}" ${SC.page ? '' : 'disabled'}>الأحدث</button><span>${SC.page + 1} من ${n}</span><button class="b2 sm" data-p="${SC.page + 1}" ${SC.page + 1 < n ? '' : 'disabled'}>الأقدم</button></div>` : ''}`
-      : `<div class="emp">${I('award')}<p>${SC.q || SC.state ? 'لا توجد شهادة بهذا البحث.' : 'لم تصدر أي شهادة بعد. تصدر وحدها عندما يجتاز الطالب المستويات الخمسة ويؤكد أستاذ هويته.'}</p></div>`;
+      : `<div class="emp">${I('award')}<p>${SC.q || SC.state ? 'لا توجد شهادة بهذا البحث.' : 'لم تصدر أي شهادة بعد. تصدر وحدها عندما يجتاز الطالب المستويات الخمسة.'}</p></div>`;
     $('ce-t').onclick = async (e) => {
       const p = e.target.closest('[data-p]'),
         q = e.target.closest('[data-a]');
@@ -36054,8 +36050,8 @@ function sCopies() {
 // ---- النظام
 function sSystem() {
   stuLoad('admin-system', 'النظام', () => stu('system'), (r, b) => {
-    const S = [['register', 'تسجيل حسابات جديدة', 'إذا أوقفته، تنشئ أنت حسابات الطلاب من صفحة الحسابات'], ['chat', 'المساعد', 'لا يعمل أثناء الامتحان في كل الأحوال'], ['certs', 'إصدار الشهادات', 'إيقافه لا يمس الشهادات الصادرة']];
-    b.innerHTML = `<div class="g2 shm"><div class="card"><h2>تشغيل وإيقاف</h2><ul class="swl">${S.map(([k, t, d]) => `<li><label class="swr"><span><b>${t}</b><small>${d}</small></span><input type="checkbox" role="switch" data-k="${k}"${r.now[k] ? ' checked' : ''}><i></i></label></li>`).join('')}</ul><p class="xsm">وضع الصيانة وإيقاف الصفحات من <a href="#admin-switch">الصفحات والأقسام</a>، وفتح الامتحان وإغلاقه من <a href="#admin-results">النتائج</a>.</p></div><div class="card"><h2>محرك المحاكاة والتصحيح</h2><p class="ld">كل ورقة تُفحص بالمحرك الذي بدأت به، حتى لو حدّثت الموقع بعدها.</p><ul class="vls">${r.engines.map((x) => `<li><div><b dir="ltr">${x.id}</b><small>أول تشغيل ${x.date}، ${x.papers} ورقة</small></div>${x.id == r.engine ? '<span class="bdg inf">الحالي</span>' : ''}</li>`).join('')}</ul></div><div class="card"><h2>الروابط</h2><p class="xsm">رابط الطلاب</p><p><a class="lnk" href="/" target="_blank" rel="noopener" dir="ltr" translate="no">${esc(location.origin)}/</a></p><p class="xsm">رابط الإدارة، لك ولفريقك فقط</p><p><bdi dir="ltr" translate="no">${esc(location.origin + location.pathname)}</bdi></p><p class="xsm">الطالب لا يرى أدوات الإدارة ولا تعمل من رابطه. لتغيير الرابط اكتب الاسم الجديد في ملف <bdi dir="ltr">admin-link.txt</bdi> بجانب القاعدة ثم أعد التشغيل.</p></div><div class="card"><h2>الاستضافة</h2><p class="ld">${r.origin ? 'يعمل خلف رابط HTTPS.' : 'يعمل على هذا الجهاز وشبكته فقط، والاتصال غير مشفر. للإنترنت اقرأ EXAM-AR.txt.'}</p></div></div>`;
+    const S = [['register', 'تسجيل حسابات جديدة', 'إذا أوقفته، تنشئ أنت حسابات الطلاب من صفحة الحسابات'], ['chat', 'المساعد', 'لا يعمل أثناء الامتحان في كل الأحوال'], ['certs', 'إصدار الشهادات', 'إيقافه لا يمس الشهادات الصادرة'], ['ident', 'تأكيد الهوية قبل الشهادة', 'إذا كان متوقفًا تصدر الشهادة وحدها بعد المستوى الخامس']];
+    b.innerHTML = `<div class="g2 shm"><div class="card"><h2>تشغيل وإيقاف</h2><ul class="swl">${S.map(([k, t, d]) => `<li><label class="swr"><span><b>${t}</b><small>${d}</small></span><input type="checkbox" role="switch" data-k="${k}"${r.now[k] ? ' checked' : ''}><i></i></label></li>`).join('')}</ul><p class="xsm">وضع الصيانة وإيقاف الصفحات من <a href="#admin-switch">الصفحات والأقسام</a>، وفتح الامتحان وإغلاقه من <a href="#admin-results">النتائج</a>.</p></div><div class="card"><h2>محرك المحاكاة والتصحيح</h2><p class="ld">كل ورقة تُفحص بالمحرك الذي بدأت به، حتى لو حدّثت الموقع بعدها.</p><ul class="vls">${r.engines.map((x) => `<li><div><b dir="ltr">${x.id}</b><small>أول تشغيل ${x.date}، ${x.papers} ورقة</small></div>${x.id == r.engine ? '<span class="bdg inf">الحالي</span>' : ''}</li>`).join('')}</ul></div><div class="card"><h2>الروابط</h2><p class="xsm">رابط الطلاب</p><p><a class="lnk" href="/" target="_blank" rel="noopener" dir="ltr" translate="no">${esc(location.origin)}/</a></p><p class="xsm">رابط الإدارة، لك ولفريقك فقط</p><p><bdi dir="ltr" translate="no">${esc(location.origin + location.pathname)}</bdi></p><p class="xsm">الطالب لا يرى أدوات الإدارة ولا تعمل من رابطه. لتغيير الرابط اكتب الاسم الجديد في ملف <bdi dir="ltr">admin-link.txt</bdi> بجانب القاعدة ثم أعد التشغيل.</p></div><div class="card"><h2>الاستضافة</h2><p class="ld">${r.origin ? 'يعمل خلف رابط HTTPS.' : 'يعمل على هذا الجهاز وشبكته فقط، والاتصال غير مشفر. للإنترنت اقرأ EXAM-AR.txt.'}</p>${r.cloud?.on ? (r.cloud.error ? `<p class="xsm" role="alert">حفظ البيانات متوقف: <bdi>${esc(r.cloud.error)}</bdi></p>` : `<p class="xsm">${r.cloud.at ? 'البيانات محفوظة في مستودع GitHub الخاص.' : 'لم تُحفظ البيانات بعد.'}</p>`) + (r.cloud.at ? `<p class="xsm"><span>آخر حفظ</span> <bdi dir="ltr">${new Date(r.cloud.at * 1000).toLocaleTimeString('en-GB')}</bdi></p>` : '') : ''}</div></div>`;
     b.querySelector('.swl').onchange = (e) => busy(e.target, async () => {
       r.now[e.target.dataset.k] = e.target.checked;
       try {
