@@ -3540,6 +3540,12 @@ html.adm #ctb {
     padding: 8px;
   }
 }
+/* شاشة لابتوب: سبعة أقسام مع البحث في سطر واحد بلا تداخل */
+@media (min-width: 1041px) and (max-width: 1420px) {
+  #nv a .i {
+    display: none;
+  }
+}
 
 html.t-blue {
   --k0:#071329; --bg2:#0b1a34; --k1:#102240; --k2:#162e53; --k3:#1a3961;
@@ -16347,7 +16353,7 @@ FREE2.push(
 // قطع مشهورة أُضيفت في V6.3. بلا صورة حقيقية بعد
 if (typeof GUIDE != "undefined" && !GUIDE.cat.some((c) => c[0] == "esp-01")) {
   CAT.push(...[["ESP-01", "واي فاي ESP8266 رخيص يربط UNO بالشبكة", "U", 0], ["HC-06", "بلوتوث تابع، يستقبل من الهاتف", "U", 0], ["HM-10", "بلوتوث BLE منخفض الطاقة", "U", 0], ["SIM900", "شبكة هاتف 2G ورسائل SMS", "U", 0], ["ENC28J60", "شبكة سلكية رخيصة", "SPI", 0], ["LCD 20x4 I2C", "شاشة نصية بأربعة أسطر وعشرين حرفًا", "I2C", 0], ["MG996R", "سيرفو قوي بتروس معدنية", "D", 0], ["MG995", "سيرفو قوي بتروس معدنية، أقدم من MG996R", "D", 0], ["TMC2208", "مشغل محرك خطوي هادئ", "D", 0], ["SSR-40DA", "مرحل ساكن للأحمال الكبيرة", "D", 0], ["LM2596", "خافض فولتية حتى 3 أمبير", "-", 0], ["XL4015", "خافض فولتية حتى 5 أمبير", "-", 0], ["MT3608", "رافع فولتية صغير حتى 28V", "-", 0], ["XL6009", "رافع فولتية حتى 4 أمبير", "-", 0], ["TP4056", "شاحن بطارية ليثيوم بخلية واحدة", "-", 0], ["AMS1117", "منظم 3.3V أو 5V خطي", "-", 0], ["PAM8403", "مكبر صوت ستيريو 3 واط", "A", 0], ["LM386", "مكبر صوت بسيط لسماعة صغيرة", "A", 0], ["ISD1820", "يسجل مقطع صوت قصيرًا ويعيده", "D", 0], ["74HC165", "يزيد ثمانية مداخل بثلاثة أسلاك", "SPI", 0], ["ULN2803", "يشغل ثمانية أحمال صغيرة", "D", 0], ["AT24C32", "ذاكرة 4 كيلوبايت تحتفظ بالبيانات", "I2C", 0], ["AT24C256", "ذاكرة 32 كيلوبايت تحتفظ بالبيانات", "I2C", 0]]);
-  GUIDE.cat.push(...[["esp-01", "comm", -1, "", "", 0], ["hc-06", "comm", -1, "", "hc05", 0], ["hm-10", "comm", -1, "", "", 0], ["sim900", "comm", -1, "", "", 0], ["enc28j60", "comm", -1, "", "", 0], ["lcd-20x4-i2c", "screen", -1, "", "", 0], ["mg996r", "motor", -1, "", "servo", 0, "P"], ["mg995", "motor", -1, "", "servo", 0, "P"], ["tmc2208", "motor", -1, "", "nema17", 0], ["ssr-40da", "motor", -1, "", "relay", 0], ["lm2596", "power", -1, "", "", 0], ["xl4015", "power", -1, "", "", 0], ["mt3608", "power", -1, "", "", 0], ["xl6009", "power", -1, "", "", 0], ["tp4056", "power", -1, "", "", 0], ["ams1117", "power", -1, "", "", 0], ["pam8403", "audio", -1, "", "", 0], ["lm386", "audio", -1, "", "", 0], ["isd1820", "audio", -1, "", "", 0], ["74hc165", "aux", -1, "", "", 0], ["uln2803", "aux", -1, "", "", 0], ["at24c32", "aux", -1, "", "", 0], ["at24c256", "aux", -1, "", "", 0]]);
+  GUIDE.cat.push(...[["esp-01", "comm", 2635, "", "", 3], ["hc-06", "comm", -1, "", "hc05", 0], ["hm-10", "comm", 2636, "", "", 3], ["sim900", "comm", 2637, "", "", 3], ["enc28j60", "comm", 2642, "", "", 3], ["lcd-20x4-i2c", "screen", -1, "", "", 0], ["mg996r", "motor", -1, "", "servo", 0, "P"], ["mg995", "motor", -1, "", "servo", 0, "P"], ["tmc2208", "motor", 2638, "", "nema17", 3], ["ssr-40da", "motor", -1, "", "relay", 0], ["lm2596", "power", 2643, "", "", 3], ["xl4015", "power", 2644, "", "", 3], ["mt3608", "power", 2639, "", "", 3], ["xl6009", "power", 2645, "", "", 3], ["tp4056", "power", 2640, "", "", 3], ["ams1117", "power", -1, "", "", 0], ["pam8403", "audio", -1, "", "", 0], ["lm386", "audio", 2646, "", "", 3], ["isd1820", "audio", 2641, "", "", 3], ["74hc165", "aux", -1, "", "", 0], ["uln2803", "aux", 2647, "", "", 3], ["at24c32", "aux", -1, "", "", 0], ["at24c256", "aux", -1, "", "", 0]]);
 }
 const IFK = {};
 for (const k in D) {
@@ -35002,7 +35008,7 @@ function sampleDistance(q) {
     const near = x.ref && !x.ref.startsWith('l:') ? IH['part-' + x.ref] : null,
       gp = x.c && GP[x.c[2]];
     $('pgb').innerHTML =
-      `<p class="crm"><a href="#parts">القطع</a> / <a href="#parts-${x.s}">${SEC[x.s]}</a></p><div class="top1"><div><h1>${x.ar ? esc(x.ar) : ltr(x.en)}</h1>${x.ar ? `<div class="en">${esc(x.en)}</div>` : ''}<p class="su">${esc(x.sub)}</p><div class="ac">${k || gp || x.near ? `<button class="b1" id="x-l">افتحها في المختبر</button>` : ''}${favB(x.h)}${EB}</div><dl class="fx">${facts.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl></div><div class="shot">${x.img && !g ? `<img src="${blob(x.img)}" alt="صورة ${esc(x.en)}">` : g ? `<img src="${g.ph[0]}" alt="صورة ${esc(x.en)}" width="${g.ph[1]}" height="${g.ph[2]}">` : x.x ? (XPH[x.x] ? `<img src="${XPH[x.x]}" alt="صورة ${esc(x.en)}">` : `<span class="th" style="width:70%;height:80%">${thumb(x.x)}</span>`) : x.cell >= 0 ? cellI(x.cell) + (x.sim ? `<p class="smn">${SIMT}. اسم القطعة مكتوب عليها</p>` : '') : `<span class="th" style="width:70%;height:86%">${thumbCat(x.ci)}</span>`}</div></div>` +
+      `<p class="crm"><a href="#parts">القطع</a> / <a href="#parts-${x.s}">${SEC[x.s]}</a></p><div class="top1"><div><h1>${x.ar ? esc(x.ar) : ltr(x.en)}</h1>${x.ar ? `<div class="en">${esc(x.en)}</div>` : ''}<p class="su">${esc(x.sub)}</p><div class="ac">${k || gp || x.near ? `<button class="b1" id="x-l">افتحها في المختبر</button>` : ''}${favB(x.h)}${EB}</div><dl class="fx">${facts.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl></div><div class="shot">${x.img && !g ? `<img src="${blob(x.img)}" alt="صورة ${esc(x.en)}">` : g ? `<img src="${g.ph[0]}" alt="صورة ${esc(x.en)}" width="${g.ph[1]}" height="${g.ph[2]}">` : x.x ? (XPH[x.x] ? `<img src="${XPH[x.x]}" alt="صورة ${esc(x.en)}">` : `<span class="th" style="width:70%;height:80%">${thumb(x.x)}</span>`) : x.big ? `<img src="ph/s/${x.h}.webp" alt="صورة ${esc(x.en)}" width="440" height="440">` : x.cell >= 0 ? cellI(x.cell) + (x.sim ? `<p class="smn">${SIMT}. اسم القطعة مكتوب عليها</p>` : '') : `<span class="th" style="width:70%;height:86%">${thumbCat(x.ci)}</span>`}</div></div>` +
       warnT(x) +
       (k || gp ? TRY('جرّبها هنا') : '') +
       (d
@@ -35782,7 +35788,8 @@ function rebuild() {
               c: CAT[i],
               ci: i,
               cell: c[2],
-              sim: c[5] && c[2] >= 0 ? 1 : 0,
+              sim: c[5] == 2 && c[2] >= 0 ? 1 : 0,
+              big: c[5] == 3 ? 1 : 0,
               pt: i < N0,
               ref: c[4],
               ar: KIX[i]?.ar || '',
@@ -40877,7 +40884,7 @@ function sImages(h, keep) {
     ['رسوم إضافية', 'Marcin Wiśniowski و Thiago Vilella', 'MIT'],
     [
       'صور القطع',
-      'Adafruit و SparkFun و DFRobot و Seeed و Soldered و M5Stack و ESPHome و LILYGO و SimpleFOC و ArduPilot',
+      'Adafruit و SparkFun و DFRobot و Seeed و Soldered و M5Stack و ESPHome و LILYGO و SimpleFOC و ArduPilot و ControlEverything و Keyestudio و SunFounder و Waveshare و Pimoroni و OpenBCI و Tasmota و ESPEasy وآخرون',
       'مستودعاتهم المفتوحة',
     ],
     ['صور اللوحات', 'Arduino و Espressif و CircuitPython.org و MicroPython و Zephyr و PJRC', 'مستودعاتهم المفتوحة'],
