@@ -28553,12 +28553,45 @@ async function exLoad() {
   }
   if (location.hash == '#exam' && !document.documentElement.classList.contains('exon')) exHome();
 }
+// الخادم المجاني ينام. نوقظه من هنا، والطالب ينتظر في موقعنا بدل صفحة الاستضافة
+let exUp = null;
+function exWake() {
+  return (exUp ||= new Promise((done) => {
+    const end = Date.now() + 120000,
+      go = () => {
+        const i = new Image();
+        i.onload = () => done(true);
+        i.onerror = () => (Date.now() > end ? ((exUp = null), done(false)) : setTimeout(go, 2500));
+        i.src = window.DA_EXAM + '/da192.png?' + Date.now();
+      };
+    go();
+  }));
+}
+async function exGo(e) {
+  if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+  e.preventDefault();
+  const a = $('xgo'),
+    to = a.href;
+  if (a.dataset.w) return;
+  a.dataset.w = 1;
+  const t = setTimeout(() => {
+    if (!$('xgs')) return;
+    $('xgs').hidden = false;
+    $('xgs').textContent = 'نجهّز لك الامتحان. ثوانٍ ويفتح وحده.';
+  }, 600);
+  const ok = await exWake();
+  clearTimeout(t);
+  if (!$('xgo')) return; // ترك الصفحة وهو ينتظر
+  delete $('xgo').dataset.w;
+  if (ok) location.href = to;
+  else ($('xgs').hidden = false), ($('xgs').textContent = 'لم يرد الخادم. تأكد من الاتصال واضغط مرة أخرى.');
+}
 function exSide() {
   const s = EXM.s;
   if (EXM.off && HOST?.local)
     return '<div class="xcd"><h2>الاتصال ضعيف</h2><p>لم يرد الخادم. ما حفظته لا يضيع.</p><button class="b1" id="xag">أعد المحاولة</button></div>';
   if (EXM.off)
-    return `<div class="xcd">${window.DA_EXAM ? `<h2>ادخل الامتحان</h2><p>سجّل باسمك وإيميلك، واجتز المستويات، وتصدر شهادتك باسمك.</p><a class="b1" href="${esc(window.DA_EXAM)}/#exam">سجّل وابدأ</a>` : '<h2>جرّب نفسك</h2>'}<button class="${window.DA_EXAM ? 'b2' : 'b1'}" id="xdm">نموذج قصير: 6 أسئلة</button></div>`;
+    return `<div class="xcd">${window.DA_EXAM ? `<h2>ادخل الامتحان</h2><p>سجّل باسمك وإيميلك، واجتز المستويات، وتصدر شهادتك باسمك.</p><a class="b1" id="xgo" href="${esc(window.DA_EXAM)}/#exam">سجّل وابدأ</a><p class="xsm" id="xgs" role="status" hidden></p>` : '<h2>جرّب نفسك</h2>'}<button class="${window.DA_EXAM ? 'b2' : 'b1'}" id="xdm">نموذج قصير: 6 أسئلة</button></div>`;
   if (!s) return '<div class="xcd"><p>جارٍ الاتصال بالخادم…</p></div>';
   if (!s.user)
     return EXM.old
@@ -28620,6 +28653,7 @@ function exHome() {
   if (typed.length && $(focus)) $(focus).focus({ preventScroll: true });
   certFit();
   const on = (id, f) => $(id) && ($(id).onclick = () => Promise.resolve(f()).catch(exErr));
+  if ($('xgo')) ($('xgo').onclick = exGo), exWake();
   on('xag', () => ((EXM.off = false), (EXM.s = null), exHome(), exLoad()));
   if ($('xlg'))
     $('xlg').onsubmit = async (e) => {
