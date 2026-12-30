@@ -11573,7 +11573,22 @@ function localHost() {
       if (!r.ok) throw { code: r.status == 413 ? 'too_large' : r.status == 429 ? 'resource_exhausted' : 'server', text: x.error };
       return x;
     },
-    me = () => (LOCAL.wait ??= sesTok() && isDoor() ? post('/admin', { action: 'me' }).catch(() => ({})) : Promise.resolve({})).then((m) => (LOCAL.me = m)),
+    // انقطاع لحظي ليس خروجًا من الحساب: يعيد السؤال مرتين قبل أن يقول إن الاتصال ضعيف
+    ask = async (n = 0) => {
+      try {
+        return await post('/admin', { action: 'me' });
+      } catch (e) {
+        if (e.code != 'net') return {};
+        if (n > 1) return { net: 1 };
+        await new Promise((r) => setTimeout(r, 900 * (n + 1)));
+        return ask(n + 1);
+      }
+    },
+    me = () =>
+      (LOCAL.wait ??= sesTok() && isDoor() ? ask() : Promise.resolve({})).then((m) => {
+        if (m.net) LOCAL.wait = null;
+        return (LOCAL.me = m);
+      }),
     can = async (p) => !!(await me()).can?.includes(p);
   let all = null;
   const subs = [],
@@ -28428,7 +28443,7 @@ async function exApi(action, data = {}, path = '/exam') {
     });
     x = await r.json();
   } catch {
-    throw Object.assign(Error('تعذر الاتصال بالخادم. تأكد أن نافذة التشغيل مفتوحة.'), { off: 1 });
+    throw Object.assign(Error('تعذر الاتصال بالخادم. تأكد من النت وأعد المحاولة.'), { off: 1 });
   }
   if (!r.ok) throw Object.assign(Error(x.error || 'تعذر تنفيذ الطلب'), { status: r.status, off: r.status == 403 || r.status == 404 });
   return x;
@@ -28516,7 +28531,15 @@ function pExam(h) {
 }
 async function exLoad() {
   try {
-    EXM.s = await exApi('status');
+    for (let n = 0; ; n++)
+      try {
+        EXM.s = await exApi('status');
+        break;
+      } catch (e) {
+        // الخادم موجود لكن الاتصال انقطع: أعد المحاولة، ولا تعرض النموذج القصير بدل الامتحان
+        if (!HOST?.local || n > 1) throw e;
+        await new Promise((r) => setTimeout(r, 900 * (n + 1)));
+      }
     EXM.off = false;
     // رابط الصف ‎?class=رمز‎ يضم الطالب وحده بعد الدخول
     const c = new URLSearchParams(location.search).get('class');
@@ -28532,6 +28555,8 @@ async function exLoad() {
 }
 function exSide() {
   const s = EXM.s;
+  if (EXM.off && HOST?.local)
+    return '<div class="xcd"><h2>الاتصال ضعيف</h2><p>لم يرد الخادم. ما حفظته لا يضيع.</p><button class="b1" id="xag">أعد المحاولة</button></div>';
   if (EXM.off)
     return `<div class="xcd">${window.DA_EXAM ? `<h2>ادخل الامتحان</h2><p>سجّل باسمك وإيميلك، واجتز المستويات، وتصدر شهادتك باسمك.</p><a class="b1" href="${esc(window.DA_EXAM)}/#exam">سجّل وابدأ</a>` : '<h2>جرّب نفسك</h2>'}<button class="${window.DA_EXAM ? 'b2' : 'b1'}" id="xdm">نموذج قصير: 6 أسئلة</button></div>`;
   if (!s) return '<div class="xcd"><p>جارٍ الاتصال بالخادم…</p></div>';
@@ -28544,7 +28569,7 @@ function exSide() {
   if (s.change)
     return `<form class="xcd" id="xnp"><h2>اختر كلمة مرور جديدة</h2><p class="xsm">دخلت بكلمة مؤقتة أعطاك إياها الأستاذ. لا يفتح الامتحان قبل تغييرها.</p><label>كلمة المرور الجديدة<input class="fld" id="xp2" type="password" autocomplete="new-password" required minlength="10"></label><button class="b1">احفظها</button><p id="xer" class="xer" role="alert" hidden></p></form>`;
   const won = s.levels.filter((l) => l.won).length;
-  return `<div class="xcd"><div class="xhd"><div><h2>${esc(s.full || s.user)}</h2><p class="xsm">${won ? `اجتزت ${won} من 5` : 'لم تبدأ بعد'}</p></div><button class="b2 sm" id="xout">خروج</button></div>${
+  return `<div class="xcd"><div class="xhd"><div><h2>${esc(s.full || s.user)}</h2><p class="xsm">${won ? `اجتزت ${won} من 5` : s.levels.some((l) => l.tries) ? 'لم تجتز المستوى 1 بعد' : 'لم تبدأ بعد'}</p></div><button class="b2 sm" id="xout">خروج</button></div>${
     s.full
       ? ''
       : `<label>اسمك الكامل كما يظهر في الشهادة<input class="fld" id="xf" maxlength="60" autocomplete="name" placeholder="مثال: علي حسن محمد"></label>`
@@ -28560,7 +28585,9 @@ function exSide() {
 }
 function exHome() {
   const s = EXM.s,
-    u = s?.user && !s.change;
+    u = s?.user && !s.change,
+    typed = [...document.querySelectorAll('#xlg input[id]')].filter((x) => x.value).map((x) => [x.id, x.value]),
+    focus = document.activeElement?.id;
   $('pgb').innerHTML = `<div class="xam"><div class="xtp"><h1>امتحان Decoding Arduino</h1><p class="ld">خمسة مستويات من أول ليد إلى مشروع كامل. اجتزها كلها وتصدر شهادتك باسمك.</p></div>${EXM.s?.rules && !EXM.s.rules.levels.some((l) => l.on) ? `<div class="xcl_" role="status">${exI('clock')}<div><h2>الامتحانات مغلقة حاليًا</h2><p>لا توجد مستويات متاحة في الوقت الحالي. تابع إعلانات المنصة لمعرفة موعد الامتحان القادم.${s?.active ? ' ورقتك المفتوحة لا تتأثر، أكملها قبل أن ينتهي وقتها.' : ''}</p></div></div>` : ''}<div class="xgr"><ol class="xlv">${EXM.s?.rules?.start && Date.now() / 1000 < EXM.s.rules.start ? `<p class="xap">يبدأ الامتحان ${exDay(EXM.s.rules.start)}</p>` : EXM.s?.rules?.end ? `<p class="xap">${Date.now() / 1000 < EXM.s.rules.end ? 'ينتهي موعد الامتحان' : 'انتهى موعد الامتحان'} ${exDay(EXM.s.rules.end)}</p>` : ''}${exLv
     .map(([n, d], i) => {
       const v = exR(i);
@@ -28575,9 +28602,9 @@ function exHome() {
             : l?.pend
               ? 'سُلّمت، والجزء العملي قيد الفحص'
               : l?.wait
-              ? `آخر درجة ${l.best}. تعيده ${exWait(l.wait)}`
+              ? `لم تجتزه. درجتك ${l.best} والنجاح من ${v?.need}. تعيده ${exWait(l.wait)}`
               : lock && v?.on !== false
-                ? 'يفتح بعد المستوى السابق'
+                ? `مقفل. يفتح عندما تجتاز المستوى ${i}`
                 : u && s.shut && !s.owner
                   ? 'الامتحان مغلق الآن. انتظر الأستاذ'
                 : !v ? '' : !v.on ? 'متوقف الآن' : `النجاح من ${v.need}، والوقت ${v.minutes} دقيقة، والعملي ${v.lab}%`
@@ -28588,8 +28615,12 @@ function exHome() {
       }</li>`;
     })
     .join('')}</ol><aside>${exSide()}</aside></div><section><div class="hh"><div><h2>شهادتك</h2></div><a class="b2" href="#verify">تحقق من شهادة</a></div><div class="crb">${certHtml(exSample)}</div></section></div>`;
+  // الصفحة تُرسم من جديد عندما يصل رد الخادم: ما بدأ الطالب يكتبه يبقى
+  for (const [k, v] of typed) if ($(k)) $(k).value = v;
+  if (typed.length && $(focus)) $(focus).focus({ preventScroll: true });
   certFit();
   const on = (id, f) => $(id) && ($(id).onclick = () => Promise.resolve(f()).catch(exErr));
+  on('xag', () => ((EXM.off = false), (EXM.s = null), exHome(), exLoad()));
   if ($('xlg'))
     $('xlg').onsubmit = async (e) => {
       e.preventDefault();
@@ -28990,6 +29021,7 @@ function exResult(r, late) {
   const bar = (n, g, p) => `<div><dt>${n}</dt><dd><i style="width:${(g / p) * 100}%"></i></dd><b dir="ltr">${g} / ${p}</b></div>`,
     lab = labs.length && !pend ? Math.round(labs.reduce((a, x) => a + x.got, 0) / labs.length) : null,
     rev = [...new Set([...r.parts.filter((x) => x[2] < x[1]).map((x) => x[3]), ...labs.filter((x) => x.got != null && x.got < 100 && x.link && x.link != 'lab').map((x) => x.link)])],
+    next = r.won && !r.demo && r.level < 5 && st?.levels?.[r.level]?.open && !st.levels[r.level].won ? r.level + 1 : 0,
     fin = r.won && st?.cert && !st.cert.void && r.level == 5,
     title = r.demo ? (r.won ? 'أحسنت' : 'تحتاج مراجعة') : pend ? 'وصلت ورقتك' : r.won ? (fin ? 'اجتزت المستويات الخمسة' : `اجتزت المستوى ${r.level}`) : r.unsure && r.score >= r.need ? 'درجتك تكفي، والسلامة لم تُؤكد بعد' : 'لم تجتز هذه المرة',
     why = r.demo
@@ -29006,19 +29038,25 @@ function exResult(r, late) {
             : r.level < 5
               ? `فُتح لك المستوى ${r.level + 1}: ${exLv[r.level][0]}.`
               : 'أكمل المستويات الباقية لتصدر شهادتك.'
-          : `النجاح من ${r.need}${lab != null && lab < r.labpass ? `، والعملي وحده يحتاج ${r.labpass} على الأقل` : ''}${r.theory != null && labs.length && r.theory < r.thpass ? `، والنظري وحده يحتاج ${r.thpass} على الأقل` : ''}${r.unsafe ? '، والدائرة فيها خطأ سلامة' : r.low?.length ? `، وكل مهمة عملية وحدها تحتاج ${r.taskmin}، ولم تصل إليها: ${r.low.map(esc).join('، ')}` : r.unsure ? '، وسلامة دائرتك لم تُؤكد بعد، والقرار عند المدير' : ''}. ${wait ? 'تعيد المستوى ' + exWait(wait) + ' بورقة جديدة.' : ''}`;
-  $('pgb').innerHTML = `<div class="xam xrs">${pend ? '' : `<div class="xsc ${r.won ? 'won' : ''}"><strong>${r.score}</strong><span>من 100</span></div>`}<h1>${title}</h1><p class="ld">${late ? 'انتهى الوقت قبل وصول التسليم، فحُسبت آخر أجوبة محفوظة. ' : ''}${why}</p>${
+          : `${r.score < r.need ? `درجتك ${r.score}، والنجاح` : 'النجاح'} من ${r.need}${lab != null && lab < r.labpass ? `، والعملي وحده يحتاج ${r.labpass} على الأقل` : ''}${r.theory != null && labs.length && r.theory < r.thpass ? `، والنظري وحده يحتاج ${r.thpass} على الأقل` : ''}${r.unsafe ? '، والدائرة فيها خطأ سلامة' : r.low?.length ? `، وكل مهمة عملية وحدها تحتاج ${r.taskmin}، ولم تصل إليها: ${r.low.map(esc).join('، ')}` : r.unsure ? '، وسلامة دائرتك لم تُؤكد بعد، والقرار عند المدير' : ''}. ${wait ? 'تعيد المستوى ' + exWait(wait) + ' بورقة جديدة.' : ''}${r.level < 5 ? ` المستوى ${r.level + 1} يبقى مقفلًا حتى تجتاز هذا المستوى.` : ''}`;
+  $('pgb').innerHTML = `<div class="xam xrs">${pend ? '' : `<div class="xsc ${r.won ? 'won' : ''}"><strong>${r.score}</strong><span>من 100</span></div>`}<h1>${title}</h1><p class="ld">${late ? 'انتهى الوقت قبل وصول التسليم، فحُسبت آخر أجوبة محفوظة. ' : ''}${why}</p>${next ? `<div class="xrw"><button class="b1" id="xnx">ابدأ المستوى ${next}</button></div>` : ''}${
     labs.length ? `<dl class="xpt xp2">${bar(`النظري (${100 - r.weight}%)`, r.theory, 100)}${lab == null ? '' : bar(`العملي (${r.weight}%)`, lab, 100)}</dl>` : ''
   }${labs
     .map((x) => `<section class="xck"><h2>${esc(x.name)}<span>${x.stuck ? 'ينتظر أستاذك' : x.got == null ? 'قيد الفحص' : x.got + ' من 100'}</span></h2><ul>${x.checks.map((c) => `<li class="${c[2] ? 'ok' : 'no'}">${exI(c[2] ? 'check' : 'x')}<span>${esc(c[1])}</span></li>`).join('')}</ul>${x.by ? `<p class="xsm">راجعها أستاذك: ${esc(x.why)}</p>` : ''}</section>`)
     .join('')}${labs.length ? '<h2>تفاصيل النظري</h2>' : ''}<dl class="xpt">${Object.keys(sum)
     .map((k) => bar(exK[k], ...sum[k]))
-    .join('')}</dl>${rev.length ? `<h2>راجع هذه المواضيع</h2><p class="xrv">${rev.map((l) => `<a href="#${l}">${esc(exLink(l))}</a>`).join('')}</p>` : ''}<div class="xrw">${r.demo ? '<button class="b1" id="xdm">نموذج جديد</button>' : ''}${fin ? `<button class="b1" id="xct">${exI('star')}افتح الشهادة</button>` : ''}<button class="${fin || r.demo ? 'b2' : 'b1'}" id="xhm">صفحة المستويات</button>${r.demo || pend || r.appeal ? '' : '<button class="b2" id="xpl">اعترض على النتيجة</button>'}</div>${r.appeal ? `<p class="xap"><b>اعتراضك:</b> ${esc(r.appeal[0])}<br>${r.appeal[1] ? `<b>رد الأستاذ:</b> ${esc(r.appeal[1])}` : 'لم يرد الأستاذ بعد.'}</p>` : ''}<p id="xer" class="xer" role="alert" hidden></p></div>`;
+    .join('')}</dl>${rev.length ? `<h2>راجع هذه المواضيع</h2><p class="xrv">${rev.map((l) => `<a href="#${l}">${esc(exLink(l))}</a>`).join('')}</p>` : ''}<div class="xrw">${r.demo ? '<button class="b1" id="xdm">نموذج جديد</button>' : ''}${fin ? `<button class="b1" id="xct">${exI('star')}افتح الشهادة</button>` : ''}<button class="${fin || r.demo || next ? 'b2' : 'b1'}" id="xhm">صفحة المستويات</button>${r.demo || pend || r.appeal ? '' : '<button class="b2" id="xpl">اعترض على النتيجة</button>'}</div>${r.appeal ? `<p class="xap"><b>اعتراضك:</b> ${esc(r.appeal[0])}<br>${r.appeal[1] ? `<b>رد الأستاذ:</b> ${esc(r.appeal[1])}` : 'لم يرد الأستاذ بعد.'}</p>` : ''}<p id="xer" class="xer" role="alert" hidden></p></div>`;
   $('xhm').onclick = () => {
     exHome();
     scrollTo(0, 0);
   };
   if ($('xdm')) $('xdm').onclick = exDemo;
+  if ($('xnx'))
+    $('xnx').onclick = () => {
+      exHome();
+      scrollTo(0, 0);
+      $('pgb').querySelector(`[data-lv="${next}"]`)?.click();
+    };
   if ($('xpl'))
     $('xpl').onclick = async () => {
       const q = await exForm('اعتراض على النتيجة', [['text', 'اكتب ما الذي حُسب خطأ. يقرؤه أستاذك ويرد عليك', '', 'area']], 'أرسل');
@@ -31876,6 +31914,9 @@ const EN_ = {
  "أكّد": "Confirm",
  "جارٍ التحميل…": "Loading…",
  "أعد المحاولة": "Try again",
+ "الاتصال ضعيف": "Weak connection",
+ "حسابك ما زال مفتوحًا، لكن الخادم لم يرد.": "You are still signed in, but the server did not answer.",
+ "تعذر الاتصال بالخادم. تأكد من النت وأعد المحاولة.": "Could not reach the server. Check your connection and try again.",
  "رمز التحقق": "Verification code",
  "اكتب الأرقام الستة من تطبيق المصادقة. إذا ضاع هاتفك فاكتب أحد رموز الاسترداد.": "Enter the six digits from your authenticator app. If you lost your phone, enter one of your recovery codes.",
  "الرمز": "Code",
@@ -35435,11 +35476,14 @@ async function stuLoad(h, title, get, draw, act = '') {
 function stuGate() {
   const m = LOCAL.me || {},
     F = (t, p, f, b) => `<form class="gte lgn" id="sg">${I('shield')}<h1>${t}</h1><p class="ld">${p}</p>${f}<p id="sg-e" class="err1" role="alert"></p><button class="b1">${b}</button></form>`;
+  const kind = m.locked ? 'code' : m.user || 'in';
+  if ($('sg')?.dataset.k == kind) return; // مرسومة، وقد يكون المستخدم بدأ يكتب فيها
   $('pgb').innerHTML = m.locked
     ? F('رمز التحقق', 'اكتب الأرقام الستة من تطبيق المصادقة. إذا ضاع هاتفك فاكتب أحد رموز الاسترداد.', '<label>الرمز<input class="fld" id="sg-1" dir="ltr" autocomplete="one-time-code" autocapitalize="characters" maxlength="14" required></label>', 'تأكيد')
     : m.user
       ? F('هذه الصفحة لفريق الموقع', `أنت داخل بحساب ${esc(m.user)}، وليس له دور في الفريق. إذا كنت صاحب الموقع وهذه أول مرة، فاكتب رمز المدير الظاهر في نافذة تشغيل الخادم.`, '<label>الرمز<input class="fld" id="sg-1" dir="ltr" autocomplete="off" required></label>', 'تأكيد') + '<p class="gtx"><button class="b2" data-out>ادخل بحساب آخر</button></p>'
       : F('دخول لوحة الإدارة', 'بحسابك نفسه في صفحة الامتحان.', '<label>الإيميل<input class="fld" id="sg-1" dir="ltr" autocomplete="username" autocapitalize="none" required></label><label>كلمة المرور<input class="fld" id="sg-2" type="password" dir="ltr" autocomplete="current-password" required></label>', 'دخول') + '<p class="gtx">ليس لك حساب؟ أنشئه من <a href="#exam">صفحة الامتحان</a> ثم ارجع هنا.</p>';
+  $('sg').dataset.k = kind;
   $('sg').onsubmit = async (e) => {
     e.preventDefault();
     const b = $('sg').querySelector('.b1');
@@ -35461,6 +35505,11 @@ function stuPage(h) {
   if (!LOCAL.me) {
     $('pgb').innerHTML = '<p class="ld">جارٍ التحميل…</p>';
     HOST.me().then(() => location.hash.slice(1) == h && pAdmin(h));
+    return true;
+  }
+  if (LOCAL.me.net) {
+    LOCAL.me = null;
+    $('pgb').innerHTML = '<div class="gte lgn"><h1>الاتصال ضعيف</h1><p class="ld">حسابك ما زال مفتوحًا، لكن الخادم لم يرد.</p><button class="b1" data-reload>أعد المحاولة</button></div>';
     return true;
   }
   if (!LOCAL.me.role || LOCAL.me.locked) return stuGate(), true;
