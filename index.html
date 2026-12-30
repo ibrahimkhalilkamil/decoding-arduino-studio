@@ -2236,7 +2236,7 @@ pre code {
     background: var(--k1);
     border-top: 1px solid var(--ln);
     display: grid;
-    grid-template-columns: repeat(6, 1fr);
+    grid-template-columns: repeat(7, minmax(0, 1fr));
     gap: 0;
     padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
     z-index: 21;
@@ -3371,6 +3371,176 @@ html.adm #ctb {
   margin: 6px 0 0;
 }
 
+/* صفحة اللعب للشاشات الملونة */
+.cgw {
+  display: grid;
+  grid-template-columns: minmax(0, 560px) minmax(260px, 1fr);
+  gap: 32px;
+  align-items: start;
+}
+.cgb {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 6px 0 12px;
+}
+.cgb h1 {
+  flex: 1;
+  margin: 0;
+  font-size: clamp(22px, 3.4vw, 34px);
+}
+.cgd {
+  position: relative;
+  padding: 12px;
+  border-radius: 20px;
+  background: #0b1530;
+}
+.cgd canvas {
+  display: block;
+  width: min(100%, 60vh);
+  aspect-ratio: 1;
+  margin: auto;
+  border-radius: 6px;
+  image-rendering: pixelated;
+  touch-action: none;
+}
+.cgd.h canvas {
+  width: 100%;
+  aspect-ratio: 4/3;
+}
+.cgd .b1 {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 160px;
+  height: 60px;
+  font-size: 20px;
+  justify-content: center;
+}
+.cge {
+  color: #fff;
+  background: #b3261e;
+  border-radius: 12px;
+  padding: 10px 14px;
+}
+.cgp {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  margin: 14px 0;
+  direction: ltr;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.cgp > div:not(.cgst) {
+  display: flex;
+  gap: 8px;
+}
+.cgp p {
+  flex: 1;
+  direction: rtl;
+  text-align: center;
+  margin: 0;
+}
+.cgst {
+  width: 168px;
+  height: 168px;
+  flex: none;
+  position: relative;
+  border-radius: 50%;
+  background: #0b1530;
+  touch-action: none;
+}
+.cgst span {
+  position: absolute;
+  color: #ffd24a;
+  font-size: 22px;
+  line-height: 1;
+  transform: translate(-50%, -50%);
+}
+.cgst i {
+  position: absolute;
+  width: 66px;
+  height: 66px;
+  left: 51px;
+  top: 51px;
+  border-radius: 50%;
+  background: #ffd24a;
+  pointer-events: none;
+}
+.cgk {
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  background: #d9302f;
+  color: #fff;
+  font-weight: 700;
+  font-size: 18px;
+  touch-action: none;
+}
+.cgk.s {
+  width: 76px;
+  height: 76px;
+  font-size: 15px;
+}
+.cgk.b {
+  background: #1f5fd0;
+}
+.cgk.w {
+  width: 47%;
+  height: 120px;
+  border-radius: 24px;
+  font-size: 20px;
+}
+.cgk.on {
+  filter: brightness(0.7);
+}
+.cgi ol {
+  padding-inline-start: 20px;
+  margin: 0 0 12px;
+}
+.cgi .r2 {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 16px 0;
+}
+.cgc {
+  overflow: auto;
+  max-height: 520px;
+  margin-top: 22px;
+  padding: 16px;
+  border-radius: 14px;
+  background: #0b1530;
+  color: #dfe9fb;
+  text-align: left;
+  font: 13px/1.6 Mono, Consolas, monospace;
+}
+@media (max-width: 820px) {
+  .cgw {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+}
+#page .cgb h1 {
+  font-size: clamp(21px, 2.6vw, 32px);
+}
+@media (max-width: 820px) {
+  html.gam #nv {
+    display: none;
+  }
+  html.gam #page {
+    padding-block: 10px 28px;
+  }
+  html.gam .crm {
+    margin: 0;
+  }
+  html.gam .cgd {
+    padding: 8px;
+  }
+}
+
 html.t-blue {
   --k0:#071329; --bg2:#0b1a34; --k1:#102240; --k2:#162e53; --k3:#1a3961;
   --gold:#57dbff; --gt:#67defc; --gold2:#aceeff; --nav:#071329f5; --mut:#b5c8e3;
@@ -3597,7 +3767,7 @@ html:is(.sub,.maint) #hsf{display:none}
  .quick select,.quick a{font-size:14px}
 }
 @media(max-width:820px){
- #hd #nv a{display:flex;flex-direction:column;gap:2px;font-size:12px;padding:5px 0}
+ #hd #nv a{display:flex;flex-direction:column;gap:2px;font-size:11.5px;padding:5px 0}
  #hd #nv svg{display:block}
  #hd .wrap{flex-wrap:wrap;height:auto;min-height:58px;padding-block:6px}
  #hd #hsf{order:9;flex-basis:100%;width:100%;max-width:none;margin:0 auto}
@@ -9143,7 +9313,7 @@ html.studio-active{overflow:hidden}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="defs"></defs><defs><symbol id="i-search" viewBox="0 0 24 24"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20.500 20.500 16 16"/></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.500A8.500 8.500 0 1 1 9.500 4 6.800 6.800 0 0 0 20 14.500z"/></symbol><symbol id="i-sun" viewBox="0 0 24 24"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M5.300 18.700l1.400-1.400M17.300 6.700l1.400-1.400"/></symbol><symbol id="i-save" viewBox="0 0 24 24"><path d="M6.500 3.500h11v17L12 16.500l-5.500 4z"/></symbol><symbol id="i-arrow" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20l1-4.500L16 4.500a2 2 0 0 1 3 0l.5.500a2 2 0 0 1 0 3L8.500 19zM14 6.500l3.500 3.500"/></symbol><symbol id="i-trash" viewBox="0 0 24 24"><path d="M4.500 7h15M9.500 7V4h5v3M6.500 7l1 13h9l1-13M10.500 11v5M13.500 11v5"/></symbol><symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></symbol><symbol id="i-eyex" viewBox="0 0 24 24"><path d="M4 4l16 16M9.500 6A9 9 0 0 1 12 5.500c6 0 9.500 6.500 9.500 6.500a17 17 0 0 1-3 3.700M6 8a17 17 0 0 0-3.500 4S6 18.500 12 18.500a9 9 0 0 0 3.500-.7"/></symbol><symbol id="i-up" viewBox="0 0 24 24"><path d="M12 15.500V4M7 8.500l5-4.500 5 4.500M4 15v3a2.500 2.500 0 0 0 2.500 2.500h11A2.500 2.500 0 0 0 20 18v-3"/></symbol><symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11.500M7 11l5 4.500 5-4.500M4 15v3a2.500 2.500 0 0 0 2.500 2.500h11A2.500 2.500 0 0 0 20 18v-3"/></symbol><symbol id="i-home" viewBox="0 0 24 24"><path d="M3.500 10.500 12 3.500l8.500 7V19a1.500 1.500 0 0 1-1.500 1.500h-4v-6H9v6H5A1.500 1.500 0 0 1 3.500 19z"/></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2.800 4.500 5.800v5.700c0 4.600 3.100 8.600 7.500 9.700 4.400-1.100 7.500-5.100 7.500-9.700V5.800zM8.800 12l2.300 2.300 4.200-4.400"/></symbol><symbol id="i-paint" viewBox="0 0 24 24"><path d="M12 3.500a8.500 8.500 0 0 0 0 17c1.500 0 2-1 1.500-2.200-.6-1.500.3-2.800 2-2.800H18a2.500 2.500 0 0 0 2.500-2.500c0-5.200-3.800-9.500-8.500-9.500zM7.800 12v.1M9.800 8v.1M14.200 8v.1"/></symbol><symbol id="i-text" viewBox="0 0 24 24"><path d="M5 7V5h14v2M12 5v14M9 19h6"/></symbol><symbol id="i-db" viewBox="0 0 24 24"><path d="M12 4c4.500 0 7.500 1.300 7.500 3s-3 3-7.500 3-7.500-1.300-7.500-3S7.500 4 12 4zM4.500 7v5c0 1.700 3 3 7.500 3s7.500-1.300 7.500-3V7M4.500 12v5c0 1.700 3 3 7.500 3s7.500-1.300 7.500-3v-5"/></symbol><symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5M4 9h10.500a5.500 5.500 0 0 1 0 11H11"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></symbol><symbol id="i-wire" viewBox="0 0 24 24"><path d="M5 19c0-8 14-6 14-14M5 21a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM19 7a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/></symbol><symbol id="i-code" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></symbol><symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2.500 4.500 13.500H11l-1 8 8.500-11H12z"/></symbol><symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6L4.500 18.500A1.700 1.700 0 0 0 6 21h12a1.700 1.700 0 0 0 1.500-2.500L14 9V3M7.500 15h9"/></symbol><symbol id="i-chip" viewBox="0 0 24 24"><path d="M7 7h10v10H7zM10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"/></symbol><symbol id="i-folder" viewBox="0 0 24 24"><path d="M3.500 6A1.500 1.500 0 0 1 5 4.500h4l2 2.500h8A1.500 1.500 0 0 1 20.500 8.500V18a1.500 1.500 0 0 1-1.500 1.500H5A1.500 1.500 0 0 1 3.500 18z"/></symbol><symbol id="i-book" viewBox="0 0 24 24"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11"/></symbol><symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.500l2.600 5.400 5.900.8-4.300 4.100 1 5.900L12 16.900l-5.200 2.800 1-5.900L3.500 9.700l5.900-.8z"/></symbol><symbol id="i-s-med" viewBox="0 0 24 24"><path d="M12 20C4 14.500 3.500 9.500 6.500 7S12 8 12 9.500C12 8 14.500 4.500 17.500 7S20 14.500 12 20zM6 12.500h3l1.500-2.500 2 5 1.500-2.500h4"/></symbol><symbol id="i-s-gas" viewBox="0 0 24 24"><path d="M12 3q6 5.500 6 11a6 6 0 0 1-12 0q0-3.500 3-6 0 3 2 4 2-4 1-9z"/></symbol><symbol id="i-s-temp" viewBox="0 0 24 24"><path d="M10 13.500V5.500a2 2 0 0 1 4 0v8a4 4 0 1 1-4 0zM12 9v7M17.500 6h2.500M17.500 10h2.500"/></symbol><symbol id="i-s-press" viewBox="0 0 24 24"><path d="M4 17a8.500 8.500 0 1 1 16 0M12 15l4-5M12 17a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/></symbol><symbol id="i-s-dist" viewBox="0 0 24 24"><path d="M3.500 9h17v6h-17zM7.500 9v3M11 9v2M14.500 9v3M18 9v2"/></symbol><symbol id="i-s-move" viewBox="0 0 24 24"><path d="M12 3v18M3 12h18M12 3l-2.500 2.500M12 3l2.500 2.500M12 21l-2.500-2.500M12 21l2.500-2.500M3 12l2.500-2.500M3 12l2.500 2.500M21 12l-2.500-2.500M21 12l-2.500 2.500"/></symbol><symbol id="i-s-light" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3 11.200V15h6v-.8A6 6 0 0 0 12 3z"/></symbol><symbol id="i-s-sound" viewBox="0 0 24 24"><path d="M4 9.500v5h4l5 4v-13l-5 4zM16.500 9q2 3 0 6M19 6.500q4 5.500 0 11"/></symbol><symbol id="i-s-water" viewBox="0 0 24 24"><path d="M12 3.500S5.500 10.500 5.500 15a6.500 6.500 0 0 0 13 0C18.500 10.500 12 3.500 12 3.500zM9 15.500a3 3 0 0 0 3 3"/></symbol><symbol id="i-s-force" viewBox="0 0 24 24"><path d="M6.500 9h11l2.500 11H4zM12 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/></symbol><symbol id="i-s-elec" viewBox="0 0 24 24"><path d="M13 2.500 4.500 13.500H11l-1 8 8.500-11H12z"/></symbol><symbol id="i-s-id" viewBox="0 0 24 24"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11zM12 12.500a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5z"/></symbol><symbol id="i-s-angle" viewBox="0 0 24 24"><path d="M5 4v15h15M5 12a7 7 0 0 1 7 7"/></symbol><symbol id="i-s-input" viewBox="0 0 24 24"><path d="M7 11h10v8H7zM9.500 11V8h5v3M12 2.500v3M4 21h16"/></symbol><symbol id="i-s-motor" viewBox="0 0 24 24"><path d="M4 8h11v8H4zM15 10.500h5v3h-5M7 8V5.500h5V8M7 16v2.500h5V16"/></symbol><symbol id="i-s-screen" viewBox="0 0 24 24"><path d="M3 5h18v12H3zM9 20.500h6M7 9h6M7 12.500h10"/></symbol><symbol id="i-s-basic" viewBox="0 0 24 24"><path d="M2.500 12h4l1.500-4 3 8 3-8 3 8 1.500-4h3"/></symbol><symbol id="i-s-comm" viewBox="0 0 24 24"><path d="M12 19v.1M8.500 15.500a5 5 0 0 1 7 0M5.500 12.500a9.200 9.200 0 0 1 13 0M2.800 9.500a13 13 0 0 1 18.400 0"/></symbol><symbol id="i-s-aux" viewBox="0 0 24 24"><path d="M14.500 6.500a4 4 0 0 1 5-1l-2.500 2.500 1.500 1.500L21 7a4 4 0 0 1-5.500 5L8 19.500a2 2 0 0 1-3-3L12.500 9a4 4 0 0 1 2-2.500z"/></symbol><symbol id="i-grid" viewBox="0 0 24 24"><path d="M3.500 3.500h7v7h-7zM13.500 3.500h7v7h-7zM3.500 13.500h7v7h-7zM13.500 13.500h7v7h-7z"/></symbol><symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11.500H11L6.500 20v-3.500H4zM8 9.500h8M8 12.500h5"/></symbol><symbol id="i-send" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol><symbol id="i-stop" viewBox="0 0 24 24"><path d="M7.500 7.500h9v9h-9z"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500"/></symbol><symbol id="i-s-led" viewBox="0 0 24 24"><path d="M12 3.500a6 6 0 0 0-6 6V15h12V9.500a6 6 0 0 0-6-6zM4.500 15h15v2.500h-15zM9 17.500V21M15 17.500V21"/></symbol><symbol id="i-s-mcu" viewBox="0 0 24 24"><path d="M7 7h10v10H7zM10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"/></symbol><symbol id="i-s-power" viewBox="0 0 24 24"><path d="M6 7h11v10H6zM17 10h2.500v4H17M11.500 8.800l-2.200 3.700h3.400l-2.200 3"/></symbol><symbol id="i-s-audio" viewBox="0 0 24 24"><path d="M7 3.500h10v17H7zM12 12a2.800 2.800 0 1 0 0 5.600 2.800 2.800 0 0 0 0-5.600zM12 6.500a1.300 1.300 0 1 0 0 2.600 1.300 1.300 0 0 0 0-2.600z"/></symbol><symbol id="i-back" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol><symbol id="i-power" viewBox="0 0 24 24"><path d="M12 3v9M7 6.500a7.500 7.500 0 1 0 10 0"/></symbol><symbol id="i-mail" viewBox="0 0 24 24"><path d="M4 6h16v12H4zM4 7l8 6 8-6"/></symbol><symbol id="i-phone" viewBox="0 0 24 24"><path d="M8 3h8a1.500 1.500 0 0 1 1.500 1.500v15A1.500 1.500 0 0 1 16 21H8a1.500 1.500 0 0 1-1.500-1.500v-15A1.500 1.500 0 0 1 8 3zM10.500 18h3"/></symbol><symbol id="i-cam" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4zM12 10a3.500 3.500 0 1 0 .01 0"/></symbol><symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1"/></symbol><symbol id="i-bars" viewBox="0 0 24 24"><path d="M5 20V11M12 20V4M19 20v-6"/></symbol><symbol id="i-out" viewBox="0 0 24 24"><path d="M14 4h5v16h-5M4 12h11M11 8l4 4-4 4"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol><symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol><symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16.500V11a6 6 0 0 1 12 0v5.500l1.500 1.500h-15zM10 20.800h4"/></symbol><symbol id="i-user" viewBox="0 0 24 24"><path d="M12 4a4 4 0 1 0 .01 0M4.500 20.500a7.500 7.500 0 0 1 15 0"/></symbol><symbol id="i-users" viewBox="0 0 24 24"><path d="M9 5a3.500 3.500 0 1 0 .01 0M2.500 19.500a6.500 6.500 0 0 1 13 0M16 5.500a3 3 0 0 1 0 6M18 14a6 6 0 0 1 3.500 5.500"/></symbol><symbol id="i-globe" viewBox="0 0 24 24"><path d="M12 3.500a8.500 8.500 0 1 0 .01 0M3.500 12h17M12 3.500c4.500 5 4.500 12 0 17M12 3.500c-4.500 5-4.500 12 0 17"/></symbol><symbol id="i-award" viewBox="0 0 24 24"><path d="M12 3.500a5.500 5.500 0 1 0 .01 0M8.500 13.500 7 21l5-2.500 5 2.500-1.500-7.500"/></symbol><symbol id="i-cal" viewBox="0 0 24 24"><path d="M4 6h16v14H4zM4 10.500h16M8 3.500V7M16 3.500V7"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><path d="M12 3.500a8.500 8.500 0 1 0 .01 0M12 7.500V12l3 2"/></symbol><symbol id="i-side" viewBox="0 0 24 24"><path d="M3.500 5h17v14h-17zM15 5v14"/></symbol><symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4.500 6h.01M4.500 12h.01M4.500 18h.01"/></symbol><symbol id="mk0" viewBox="0 0 40 40"><path d="M14 4h6a16 16 0 0 1 0 32h-6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z" fill="var(--lb)"/><path d="M6 10h7M6 20h7M6 30h7" stroke="var(--lb)" stroke-width="3" stroke-linecap="round"/><g fill="var(--lb)"><circle cx="4.500" cy="10" r="2.700"/><circle cx="4.500" cy="20" r="2.700"/><circle cx="4.500" cy="30" r="2.700"/></g><path d="M17 27.500l6-15 6 15M19.500 22.500h7" fill="none" stroke="var(--la)" stroke-width="3.300" stroke-linejoin="round" stroke-linecap="round"/></symbol></defs></svg>
 <div id="ownb" hidden>وضع الصيانة مفعّل: الزوار لا يرون الموقع الآن. <a href="#admin-switch">غيّره</a></div><div id="ann" hidden><div class="wrap"><svg class="i"><use href="#i-bolt"/></svg><span id="annt"></span></div></div>
-<header id="hd"><div class="wrap"><a class="logo" href="#"><svg class="brandIcon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="20" fill="#0b1730"/><path d="M28 22H50a28 28 0 1 1 0 56H28Z" fill="none" stroke="white" stroke-width="8"/><path d="M8 51H40L47 34L56 64L62 51H93" fill="none" stroke="#21d4cf" stroke-width="6"/></svg><span><span dir="ltr">Decoding Arduino</span><small data-s="own">م. إبراهيم خليل كامل</small></span></a><nav id="nv" aria-label="الأقسام"><a href="#parts"><svg class="i shh"><use href="#i-s-mcu"/></svg>القطع</a><a href="#boards"><svg class="i shh"><use href="#i-chip"/></svg>المتحكمات</a><a href="#lab"><svg class="i shh"><use href="#i-flask"/></svg>المختبر</a><a href="#projects"><svg class="i shh"><use href="#i-folder"/></svg>المشاريع</a><a href="#exam"><svg class="i shh"><use href="#i-star"/></svg>الامتحان</a><a href="#book"><svg class="i shh"><use href="#i-book"/></svg>الكتاب</a></nav><form class="hs1" id="hsf" role="search"><input class="fld" id="hq" type="search" placeholder="ابحث عن قطعة…" aria-label="ابحث عن قطعة" autocomplete="off"><button class="sendSearch" aria-label="ابحث"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg></button><div id="hsg" hidden></div></form><button id="locale" type="button" aria-label="English homepage">EN</button><a class="ibt" id="adb" href="#admin" aria-label="لوحة الإدارة" title="لوحة الإدارة" hidden><svg class="i"><use href="#i-shield"/></svg></a><a class="ibt" href="#me" aria-label="محفوظاتي" title="محفوظاتي"><svg class="i"><use href="#i-save"/></svg></a><button class="ibt thb" aria-label="اختر المظهر الداكن والفاتح" title="اختر المظهر"><svg class="i"><use href="#i-paint"/></svg></button></div></header>
+<header id="hd"><div class="wrap"><a class="logo" href="#"><svg class="brandIcon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="20" fill="#0b1730"/><path d="M28 22H50a28 28 0 1 1 0 56H28Z" fill="none" stroke="white" stroke-width="8"/><path d="M8 51H40L47 34L56 64L62 51H93" fill="none" stroke="#21d4cf" stroke-width="6"/></svg><span><span dir="ltr">Decoding Arduino</span><small data-s="own">م. إبراهيم خليل كامل</small></span></a><nav id="nv" aria-label="الأقسام"><a href="#parts"><svg class="i shh"><use href="#i-s-mcu"/></svg>القطع</a><a href="#boards"><svg class="i shh"><use href="#i-chip"/></svg>المتحكمات</a><a href="#lab"><svg class="i shh"><use href="#i-flask"/></svg>المختبر</a><a href="#projects"><svg class="i shh"><use href="#i-folder"/></svg>المشاريع</a><a href="#games"><svg class="i shh"><use href="#i-play"/></svg>الألعاب</a><a href="#exam"><svg class="i shh"><use href="#i-star"/></svg>الامتحان</a><a href="#book"><svg class="i shh"><use href="#i-book"/></svg>الكتاب</a></nav><form class="hs1" id="hsf" role="search"><input class="fld" id="hq" type="search" placeholder="ابحث عن قطعة…" aria-label="ابحث عن قطعة" autocomplete="off"><button class="sendSearch" aria-label="ابحث"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg></button><div id="hsg" hidden></div></form><button id="locale" type="button" aria-label="English homepage">EN</button><a class="ibt" id="adb" href="#admin" aria-label="لوحة الإدارة" title="لوحة الإدارة" hidden><svg class="i"><use href="#i-shield"/></svg></a><a class="ibt" href="#me" aria-label="محفوظاتي" title="محفوظاتي"><svg class="i"><use href="#i-save"/></svg></a><button class="ibt thb" aria-label="اختر المظهر الداكن والفاتح" title="اختر المظهر"><svg class="i"><use href="#i-paint"/></svg></button></div></header>
 <div id="home"><section id="coverLab"><div class="wrap"><figure class="heroBoard"><img src="bd/uno.webp" alt="Arduino UNO R3"><figcaption>Arduino UNO R3 · ATmega328P</figcaption></figure>
 <h1><span data-s="h1">جرّب دائرتك هنا</span> <em data-s="h2">قبل أن تحترق</em> <span data-s="h3">على طاولتك</span></h1>
 <p data-s="lead">اختر القطعة، وصّلها، وشغّل الكود في المختبر.</p>
@@ -13695,6 +13865,7 @@ class VM {
         return 0;
       case 'delay':
         this.t += Math.max(0, a[0]) * 1000;
+        h.idle?.();
         return 0;
       case 'delayMicroseconds':
         this.t += a[0];
@@ -16602,7 +16773,7 @@ const LX = {
     PCD_StopCrypto1: () => 0,
   },
   SoftwareSerial: {
-    begin: () => 0,
+    begin: (c, a) => ((c.o.bd = a[0]), 0),
     listen: () => 0,
     available: (c) => c.ss().length,
     read: (c) => {
@@ -17092,6 +17263,7 @@ class Ctx {
         if (c.charCodeAt(0) == 255) {
           const m = /^(\w+)\.(txt|val)="?([^"]*)"?$/.exec(this.o.w || '');
           if (m) (s.p.fx.hmi ??= {})[m[1] + '.' + m[2]] = m[3];
+          else this.sim.nxd?.(s.p, this.o.w || '', this.vm, this.o);
           this.o.w = '';
         } else this.o.w = (this.o.w || '') + c;
       }
@@ -23529,6 +23701,4212 @@ const BESTS = () => {
     return Number.isFinite(n) ? n : null;
   };
 
+// ---- ألعاب الشاشات الملونة: TFT و Nextion. كودها أردوينو كامل، وتعمل في صفحة اللعب وفي المختبر
+const CG = (() => {
+// خط GFX القياسي 5×7، من 32 إلى 126، كل حرف 5 أعمدة
+const FONT = '0000000000 00005F0000 0007000700 147F147F14 242A7F2A12 2313086462 3649562050 0008070300 001C224100 0041221C00 2A1C7F1C2A 08083E0808 0080703000 0808080808 0000606000 2010080402 3E5149453E 00427F4000 7249494946 2141494D33 1814127F10 2745454539 3C4A494931 4121110907 3649494936 464949291E 0000140000 0040340000 0008142241 1414141414 0041221408 0201590906 3E415D594E 7C1211127C 7F49494936 3E41414122 7F4141413E 7F49494941 7F09090901 3E41415173 7F0808087F 00417F4100 2040413F01 7F08142241 7F40404040 7F021C027F 7F0408107F 3E4141413E 7F09090906 3E4151215E 7F09192946 2649494932 03017F0103 3F4040403F 1F2040201F 3F4038403F 6314081463 0304780403 6159494D43 007F414141 0204081020 004141417F 0402010204 4040404040 0003070800 2054547840 7F28444438 3844444428 384444287F 3854545418 00087E0902 18A4A49C78 7F08040478 00447D4000 2040403D00 7F10284400 00417F4000 7C04780478 7C08040478 3844444438 FC18242418 18242418FC 7C08040408 4854545424 04043F4424 3C4040207C 1C2040201C 3C4030403C 4428102844 4C9090907C 4464544C44 0008364100 0000770000 0041360800 0201020402'.split(' ').map((h) => h.match(/../g).map((x) => parseInt(x, 16)));
+// شاشة نقطية: كل ما يُرسم يبقى حتى يُرسم فوقه، كما في الشاشة الحقيقية
+class Raster {
+  constructor(w, h) {
+    this.w = w; this.h = h;
+    this.d = new Uint32Array(w * h).fill(0xff000000);
+    this.v = 1;
+  }
+  static c(k) {
+    const r = (((k >> 11) & 31) * 255 / 31) | 0, g = (((k >> 5) & 63) * 255 / 63) | 0, b = ((k & 31) * 255 / 31) | 0;
+    return (0xff000000 | (b << 16) | (g << 8) | r) >>> 0;
+  }
+  r(x, y, w, h, k) {
+    x = Math.trunc(x); y = Math.trunc(y); w = Math.trunc(w); h = Math.trunc(h);
+    const a = Math.max(0, x), b = Math.min(this.w, x + w), t = Math.max(0, y), e = Math.min(this.h, y + h);
+    if (b <= a || e <= t) return;
+    const c = Raster.c(k);
+    for (let i = t; i < e; i++) this.d.fill(c, i * this.w + a, i * this.w + b);
+    this.v++;
+  }
+  ln(x0, y0, x1, y1, k) {
+    [x0, y0, x1, y1] = [x0, y0, x1, y1].map(Math.trunc);
+    const dx = Math.abs(x1 - x0), dy = -Math.abs(y1 - y0), sx = x0 < x1 ? 1 : -1, sy = y0 < y1 ? 1 : -1;
+    let e = dx + dy;
+    for (;;) {
+      this.r(x0, y0, 1, 1, k);
+      if (x0 == x1 && y0 == y1) break;
+      const f = 2 * e;
+      if (f >= dy) { e += dy; x0 += sx; }
+      if (f <= dx) { e += dx; y0 += sy; }
+    }
+  }
+  // دوائر وزوايا بخوارزمية GFX نفسها
+  cir(x0, y0, r, k, fill, q = 15, dl = 0) {
+    x0 = Math.trunc(x0); y0 = Math.trunc(y0); r = Math.trunc(r);
+    let f = 1 - r, dx = 1, dy = -2 * r, x = 0, y = r;
+    if (fill) this.r(x0, y0 - r, 1 + dl, 2 * r + 1, k);
+    else { this.r(x0, y0 - r, 1, 1, k); this.r(x0, y0 + r, 1, 1, k); this.r(x0 - r, y0, 1, 1, k); this.r(x0 + r, y0, 1, 1, k); }
+    while (x < y) {
+      if (f >= 0) { y--; dy += 2; f += dy; }
+      x++; dx += 2; f += dx;
+      if (fill) {
+        for (const [a, b] of [[x, y], [y, x]]) { this.r(x0 + a, y0 - b, 1, 2 * b + 1, k); this.r(x0 - a, y0 - b, 1, 2 * b + 1, k); }
+      } else for (const [a, b] of [[x, y], [y, x]]) for (const [i, j] of [[1, 1], [1, -1], [-1, 1], [-1, -1]]) this.r(x0 + a * i, y0 + b * j, 1, 1, k);
+    }
+  }
+  rr(x, y, w, h, r, k, fill) {
+    x = Math.trunc(x); y = Math.trunc(y);
+    r = Math.min(r, w >> 1, h >> 1);
+    for (let i = 0; i < h; i++) {
+      const q = i < r ? r - i - 0.5 : i >= h - r ? i - (h - r) + 0.5 : 0, s = q ? Math.round(r - Math.sqrt(Math.max(0, r * r - q * q))) : 0;
+      if (fill) this.r(x + s, y + i, w - 2 * s, 1, k);
+      else if (i == 0 || i == h - 1) this.r(x + s, y + i, w - 2 * s, 1, k);
+      else { const n = i <= r || i >= h - 1 - r ? 2 : 1; this.r(x + s, y + i, n, 1, k); this.r(x + w - s - n, y + i, n, 1, k); }
+    }
+  }
+  tri(a, k) {
+    const P = [[a[0], a[1]], [a[2], a[3]], [a[4], a[5]]].map((p) => p.map(Math.trunc)).sort((p, q) => p[1] - q[1]);
+    const X = (p, q, y) => (q[1] == p[1] ? p[0] : p[0] + ((q[0] - p[0]) * (y - p[1])) / (q[1] - p[1]));
+    for (let y = P[0][1]; y <= P[2][1]; y++) {
+      const u = X(P[0], P[2], y), v = y < P[1][1] || P[1][1] == P[2][1] ? (P[0][1] == P[1][1] ? P[1][0] : X(P[0], P[1], y)) : X(P[1], P[2], y);
+      const l = Math.round(Math.min(u, v)), r = Math.round(Math.max(u, v));
+      this.r(l, y, r - l + 1, 1, k);
+    }
+  }
+  ch(c, x, y, s, k, bg) {
+    const g = FONT[c.charCodeAt(0) - 32] || FONT[31];
+    if (bg != null) this.r(x, y, 6 * s, 8 * s, bg);
+    for (let i = 0; i < 5; i++) for (let j = 0; j < 8; j++) if ((g[i] >> j) & 1) this.r(x + i * s, y + j * s, s, s, k);
+  }
+}
+const u16 = (v) => v & 65535;
+const GFX = {
+  init: (s, a) => (s.R.r(0, 0, 240, 240, 0), 1),
+  setRotation: () => 0, setTextWrap: () => 0, setSPISpeed: () => 0,
+  width: () => 240, height: () => 240,
+  color565: (s, a) => ((a[0] & 248) << 8) | ((a[1] & 252) << 3) | (a[2] >> 3),
+  fillScreen: (s, a) => s.R.r(0, 0, 240, 240, u16(a[0])),
+  fillRect: (s, a) => s.R.r(a[0] + Math.min(0, a[2]), a[1] + Math.min(0, a[3]), Math.abs(a[2]), Math.abs(a[3]), u16(a[4])),
+  drawPixel: (s, a) => s.R.r(a[0], a[1], 1, 1, u16(a[2])),
+  drawFastHLine: (s, a) => s.R.r(a[0], a[1], a[2], 1, u16(a[3])),
+  drawFastVLine: (s, a) => s.R.r(a[0], a[1], 1, a[2], u16(a[3])),
+  drawRect: (s, a) => { const [x, y, w, h, k] = a; s.R.r(x, y, w, 1, k); s.R.r(x, y + h - 1, w, 1, k); s.R.r(x, y, 1, h, k); s.R.r(x + w - 1, y, 1, h, k); },
+  drawLine: (s, a) => s.R.ln(a[0], a[1], a[2], a[3], u16(a[4])),
+  drawCircle: (s, a) => s.R.cir(a[0], a[1], a[2], u16(a[3])),
+  fillCircle: (s, a) => s.R.cir(a[0], a[1], a[2], u16(a[3]), 1),
+  drawRoundRect: (s, a) => s.R.rr(a[0], a[1], a[2], a[3], a[4], u16(a[5])),
+  fillRoundRect: (s, a) => s.R.rr(a[0], a[1], a[2], a[3], a[4], u16(a[5]), 1),
+  fillTriangle: (s, a) => s.R.tri(a, u16(a[6])),
+  drawTriangle: (s, a) => { s.R.ln(a[0], a[1], a[2], a[3], a[6]); s.R.ln(a[2], a[3], a[4], a[5], a[6]); s.R.ln(a[4], a[5], a[0], a[1], a[6]); },
+  setTextSize: (s, a) => ((s.ts = a[0]), 0),
+  setTextColor: (s, a) => ((s.tc = u16(a[0])), (s.tb = a.length > 1 ? u16(a[1]) : null), 0),
+  setCursor: (s, a) => ((s.cx = Math.trunc(a[0])), (s.cy = Math.trunc(a[1])), 0),
+  print: (s, a, ty) => {
+    for (const c of show(a[0], ty[0], a[1])) { s.R.ch(c, s.cx, s.cy, s.ts, s.tc, s.tb == s.tc ? null : s.tb); s.cx += 6 * s.ts; }
+    return 0;
+  },
+};
+const PINN = { A0: 14, A1: 15 };
+// قطع اللعبة: أزرار على أطرافها، وعصا أو مقبضان، وصوت، وشاشة TFT أو HMI
+class Board {
+  constructor(g, cb) {
+    this.g = g; this.cb = cb; this.rx = ''; this.pins = {}; this.an = { 14: 512, 15: 512, 19: (Math.random() * 1023) | 0 };
+    this.hmi = g.z == 'nextion';
+    this.R = this.hmi ? new Raster(320, 240) : new Raster(240, 240);
+    this.q = []; this.w = ''; this.ts = 1; this.tc = 65535; this.tb = null; this.cx = this.cy = 0;
+    this.vm = new VM(compile(g.c), this);
+    this.vm.cap = 24;
+  }
+  out(s) { this.cb.out?.(s); }
+  warn(m, l) { this.cb.warn?.(m, l); }
+  // الصورة تُعرض عند اكتمال الرسم، أي عند delay، فلا يظهر نصف رسمة
+  idle() { const R = this.R; (R.f ??= new Uint32Array(R.d.length)).set(R.d); R.sv = R.v; }
+  mode() {}
+  dw() {}
+  dr(p) { return this.pins[p] ? 0 : 1; }
+  ar(p) { return this.an[p < 14 ? p + 14 : p] ?? 0; }
+  aw() {}
+  tone(p, f, d) { this.cb.tone?.(f, d); }
+  touch(x, y) { if (this.hmi) this.q.push(0x67, x >> 8, x & 255, y >> 8, y & 255, 1, 255, 255, 255); }
+  obj(o, m, a, ty, vm) {
+    if (o.cls == 'SoftwareSerial') {
+      if (m == 'available') { vm.t += 20; return this.q.length; }
+      if (m == 'read') return this.q.length ? this.q.shift() : -1;
+      if (m == 'print' || m == 'write') { this.nx(m == 'write' && ty[0] != 's' ? String.fromCharCode(a[0] & 255) : show(a[0], ty[0], a[1]), vm); return 1; }
+      return 0;
+    }
+    const f = GFX[m];
+    if (!f) throw new LabErr(m + '() ?', vm.line);
+    const [, , w, h] = a;
+    vm.t += m == 'fillScreen' ? 6e4 : /Rect/.test(m) ? Math.min(3e4, Math.abs(w * h) * 1.1 + 40) : m == 'print' ? 600 * this.ts : m == 'fillCircle' ? w * w * 3.4 + 40 : 40;
+    return f(this, a, ty) ?? 0;
+  }
+  // أوامر Nextion الحقيقية: cls و fill و cirs و cir و line و xstr
+  nx(s, vm) {
+    vm.t += s.length * 260;
+    for (const c of s) {
+      if (c.charCodeAt(0) != 255) { this.w += c; continue; }
+      const w = this.w; this.w = '';
+      if (!w) continue;
+      const m = /^(\w+)\s+([^"]*)(?:"(.*)")?$/.exec(w);
+      if (!m) continue;
+      const n = m[2].split(',').map(Number), R = this.R;
+      if (m[1] == 'cls') R.r(0, 0, 320, 240, n[0]);
+      else if (m[1] == 'fill') R.r(...n.slice(0, 5));
+      else if (m[1] == 'cirs') R.cir(n[0], n[1], n[2], n[3], 1);
+      else if (m[1] == 'cir') R.cir(n[0], n[1], n[2], n[3]);
+      else if (m[1] == 'line') R.ln(...n.slice(0, 5));
+      else if (m[1] == 'xstr') {
+        const [x, y, W, H, f, k, b, ax, ay, st] = n, z = f ? 2 : 1, t = m[3] || '';
+        if (st == 1) R.r(x, y, W, H, b);
+        let px = ax == 1 ? x + ((W - t.length * 6 * z + z) >> 1) : ax == 2 ? x + W - t.length * 6 * z : x;
+        const py = ay == 1 ? y + ((H - 7 * z) >> 1) : y;
+        for (const c of t) { R.ch(c, px, py, z, k, null); px += 6 * z; }
+      }
+    }
+  }
+}
+// ألعاب الشاشات الملونة. نفس شكل GAMES في src/games.js
+const K = (h) => {
+  const n = parseInt(h.slice(1), 16);
+  return '0x' + ((((n >> 19) & 31) << 11) | (((n >> 10) & 63) << 5) | ((n >> 3) & 31)).toString(16).toUpperCase().padStart(4, '0');
+};
+const TF_ = `#include <SPI.h>
+#include <Adafruit_GFX.h>
+#include <Adafruit_ST7789.h>
+
+Adafruit_ST7789 tft(10, 9, 8);   // CS, DC, RST
+const int BUZ = 6;`,
+  JO_ = `const int JX = A0;
+const int JY = A1;
+const int FIRE = 2;
+
+int dirX() {
+  int v = analogRead(JX);
+  return v < 350 ? -1 : (v > 670 ? 1 : 0);
+}
+int dirY() {
+  int v = analogRead(JY);
+  return v < 350 ? -1 : (v > 670 ? 1 : 0);
+}`,
+  SAY_ = `void say(int x, int y, int s, unsigned int c, unsigned int bg, const char* t) {
+  tft.setTextSize(s);
+  tft.setTextColor(c, bg);
+  tft.setCursor(x, y);
+  tft.print(t);
+}
+void num(int x, int y, int s, unsigned int c, unsigned int bg, long v) {
+  tft.setTextSize(s);
+  tft.setTextColor(c, bg);
+  tft.setCursor(x, y);
+  tft.print(v);
+  tft.print(" ");
+}`,
+  // ينتظر ضغطة جديدة، ثم يبدأ اللعبة من أولها
+  END_ = (b = 'FIRE') => `void gameOver(const char* t) {
+  Serial.print("Score: ");
+  Serial.println(score);
+  tft.fillRoundRect(30, 74, 180, 96, 10, ${K('#101830')});
+  tft.drawRoundRect(30, 74, 180, 96, 10, ${K('#ffd24a')});
+  say(120 - strlen(t) * 6, 88, 2, ${K('#ffd24a')}, ${K('#101830')}, t);
+  say(66, 116, 2, 0xFFFF, ${K('#101830')}, "SCORE");
+  num(138, 116, 2, 0xFFFF, ${K('#101830')}, score);
+  say(75, 146, 1, ${K('#8fd3ff')}, ${K('#101830')}, "PRESS TO PLAY");
+  tone(BUZ, 330, 150);
+  delay(180);
+  tone(BUZ, 220, 300);
+  delay(500);
+  while (digitalRead(${b}) == LOW) delay(10);
+  while (digitalRead(${b}) == HIGH) delay(10);
+  newGame();
+}`,
+  SU_ = (x = '  pinMode(FIRE, INPUT_PULLUP);') => `void setup() {
+  Serial.begin(9600);
+${x}
+  randomSeed(analogRead(A5));
+  tft.init(240, 240);
+  newGame();
+}`;
+const G2 = {
+  kia: {
+    n: 'سائق الكيا',
+    s: 'لمّ الركاب من الرصيف وتفادَ السيارات والحفر',
+    g: 'play', lv: 2, z: 'tft',
+    p: [['joystick'], ['btn', {}, '2'], ['buz', {}, '6'], ['tft', {}, null, 3]],
+    h: ['حرّك الكيا يمينًا ويسارًا بالعصا.', 'اقترب من الرصيف عندما يصل الراكب. كل راكب يزيد وقتك.', 'السيارة تنقص حياة، والحفرة تنقص ثانيتين.'],
+    c: `// سائق الكيا على شاشة TFT ملونة
+${TF_}
+${JO_}
+
+const unsigned int ROAD = ${K('#444b57')};
+const unsigned int SAND = ${K('#cfa66a')};
+const unsigned int DARK = ${K('#10151f')};
+const unsigned int GLASS = ${K('#bfe6ff')};
+const int KY = 186;             // مكان الكيا من الأعلى
+const int LANE[3] = {56, 108, 160};
+const unsigned int PAINT[5] = {${['#e24b4a', '#378add', '#ffd24a', '#1d9e75', '#b07bff'].map(K).join(', ')}};
+
+int carX[2];
+int carY[2];
+int carV[2];
+unsigned int carC[2];
+int px;
+int dash;
+int manX;
+int manY;
+int holeX;
+int holeY;
+int speed;
+int score;
+int lives;
+int timeLeft;
+unsigned long tick;
+
+${SAY_}
+
+void car(int x, int y, unsigned int c) {
+  tft.fillRoundRect(x, y, 24, 38, 5, c);
+  tft.fillRect(x + 4, y + 7, 16, 5, GLASS);
+  tft.fillRect(x + 4, y + 23, 16, 8, GLASS);
+  tft.fillRect(x + 3, y + 35, 5, 3, ${K('#fff3a0')});
+  tft.fillRect(x + 16, y + 35, 5, 3, ${K('#fff3a0')});
+}
+void kia(int x) {
+  tft.fillRoundRect(x, KY, 26, 44, 4, 0xFFFF);
+  tft.fillRect(x + 3, KY + 5, 20, 9, ${K('#4aa8e8')});
+  tft.fillRect(x, KY + 19, 26, 4, ${K('#ff8a1f')});
+  tft.fillRect(x + 4, KY + 27, 18, 9, ${K('#4aa8e8')});
+  tft.fillRect(x + 1, KY + 41, 5, 3, ${K('#e24b4a')});
+  tft.fillRect(x + 20, KY + 41, 5, 3, ${K('#e24b4a')});
+}
+void man(int x, int y) {
+  tft.fillCircle(x + 5, y + 4, 4, ${K('#f3c79b')});
+  tft.fillRect(x + 1, y + 8, 9, 9, ${K('#7f3fbf')});
+  tft.fillRect(x + 1, y + 17, 3, 5, DARK);
+  tft.fillRect(x + 7, y + 17, 3, 5, DARK);
+}
+void panel() {
+  num(208, 34, 2, ${K('#ffd24a')}, DARK, score);
+  num(208, 92, 2, timeLeft < 10 ? ${K('#ff6b6b')} : 0xFFFF, DARK, timeLeft);
+  for (int i = 0; i < 3; i++) tft.fillRect(207 + i * 10, 148, 7, 12, i < lives ? ${K('#39d98a')} : ${K('#2b3444')});
+}
+void newCar(int i) {
+  int l = random(0, 3);
+  if (LANE[l] == carX[1 - i]) l = (l + 1) % 3;
+  carX[i] = LANE[l];
+  carY[i] = -40 - random(0, 130);
+  carV[i] = random(1, 3);
+  carC[i] = PAINT[random(0, 5)];
+}
+void drawRoad() {
+  tft.fillScreen(ROAD);
+  tft.fillRect(0, 0, 40, 240, SAND);
+  for (int i = 0; i < 4; i++) {
+    tft.fillRect(17, 28 + i * 60, 5, 26, ${K('#7a4b26')});
+    tft.fillTriangle(19, 12 + i * 60, 4, 34 + i * 60, 36, 34 + i * 60, ${K('#2f8f46')});
+    tft.fillTriangle(19, 6 + i * 60, 8, 22 + i * 60, 31, 22 + i * 60, ${K('#3fae58')});
+  }
+  tft.fillRect(200, 0, 40, 240, DARK);
+  tft.fillRect(38, 0, 3, 240, 0xFFFF);
+  tft.fillRect(199, 0, 3, 240, 0xFFFF);
+  say(208, 20, 1, 0xFFFF, DARK, "PASS");
+  say(208, 78, 1, 0xFFFF, DARK, "TIME");
+  say(208, 134, 1, 0xFFFF, DARK, "LIFE");
+  panel();
+}
+void newMan() {
+  manX = random(0, 2) ? 43 : 187;
+  manY = -30 - random(0, 120);
+}
+void newRound() {
+  carX[0] = 0;
+  carX[1] = 0;
+  newCar(0);
+  newCar(1);
+  carY[1] -= 130;
+  newMan();
+  holeX = LANE[random(0, 3)] + 12;
+  holeY = -200;
+  px = 107;
+  drawRoad();
+}
+void newGame() {
+  score = 0;
+  lives = 3;
+  timeLeft = 40;
+  speed = 3;
+  newRound();
+}
+${END_()}
+
+${SU_()}
+
+void loop() {
+  // الكيا
+  int old = px;
+  px = constrain(px + dirX() * 4, 42, 172);
+  if (px > old) tft.fillRect(old, KY, px - old, 44, ROAD);
+  if (px < old) tft.fillRect(px + 26, KY, old - px, 44, ROAD);
+
+  // خطوط الشارع تتحرك
+  dash = (dash + speed) % 40;
+  for (int y = dash - 40; y < 240; y += 40) {
+    tft.fillRect(92, y - speed, 3, speed, ROAD);
+    tft.fillRect(92, y, 3, 20, 0xFFFF);
+    tft.fillRect(146, y - speed, 3, speed, ROAD);
+    tft.fillRect(146, y, 3, 20, 0xFFFF);
+  }
+
+  // حفرة
+  if (holeY > -20) tft.fillRect(holeX - 9, holeY - 7, 19, 15, ROAD);
+  holeY += speed;
+  if (holeY > 250) {
+    holeY = -60 - random(0, 200);
+    holeX = LANE[random(0, 3)] + 12;
+  }
+  if (holeY > -10) tft.fillRoundRect(holeX - 9, holeY - 7, 19, 15, 6, ${K('#20242c')});
+  if (holeY > KY - 4 && holeY < KY + 44 && holeX > px - 4 && holeX < px + 30) {
+    tft.fillRect(holeX - 9, holeY - 7, 19, 15, ROAD);
+    holeY = 251;
+    timeLeft = max(0, timeLeft - 2);
+    tone(BUZ, 120, 120);
+    panel();
+  }
+
+  // الراكب
+  if (manY > -24) tft.fillRect(manX, manY, 11, 22, ROAD);
+  manY += speed;
+  if (manY > 240) newMan();
+  else if (manY > KY - 16 && manY < KY + 38 && ((manX < 100 && px < 60) || (manX > 100 && px > 156))) {
+    score++;
+    timeLeft = min(60, timeLeft + 3);
+    if (score % 5 == 0 && speed < 8) speed++;
+    tone(BUZ, 880, 80);
+    newMan();
+    panel();
+  } else man(manX, manY);
+
+  // السيارات
+  bool crash = false;
+  for (int i = 0; i < 2; i++) {
+    int v = speed + carV[i];
+    tft.fillRect(carX[i], carY[i], 24, v + 4, ROAD);
+    carY[i] += v;
+    if (carY[i] > 240) newCar(i);
+    car(carX[i], carY[i], carC[i]);
+    if (carY[i] > KY - 34 && carY[i] < KY + 40 && carX[i] > px - 21 && carX[i] < px + 23) crash = true;
+  }
+  kia(px);
+
+  if (crash) {
+    lives--;
+    tone(BUZ, 90, 400);
+    for (int r = 4; r < 34; r += 6) {
+      tft.fillCircle(px + 13, KY + 10, r, r % 4 ? ${K('#ff8a1f')} : ${K('#ffe14a')});
+      delay(50);
+    }
+    delay(300);
+    if (lives == 0) {
+      gameOver("CRASH!");
+      return;
+    }
+    newRound();
+  }
+  if (millis() - tick >= 1000) {
+    tick = millis();
+    timeLeft--;
+    panel();
+    if (timeLeft <= 0) {
+      gameOver("TIME UP");
+      return;
+    }
+  }
+  delay(24);
+}
+`,
+  },
+  ghosts: {
+    n: 'هروب الشبح',
+    s: 'اجمع النقاط في المتاهة والأشباح خلفك',
+    g: 'play', lv: 2, z: 'tft',
+    p: [['joystick'], ['btn', {}, '2'], ['buz', {}, '6'], ['tft', {}, null, 3]],
+    h: ['وجّه الروبوت بالعصا، ويلف عند أول فتحة.', 'اجمع كل النقاط لتنتقل إلى المرحلة التالية.', 'النجمة في الزاوية تخيف الأشباح مدة قصيرة، فتستطيع أن تمسكها.'],
+    c: `// هروب الشبح: متاهة 15 × 14
+${TF_}
+${JO_}
+
+// كل صف 15 بت، و 1 يعني جدارًا
+const unsigned int MAZE[14] = {
+  MAZEBITS
+};
+const int DX[4] = {1, 0, -1, 0};
+const int DY[4] = {0, 1, 0, -1};
+const unsigned int WALLC[4] = {${['#3c63e8', '#1d9e75', '#d4537e', '#ba7517'].map(K).join(', ')}};
+const unsigned int GHOST[4] = {0, ${['#ff5a5a', '#ffb03a', '#c78bff'].map(K).join(', ')}};
+
+unsigned int dots[14];
+int x[4];          // 0 الروبوت، و 1 إلى 3 الأشباح
+int y[4];
+int d[4];
+int want;
+int left;
+int score;
+int lives;
+int level;
+int scared;
+int tickN;
+
+${SAY_}
+
+bool wall(int c, int r) {
+  return c < 0 || c > 14 || r < 0 || r > 13 || bitRead(MAZE[r], 14 - c);
+}
+bool star(int c, int r) {
+  return (c == 1 || c == 13) && (r == 1 || r == 12);
+}
+void dotAt(int c, int r) {
+  if (wall(c, r) || !bitRead(dots[r], 14 - c)) return;
+  if (star(c, r)) tft.fillCircle(c * 16 + 8, r * 16 + 24, 4, ${K('#ffe14a')});
+  else tft.fillRect(c * 16 + 7, r * 16 + 23, 3, 3, ${K('#ffd9a0')});
+}
+void hud() {
+  num(44, 4, 1, ${K('#ffe14a')}, 0, score);
+  num(132, 4, 1, 0xFFFF, 0, level);
+  for (int i = 0; i < 3; i++) tft.fillRect(200 + i * 12, 4, 8, 8, i < lives ? ${K('#39d98a')} : 0x2104);
+}
+void robot() {
+  int a = x[0];
+  int b = y[0] + 16;
+  tft.fillRoundRect(a + 2, b + 2, 12, 12, 3, ${K('#39d98a')});
+  tft.fillRect(a + 4 + DX[d[0]], b + 5 + DY[d[0]], 3, 4, 0);
+  tft.fillRect(a + 9 + DX[d[0]], b + 5 + DY[d[0]], 3, 4, 0);
+}
+void ghost(int i) {
+  int a = x[i];
+  int b = y[i] + 16;
+  unsigned int c = scared > 0 ? (scared < 60 && scared % 16 < 8 ? 0xFFFF : ${K('#2f55ff')}) : GHOST[i];
+  tft.fillCircle(a + 7, b + 7, 5, c);
+  tft.fillRect(a + 2, b + 7, 11, 6, c);
+  tft.fillRect(a + 4, b + 11, 2, 2, 0);
+  tft.fillRect(a + 9, b + 11, 2, 2, 0);
+  tft.fillRect(a + 4, b + 5, 3, 3, 0xFFFF);
+  tft.fillRect(a + 9, b + 5, 3, 3, 0xFFFF);
+}
+void wipe(int i) {
+  tft.fillRect(x[i] + 1, y[i] + 17, 14, 14, 0);
+}
+void places() {
+  x[0] = 7 * 16; y[0] = 11 * 16; d[0] = 0; want = 0;
+  x[1] = 7 * 16; y[1] = 5 * 16;  d[1] = 0;
+  x[2] = 1 * 16; y[2] = 5 * 16;  d[2] = 3;
+  x[3] = 13 * 16; y[3] = 5 * 16; d[3] = 3;
+  scared = 0;
+}
+void newLevel() {
+  tft.fillScreen(0);
+  left = 0;
+  unsigned int c = WALLC[level % 4];
+  for (int r = 0; r < 14; r++) {
+    dots[r] = 0;
+    for (int q = 0; q < 15; q++) {
+      if (wall(q, r)) {
+        tft.fillRect(q * 16 + 2, r * 16 + 18, 12, 12, c);
+        bool right = q < 14 && wall(q + 1, r);
+        bool under = r < 13 && wall(q, r + 1);
+        if (right) tft.fillRect(q * 16 + 14, r * 16 + 18, 4, 12, c);
+        if (under) tft.fillRect(q * 16 + 2, r * 16 + 30, 12, 4, c);
+        if (right && under && wall(q + 1, r + 1)) tft.fillRect(q * 16 + 14, r * 16 + 30, 4, 4, c);
+      } else {
+        bitWrite(dots[r], 14 - q, 1);
+        left++;
+        dotAt(q, r);
+      }
+    }
+  }
+  say(4, 4, 1, 0xFFFF, 0, "SCORE");
+  say(96, 4, 1, 0xFFFF, 0, "LEVEL");
+  places();
+  hud();
+}
+void newGame() {
+  score = 0;
+  lives = 3;
+  level = 1;
+  newLevel();
+}
+${END_()}
+
+${SU_()}
+
+// الشبح يختار عند كل تقاطع الاتجاه الأقرب إليك، وأحيانًا يخطئ
+void turn(int i) {
+  int c = x[i] / 16;
+  int r = y[i] / 16;
+  int best = -1;
+  long far = 0;
+  for (int k = 0; k < 4; k++) {
+    if (k == (d[i] + 2) % 4 || wall(c + DX[k], r + DY[k])) continue;
+    long a = x[i] + DX[k] * 16 - x[0];
+    long b = y[i] + DY[k] * 16 - y[0];
+    long m = a * a + b * b;
+    if (random(0, 10) < i * 2) m = random(0, 30000);
+    if (scared > 0) m = -m;
+    if (best < 0 || m < far) {
+      best = k;
+      far = m;
+    }
+  }
+  d[i] = best < 0 ? (d[i] + 2) % 4 : best;
+}
+
+void loop() {
+  tickN++;
+  if (dirX() != 0) want = dirX() > 0 ? 0 : 2;
+  if (dirY() != 0) want = dirY() > 0 ? 1 : 3;
+
+  int c = x[0] / 16;
+  int r = y[0] / 16;
+  wipe(0);
+  if (want == (d[0] + 2) % 4) d[0] = want;
+  if (x[0] % 16 == 0 && y[0] % 16 == 0) {
+    if (!wall(c + DX[want], r + DY[want])) d[0] = want;
+    if (bitRead(dots[r], 14 - c)) {
+      bitWrite(dots[r], 14 - c, 0);
+      left--;
+      score += star(c, r) ? 50 : 10;
+      if (star(c, r)) scared = 260;
+      tone(BUZ, star(c, r) ? 1200 : 500, 15);
+      hud();
+    }
+  }
+  if (x[0] % 16 != 0 || y[0] % 16 != 0 || !wall(c + DX[d[0]], r + DY[d[0]])) {
+    x[0] += DX[d[0]] * 2;
+    y[0] += DY[d[0]] * 2;
+  }
+
+  if (scared > 0) scared--;
+  for (int i = 1; i < 4; i++) {
+    bool rest = scared > 0 ? tickN % 2 == 0 : (tickN + i) % max(4, 8 - level) == 0;
+    if (!rest) {
+      wipe(i);
+      dotAt(x[i] / 16, y[i] / 16);
+      dotAt((x[i] + 15) / 16, (y[i] + 15) / 16);
+      if (x[i] % 16 == 0 && y[i] % 16 == 0) turn(i);
+      x[i] += DX[d[i]] * 2;
+      y[i] += DY[d[i]] * 2;
+    }
+    ghost(i);
+  }
+  robot();
+
+  for (int i = 1; i < 4; i++) {
+    if (abs(x[i] - x[0]) < 10 && abs(y[i] - y[0]) < 10) {
+      if (scared > 0) {
+        score += 100;
+        tone(BUZ, 1600, 120);
+        wipe(i);
+        x[i] = 7 * 16;
+        y[i] = 5 * 16;
+        hud();
+      } else {
+        lives--;
+        tone(BUZ, 150, 400);
+        delay(600);
+        hud();
+        if (lives == 0) {
+          gameOver("GAME OVER");
+          return;
+        }
+        for (int k = 0; k < 4; k++) {
+          wipe(k);
+          dotAt(x[k] / 16, y[k] / 16);
+          dotAt((x[k] + 15) / 16, (y[k] + 15) / 16);
+        }
+        places();
+        return;
+      }
+    }
+  }
+  if (left == 0) {
+    level++;
+    tone(BUZ, 1000, 300);
+    delay(600);
+    newLevel();
+  }
+  delay(20);
+}
+`,
+  },
+  tanks: {
+    n: 'دبابتين',
+    s: 'لاعبان وجدار بينهما، والأول إلى 5 يفوز',
+    g: 'play', lv: 1, z: 'tft', np: 'لاعبان',
+    p: [['btn', {}, '2'], ['btn', {}, '3'], ['btn', {}, '4'], ['btn', {}, '5'], ['buz', {}, '6'], ['tft', {}, null, 3]],
+    h: ['الدبابة تمشي وحدها. زر الحركة يعكس اتجاهها، والزر الثاني يطلق.', 'اللاعب الأول زر 1 و 2، والثاني زر 3 و 4.', 'اكسر الطوب لتفتح طريقًا، وأول من يصيب 5 مرات يفوز.'],
+    c: `// دبابتين: لاعبان على شاشة واحدة
+${TF_}
+const int BTN[4] = {2, 3, 4, 5};    // حركة 1، إطلاق 1، حركة 2، إطلاق 2
+
+const unsigned int SAND = ${K('#d9b679')};
+const unsigned int DARK = ${K('#10151f')};
+const unsigned int TANK[2] = {${K('#2f9e55')}, ${K('#d23b3b')}};
+const int TX[2] = {8, 204};
+
+byte brick[30];         // 3 أعمدة × 10 صفوف
+int ty[2];
+int td[2];
+int bx[2];
+int by[2];
+bool fly[2];
+bool was[4];
+int pts[2];
+int score;
+
+${SAY_}
+
+bool hit(int i) {
+  bool now = digitalRead(BTN[i]) == LOW;
+  bool r = now && !was[i];
+  was[i] = now;
+  return r;
+}
+void tank(int i) {
+  int a = TX[i];
+  int b = ty[i];
+  tft.fillRect(a, b, 28, 6, DARK);
+  tft.fillRect(a, b + 20, 28, 6, DARK);
+  tft.fillRect(a + 2, b + 5, 24, 16, TANK[i]);
+  tft.fillCircle(a + 14, b + 13, 6, 0xFFFF);
+  tft.fillCircle(a + 14, b + 13, 4, TANK[i]);
+  tft.fillRect(i == 0 ? a + 20 : a - 6, b + 11, 14, 4, DARK);
+}
+void drawBrick(int i) {
+  int a = 90 + (i / 10) * 20;
+  int b = 24 + (i % 10) * 21;
+  if (!brick[i]) {
+    tft.fillRect(a, b, 20, 21, SAND);
+    return;
+  }
+  tft.fillRect(a + 1, b + 1, 18, 19, ${K('#a8502a')});
+  tft.fillRect(a + 1, b + 10, 18, 1, ${K('#f0c9a0')});
+  tft.fillRect(a + 9, b + 1, 1, 9, ${K('#f0c9a0')});
+  tft.fillRect(a + 4, b + 11, 1, 9, ${K('#f0c9a0')});
+  tft.fillRect(a + 14, b + 11, 1, 9, ${K('#f0c9a0')});
+}
+void hud() {
+  num(52, 3, 2, ${K('#5fe08c')}, DARK, pts[0]);
+  num(208, 3, 2, ${K('#ff8080')}, DARK, pts[1]);
+}
+void newRound() {
+  tft.fillRect(0, 20, 240, 220, SAND);
+  for (int i = 0; i < 30; i++) {
+    brick[i] = random(0, 10) < 8;
+    if (brick[i]) drawBrick(i);
+  }
+  for (int i = 0; i < 2; i++) {
+    ty[i] = i == 0 ? 60 : 160;
+    td[i] = i == 0 ? 1 : -1;
+    fly[i] = false;
+  }
+  hud();
+}
+void newGame() {
+  pts[0] = 0;
+  pts[1] = 0;
+  tft.fillScreen(DARK);
+  say(8, 3, 2, ${K('#5fe08c')}, DARK, "P1");
+  say(164, 3, 2, ${K('#ff8080')}, DARK, "P2");
+  newRound();
+}
+${END_('BTN[1]')}
+
+${SU_('  for (int i = 0; i < 4; i++) pinMode(BTN[i], INPUT_PULLUP);')}
+
+void loop() {
+  for (int i = 0; i < 2; i++) {
+    if (hit(i * 2)) td[i] = -td[i];
+    int old = ty[i];
+    ty[i] += td[i] * 2;
+    if (ty[i] < 24 || ty[i] > 210) {
+      td[i] = -td[i];
+      ty[i] = constrain(ty[i], 24, 210);
+    }
+    int a = i == 0 ? TX[i] : TX[i] - 6;
+    if (ty[i] > old) tft.fillRect(a, old, 34, ty[i] - old, SAND);
+    if (ty[i] < old) tft.fillRect(a, ty[i] + 26, 34, old - ty[i], SAND);
+    tft.fillRect(i == 0 ? 36 : 198, old + 10, 6, 7, SAND);
+    tank(i);
+    if (hit(i * 2 + 1) && !fly[i]) {
+      fly[i] = true;
+      bx[i] = i == 0 ? 44 : 192;
+      by[i] = ty[i] + 13;
+      tone(BUZ, i == 0 ? 500 : 420, 40);
+    }
+  }
+  for (int i = 0; i < 2; i++) {
+    if (!fly[i]) continue;
+    tft.fillRect(bx[i] - 3, by[i] - 3, 7, 7, SAND);
+    bx[i] += i == 0 ? 7 : -7;
+    int k = 1 - i;
+    if (bx[i] >= 90 && bx[i] < 150) {
+      int q = ((bx[i] - 90) / 20) * 10 + constrain((by[i] - 24) / 21, 0, 9);
+      if (brick[q]) {
+        brick[q] = 0;
+        drawBrick(q);
+        fly[i] = false;
+        tone(BUZ, 200, 50);
+        continue;
+      }
+    }
+    if (((i == 0 && bx[i] > 200) || (i == 1 && bx[i] < 38)) && by[i] > ty[k] - 3 && by[i] < ty[k] + 29) {
+      fly[i] = false;
+      pts[i]++;
+      score = max(pts[0], pts[1]);
+      hud();
+      tone(BUZ, 100, 400);
+      for (int r = 4; r < 24; r += 5) {
+        tft.fillCircle(TX[k] + 14, ty[k] + 13, r, r % 2 ? ${K('#ffe14a')} : ${K('#ff6a1f')});
+        delay(60);
+      }
+      delay(400);
+      if (pts[i] == 5) {
+        gameOver(i == 0 ? "P1 WINS" : "P2 WINS");
+        return;
+      }
+      newRound();
+      return;
+    }
+    if (bx[i] < 4 || bx[i] > 236) {
+      fly[i] = false;
+      continue;
+    }
+    tft.fillCircle(bx[i], by[i], 3, DARK);
+  }
+  delay(22);
+}
+`,
+  },
+  hockey: {
+    n: 'هوكي الهواء',
+    s: 'مقبض لكل لاعب، والقرص يزداد سرعة',
+    g: 'play', lv: 1, z: 'tft', np: 'لاعبان',
+    p: [['pot', {}, 'A0'], ['pot', {}, 'A1'], ['btn', {}, '2'], ['buz', {}, '6'], ['tft', {}, null, 3]],
+    h: ['كل لاعب يحرك مضربه بمقبضه.', 'ضربة الحافة تغيّر زاوية القرص.', 'أول من يسجل 7 أهداف يفوز.'],
+    c: `// هوكي الهواء: مقبضان وقرص
+${TF_}
+const int FIRE = 2;
+const int KNOB[2] = {A0, A1};
+
+const unsigned int ICE = ${K('#e6f4ff')};
+const unsigned int DARK = ${K('#10151f')};
+const unsigned int INK[2] = {${K('#e2383a')}, ${K('#1f5fd0')}};
+const int MX[2] = {24, 216};
+
+int my[2];
+int pts[2];
+int score;
+float x;
+float y;
+float vx;
+float vy;
+float fast;
+
+${SAY_}
+
+void lines() {
+  tft.fillRect(119, 20, 2, 220, ${K('#ff9a9a')});
+  tft.drawCircle(120, 130, 34, ${K('#7db4ee')});
+  tft.drawCircle(120, 130, 33, ${K('#7db4ee')});
+}
+void mallet(int i) {
+  tft.fillCircle(MX[i], my[i], 15, INK[i]);
+  tft.fillCircle(MX[i], my[i], 9, 0xFFFF);
+  tft.fillCircle(MX[i], my[i], 5, INK[i]);
+}
+void goals() {
+  tft.fillRect(0, 90, 5, 80, INK[0]);
+  tft.fillRect(235, 90, 5, 80, INK[1]);
+}
+void hud() {
+  num(92, 3, 2, ${K('#ff7a7a')}, DARK, pts[0]);
+  num(138, 3, 2, ${K('#7db4ff')}, DARK, pts[1]);
+}
+void serve(int to) {
+  tft.fillCircle(x, y, 8, ICE);
+  x = 120;
+  y = 130;
+  fast = 3.4;
+  vx = to == 0 ? -fast : fast;
+  vy = random(-20, 21) / 10.0;
+  lines();
+  tft.fillCircle(x, y, 8, DARK);
+  hud();
+  delay(700);
+}
+void newGame() {
+  pts[0] = 0;
+  pts[1] = 0;
+  my[0] = 130;
+  my[1] = 130;
+  tft.fillScreen(ICE);
+  tft.fillRect(0, 0, 240, 20, DARK);
+  say(8, 6, 1, ${K('#ff7a7a')}, DARK, "PLAYER 1");
+  say(184, 6, 1, ${K('#7db4ff')}, DARK, "PLAYER 2");
+  goals();
+  mallet(0);
+  mallet(1);
+  x = 120;
+  y = 130;
+  serve(random(0, 2));
+}
+${END_()}
+
+${SU_()}
+
+void loop() {
+  for (int i = 0; i < 2; i++) {
+    int to = map(analogRead(KNOB[i]), 0, 1023, 37, 223);
+    if (to != my[i]) {
+      tft.fillCircle(MX[i], my[i], 15, ICE);
+      my[i] += constrain(to - my[i], -9, 9);
+      mallet(i);
+      goals();
+    }
+  }
+  tft.fillCircle(x, y, 8, ICE);
+  if (x > 76 && x < 164) lines();
+  x += vx;
+  y += vy;
+  if (y < 29 || y > 231) {
+    vy = -vy;
+    y = constrain(y, 29, 231);
+    tone(BUZ, 300, 15);
+  }
+  bool gate = y > 92 && y < 168;
+  if (!gate && (x < 9 || x > 231)) {
+    vx = -vx;
+    x = constrain(x, 9, 231);
+    tone(BUZ, 300, 15);
+  }
+  for (int i = 0; i < 2; i++) {
+    float a = x - MX[i];
+    float b = y - my[i];
+    float m = sqrt(a * a + b * b);
+    if (m < 23) {
+      if (m < 1) m = 1;
+      fast = min(fast + 0.25, 8.5);
+      vx = a / m * fast;
+      vy = b / m * fast;
+      if (abs(vx) < 1.5) vx = i == 0 ? 1.5 : -1.5;
+      x = MX[i] + a / m * 24;
+      y = my[i] + b / m * 24;
+      tone(BUZ, 700, 25);
+      mallet(i);
+    }
+  }
+  if (x < 3 || x > 237) {
+    int w = x < 3 ? 1 : 0;
+    pts[w]++;
+    score = max(pts[0], pts[1]);
+    goals();
+    tone(BUZ, 1100, 300);
+    if (pts[w] == 7) {
+      hud();
+      gameOver(w == 0 ? "P1 WINS" : "P2 WINS");
+      return;
+    }
+    serve(1 - w);
+    goals();
+    return;
+  }
+  tft.fillCircle(x, y, 8, DARK);
+  tft.fillCircle(x, y, 4, ${K('#5b6475')});
+  if (x < 14 || x > 226) goals();
+  delay(16);
+}
+`,
+  },
+};
+{
+  const M = `###############
+#......#......#
+#.##.#.#.#.##.#
+#.#..#...#..#.#
+#.#.##.#.##.#.#
+#......#......#
+#.##.#...#.##.#
+#....#.#.#....#
+#.##.#.#.#.##.#
+#..#.......#..#
+##.#.##.##.#.##
+#.............#
+#.##.#.#.#.##.#
+###############`.split('\n');
+  // الصف الأخير المفتوح يحمل نجمتي الأسفل
+  M[12] = '#.####.#.####.#';
+  G2.ghosts.c = G2.ghosts.c.replace('MAZEBITS', M.map((r) => '0x' + parseInt([...r].map((c) => (c == '#' ? 1 : 0)).join(''), 2).toString(16).toUpperCase().padStart(4, '0')).join(', ').replace(/((?:0x\w+, ){7})/, '$1\n  '));
+}
+
+Object.assign(G2, {
+  heli: {
+    n: 'طيارة الإنقاذ',
+    s: 'لمّ الناس من البحر وأوصلهم إلى السفينة',
+    g: 'play', lv: 2, z: 'tft',
+    p: [['joystick'], ['btn', {}, '2'], ['buz', {}, '6'], ['tft', {}, null, 3]],
+    h: ['حرّك الطيارة بالعصا.', 'انزل قريبًا من الشخص حتى يصعد. تحمل 3 أشخاص.', 'ارجع إلى السفينة لتنزلهم وتملأ الوقود، وانتبه من الطيور.'],
+    c: `// طيارة الإنقاذ
+${TF_}
+${JO_}
+
+const unsigned int SKY = ${K('#8fd3ff')};
+const unsigned int SEA = ${K('#1f6fb5')};
+const unsigned int DARK = ${K('#10151f')};
+const unsigned int SHIRT[3] = {${['#ffb03a', '#39d98a', '#e07bff'].map(K).join(', ')}};
+const int WATER = 176;      // يبدأ البحر من هنا
+
+int hx;
+int hy;
+int px[3];
+int bird[2];
+int birdY[2];
+int load;
+int score;
+int lives;
+float fuel;
+int frame;
+
+${SAY_}
+
+// يمسح جزءًا من الخلفية: سماء فوق وبحر تحت
+void wipe(int x, int y, int w, int h) {
+  int up = constrain(WATER - y, 0, h);
+  if (up > 0) tft.fillRect(x, y, w, up, SKY);
+  if (up < h) tft.fillRect(x, y + up, w, h - up, SEA);
+}
+void ship() {
+  tft.fillRect(0, WATER - 4, 46, 6, ${K('#d7dde8')});
+  tft.fillRect(0, WATER + 2, 42, 10, ${K('#e24b4a')});
+  tft.fillTriangle(42, WATER + 2, 48, WATER + 2, 42, WATER + 11, ${K('#e24b4a')});
+  tft.fillRect(14, WATER - 6, 20, 2, ${K('#ffe14a')});
+}
+void heli() {
+  tft.fillRoundRect(hx, hy + 5, 26, 13, 5, ${K('#e2383a')});
+  tft.fillRect(hx + 24, hy + 8, 13, 4, ${K('#e2383a')});
+  tft.fillRect(hx + 35, hy + 3, 3, 9, ${K('#a02020')});
+  tft.fillRoundRect(hx + 2, hy + 7, 9, 6, 2, ${K('#e6f7ff')});
+  tft.fillRect(hx + 12, hy + 1, 2, 4, DARK);
+  if (frame % 2) tft.fillRect(hx - 5, hy, 36, 2, DARK);
+  else tft.fillRect(hx + 6, hy, 14, 2, DARK);
+  tft.fillRect(hx + 3, hy + 20, 20, 2, DARK);
+}
+void person(int i) {
+  int y = WATER + 14 + i * 8 + (frame / 12 + i) % 2;
+  tft.fillRect(px[i] - 9, WATER + 5 + i * 8, 19, 20, SEA);
+  tft.fillCircle(px[i], y - 4, 3, ${K('#f3c79b')});
+  tft.fillRect(px[i] - 3, y - 1, 7, 6, SHIRT[i]);
+  tft.fillRoundRect(px[i] - 8, y + 4, 17, 5, 2, 0xFFFF);
+}
+void birdAt(int i) {
+  int w = (frame / 6) % 2 ? -5 : 5;
+  tft.fillTriangle(bird[i], birdY[i] + 6, bird[i] + 12, birdY[i] + 6, bird[i] + 8, birdY[i] + 6 + w, 0xFFFF);
+  tft.fillRect(bird[i] - 2, birdY[i] + 5, 16, 3, ${K('#3a4456')});
+  tft.fillRect(bird[i] - 5, birdY[i] + 5, 3, 2, ${K('#ff9b2a')});
+}
+void hud() {
+  num(40, 4, 1, ${K('#ffe14a')}, DARK, score);
+  tft.fillRect(100, 5, 70, 6, ${K('#2b3444')});
+  tft.fillRect(100, 5, fuel * 0.7, 6, fuel > 30 ? ${K('#39d98a')} : ${K('#ff5a5a')});
+  for (int i = 0; i < 3; i++) {
+    tft.fillRect(178 + i * 7, 4, 5, 8, i < load ? ${K('#ffb03a')} : ${K('#2b3444')});
+    tft.fillRect(206 + i * 11, 4, 8, 8, i < lives ? ${K('#ff5a7a')} : ${K('#2b3444')});
+  }
+}
+void newPerson(int i) {
+  px[i] = random(70, 226);
+  while (abs(px[i] - px[(i + 1) % 3]) < 24 || abs(px[i] - px[(i + 2) % 3]) < 24) px[i] = random(70, 226);
+}
+void newBird(int i) {
+  bird[i] = 250 + random(0, 160);
+  birdY[i] = random(26, 130);
+}
+void scene() {
+  tft.fillScreen(SKY);
+  tft.fillRect(0, 0, 240, 16, DARK);
+  tft.fillRect(0, WATER, 240, 64, SEA);
+  for (int i = 0; i < 14; i++) tft.fillRect(random(0, 220), WATER + 44 + random(0, 18), 14, 2, ${K('#5aa8e6')});
+  say(4, 4, 1, 0xFFFF, DARK, "SAVED");
+  say(72, 4, 1, 0xFFFF, DARK, "FUEL");
+  hx = 6;
+  hy = 140;
+  load = 0;
+  fuel = 100;
+  ship();
+  for (int i = 0; i < 2; i++) newBird(i);
+  hud();
+}
+void newGame() {
+  score = 0;
+  lives = 3;
+  for (int i = 0; i < 3; i++) newPerson(i);
+  scene();
+}
+${END_()}
+
+${SU_()}
+
+void crash() {
+  lives--;
+  tone(BUZ, 90, 500);
+  for (int r = 4; r < 26; r += 5) {
+    tft.fillCircle(hx + 14, hy + 10, r, r % 2 ? ${K('#ffe14a')} : ${K('#ff6a1f')});
+    delay(60);
+  }
+  delay(400);
+  if (lives == 0) gameOver("GAME OVER");
+  else scene();
+}
+
+void loop() {
+  frame++;
+  wipe(hx - 5, hy, 44, 23);
+  hx = constrain(hx + dirX() * 4, 5, 200);
+  hy = constrain(hy + dirY() * 3 + (frame % 3 == 0), 18, 154);
+  if (hy > 128 && hx < 60) ship();
+
+  for (int i = 0; i < 3; i++) {
+    if (frame % 6 == i) person(i);
+    if (hy > 140 && load < 3 && abs(hx + 13 - px[i]) < 14) {
+      load++;
+      tft.fillRect(px[i] - 9, WATER + 5 + i * 8, 19, 20, SEA);
+      newPerson(i);
+      tone(BUZ, 700 + load * 150, 90);
+      hud();
+    }
+  }
+  if (hx < 26 && hy > 140 && (load > 0 || fuel < 95)) {
+    score += load;
+    if (load > 0) tone(BUZ, 1300, 200);
+    load = 0;
+    fuel = 100;
+    hud();
+  }
+
+  for (int i = 0; i < 2; i++) {
+    wipe(bird[i] - 5, birdY[i], 20, 13);
+    bird[i] -= 3 + i + score / 8;
+    if (bird[i] < -20) newBird(i);
+    birdAt(i);
+    if (bird[i] + 10 > hx && bird[i] < hx + 34 && birdY[i] + 10 > hy && birdY[i] < hy + 18) {
+      crash();
+      return;
+    }
+  }
+  heli();
+  fuel -= 0.13;
+  if (frame % 10 == 0) hud();
+  if (fuel <= 0) {
+    crash();
+    return;
+  }
+  delay(22);
+}
+`,
+  },
+  digger: {
+    n: 'حفّار الذهب',
+    s: 'احفر واجمع الذهب وانتبه من الصخور',
+    g: 'play', lv: 2, z: 'tft',
+    p: [['joystick'], ['btn', {}, '2'], ['buz', {}, '6'], ['tft', {}, null, 3]],
+    h: ['حرّك الحفّار بالعصا، ويحفر التراب وهو يمشي.', 'الصخرة تسقط إذا حفرت تحتها. لا تقف تحت صخرة تسقط.', 'اجمع كل الذهب لتفتح المرحلة التالية. الألماس نقاط زيادة.'],
+    c: `// حفّار الذهب: خريطة 12 × 11
+${TF_}
+${JO_}
+
+const byte AIR = 0;
+const byte DIRT = 1;
+const byte ROCK = 2;
+const byte GOLD = 3;
+const byte GEM = 4;
+const byte FALL = 5;        // صخرة تسقط الآن
+const unsigned int DARK = ${K('#10151f')};
+
+byte m[132];
+int c;
+int r;
+int face;
+int left;
+int score;
+int lives;
+int level;
+unsigned long moved;
+unsigned long fell;
+
+${SAY_}
+
+void cell(int q, int w) {
+  int x = q * 20;
+  int y = 20 + w * 20;
+  byte k = m[w * 12 + q];
+  if (k == DIRT) {
+    tft.fillRect(x, y, 20, 20, ${K('#7a4b26')});
+    tft.fillRect(x + 4, y + 5, 3, 2, ${K('#5a3417')});
+    tft.fillRect(x + 13, y + 9, 3, 2, ${K('#96622f')});
+    tft.fillRect(x + 7, y + 15, 3, 2, ${K('#5a3417')});
+    return;
+  }
+  tft.fillRect(x, y, 20, 20, ${K('#1c120a')});
+  if (k == ROCK || k == FALL) {
+    tft.fillCircle(x + 10, y + 10, 9, ${K('#8b909c')});
+    tft.fillCircle(x + 7, y + 7, 3, ${K('#c3c8d2')});
+  }
+  if (k == GOLD) {
+    tft.fillCircle(x + 7, y + 12, 5, ${K('#ffc21f')});
+    tft.fillCircle(x + 13, y + 9, 5, ${K('#ffd95a')});
+    tft.fillRect(x + 12, y + 6, 2, 2, 0xFFFF);
+  }
+  if (k == GEM) {
+    tft.fillTriangle(x + 3, y + 7, x + 16, y + 7, x + 10, y + 17, ${K('#5fe6ff')});
+    tft.fillRect(x + 6, y + 4, 8, 3, ${K('#c8f8ff')});
+  }
+}
+void digger() {
+  int x = c * 20;
+  int y = 20 + r * 20;
+  tft.fillRect(x, y, 20, 20, ${K('#1c120a')});
+  tft.fillRoundRect(x + 3, y + 6, 14, 12, 3, ${K('#2f7fe0')});
+  tft.fillCircle(x + 10, y + 6, 5, ${K('#f3c79b')});
+  tft.fillRect(x + 4, y + 1, 12, 4, ${K('#ffd24a')});
+  tft.fillRect(face < 0 ? x : x + 16, y + 9, 4, 5, 0xFFFF);
+}
+void hud() {
+  num(40, 6, 1, ${K('#ffe14a')}, DARK, score);
+  num(118, 6, 1, 0xFFFF, DARK, left);
+  num(168, 6, 1, 0xFFFF, DARK, level);
+  for (int i = 0; i < 3; i++) tft.fillRect(200 + i * 12, 6, 9, 8, i < lives ? ${K('#ff5a7a')} : ${K('#2b3444')});
+}
+void newLevel() {
+  for (int i = 0; i < 132; i++) {
+    int v = random(0, 100);
+    m[i] = v < 12 + min(level, 6) ? ROCK : (v < 28 ? AIR : DIRT);
+  }
+  left = 0;
+  while (left < 8) {
+    int i = random(24, 132);
+    if (m[i] != GOLD) {
+      m[i] = GOLD;
+      left++;
+    }
+  }
+  for (int i = 0; i < 3; i++) m[random(60, 132)] = GEM;
+  left = 0;
+  for (int i = 0; i < 132; i++) if (m[i] == GOLD) left++;
+  c = 5;
+  r = 0;
+  m[4] = AIR;
+  m[5] = AIR;
+  m[6] = AIR;
+  m[17] = DIRT;
+  tft.fillScreen(DARK);
+  say(4, 6, 1, 0xFFFF, DARK, "SCORE");
+  say(88, 6, 1, 0xFFFF, DARK, "GOLD");
+  say(148, 6, 1, 0xFFFF, DARK, "LV");
+  for (int w = 0; w < 11; w++) for (int q = 0; q < 12; q++) cell(q, w);
+  digger();
+  hud();
+}
+void newGame() {
+  score = 0;
+  lives = 3;
+  level = 1;
+  newLevel();
+}
+${END_()}
+
+${SU_()}
+
+void lose() {
+  lives--;
+  tone(BUZ, 90, 500);
+  tft.fillCircle(c * 20 + 10, 30 + r * 20, 10, ${K('#ff5a3a')});
+  delay(700);
+  hud();
+  if (lives == 0) {
+    gameOver("CRUSHED");
+    return;
+  }
+  m[r * 12 + c] = AIR;
+  if (r > 0) m[(r - 1) * 12 + c] = AIR;
+  cell(c, r);
+  if (r > 0) cell(c, r - 1);
+  c = 5;
+  r = 0;
+  m[5] = AIR;
+  digger();
+}
+void go(int a, int b) {
+  int q = c + a;
+  int w = r + b;
+  if (q < 0 || q > 11 || w < 0 || w > 10) return;
+  byte k = m[w * 12 + q];
+  if (a != 0) face = a;
+  if (k == ROCK && a != 0 && q + a >= 0 && q + a < 12 && m[w * 12 + q + a] == AIR) {
+    m[w * 12 + q + a] = ROCK;        // يدفع الصخرة
+    cell(q + a, w);
+    k = AIR;
+  }
+  if (k == ROCK || k == FALL) return;
+  if (k == GOLD) {
+    left--;
+    score += 10;
+    tone(BUZ, 900, 60);
+  }
+  if (k == GEM) {
+    score += 50;
+    tone(BUZ, 1500, 90);
+  }
+  if (k == DIRT) tone(BUZ, 160, 12);
+  m[w * 12 + q] = AIR;
+  m[r * 12 + c] = AIR;
+  cell(c, r);
+  c = q;
+  r = w;
+  digger();
+  if (k == GOLD || k == GEM) hud();
+}
+
+void loop() {
+  if (millis() - moved > 125) {
+    if (dirX() != 0) {
+      moved = millis();
+      go(dirX(), 0);
+    } else if (dirY() != 0) {
+      moved = millis();
+      go(0, dirY());
+    }
+  }
+  if (millis() - fell > 170) {
+    fell = millis();
+    for (int w = 9; w >= 0; w--) {
+      for (int q = 0; q < 12; q++) {
+        int i = w * 12 + q;
+        if (m[i] != ROCK && m[i] != FALL) continue;
+        bool me = q == c && w + 1 == r;
+        if (m[i + 12] == AIR && (!me || m[i] == FALL)) {
+          m[i] = AIR;
+          m[i + 12] = FALL;
+          cell(q, w);
+          cell(q, w + 1);
+          if (me) {
+            lose();
+            return;
+          }
+        } else if (m[i] == FALL) {
+          m[i] = ROCK;
+          tone(BUZ, 110, 40);
+        }
+      }
+    }
+  }
+  if (left == 0) {
+    level++;
+    score += 20;
+    tone(BUZ, 1200, 300);
+    delay(700);
+    newLevel();
+  }
+  delay(10);
+}
+`,
+  },
+  lander: {
+    n: 'هبوط على القمر',
+    s: 'أنزل المركبة بهدوء على المنصة الخضراء',
+    g: 'play', lv: 3, z: 'tft',
+    p: [['joystick'], ['btn', {}, '2'], ['buz', {}, '6'], ['tft', {}, null, 3]],
+    h: ['الزر يشغّل المحرك ويرفعك. العصا تدفعك يمينًا ويسارًا.', 'انزل على المنصة عندما يكون لون السرعة أخضر.', 'الوقود محدود، وكل مرحلة منصتها أصغر.'],
+    c: `// هبوط على القمر
+${TF_}
+${JO_}
+
+const unsigned int ROCKC = ${K('#aab0bd')};
+const unsigned int SHIP = ${K('#f2f4f8')};
+
+int hill[25];           // ارتفاع الأرض كل 10 نقاط
+int starX[24];
+int starY[24];
+int pad;                // أول قطعة من المنصة
+int wide;
+float x;
+float y;
+float vx;
+float vy;
+float fuel;
+int score;
+int level;
+int lives;
+int frame;
+
+${SAY_}
+
+int ground(int q) {
+  int i = constrain(q / 10, 0, 23);
+  return hill[i] + (hill[i + 1] - hill[i]) * (q % 10) / 10;
+}
+void stars() {
+  for (int i = 0; i < 24; i++) tft.drawPixel(starX[i], starY[i], i % 4 ? ${K('#8d96ab')} : 0xFFFF);
+}
+void ship(bool fire) {
+  int a = x;
+  int b = y;
+  tft.fillRoundRect(a - 7, b - 9, 15, 11, 4, SHIP);
+  tft.fillRect(a - 3, b - 7, 7, 5, ${K('#4aa8e8')});
+  tft.fillRect(a - 5, b + 2, 11, 3, ${K('#ffb03a')});
+  tft.drawLine(a - 6, b + 3, a - 10, b + 9, SHIP);
+  tft.drawLine(a + 6, b + 3, a + 10, b + 9, SHIP);
+  tft.fillRect(a - 12, b + 9, 5, 2, SHIP);
+  tft.fillRect(a + 8, b + 9, 5, 2, SHIP);
+  if (fire) tft.fillTriangle(a - 4, b + 5, a + 4, b + 5, a, b + 11 + frame % 3 * 3, frame % 2 ? ${K('#ffe14a')} : ${K('#ff7a2a')});
+}
+void hud() {
+  int s = vy * 20;
+  num(34, 20, 1, s > 22 ? ${K('#ff6b6b')} : ${K('#39d98a')}, 0, max(0, s));
+  tft.fillRect(34, 6, 60, 6, ${K('#252c3c')});
+  tft.fillRect(34, 6, fuel * 0.6, 6, fuel > 25 ? ${K('#ffd24a')} : ${K('#ff5a5a')});
+}
+void newLevel() {
+  tft.fillScreen(0);
+  for (int i = 0; i < 24; i++) {
+    starX[i] = random(0, 240);
+    starY[i] = random(34, 140);
+  }
+  wide = max(2, 5 - level / 2);
+  pad = random(2, 22 - wide);
+  for (int i = 0; i < 25; i++) hill[i] = random(168, 222);
+  for (int i = pad; i <= pad + wide; i++) hill[i] = 206;
+  stars();
+  for (int q = 0; q < 240; q++) {
+    int g = ground(q);
+    tft.drawFastVLine(q, g, 240 - g, ROCKC);
+    tft.drawFastVLine(q, g, 3, ${K('#dfe3ec')});
+  }
+  for (int i = 0; i < 9; i++) tft.fillCircle(random(6, 234), random(226, 238), random(2, 6), ${K('#868d9c')});
+  tft.fillRect(pad * 10, 206, wide * 10, 4, ${K('#39d98a')});
+  say(4, 5, 1, 0xFFFF, 0, "FUEL");
+  say(4, 20, 1, 0xFFFF, 0, "SPD");
+  say(130, 5, 1, 0xFFFF, 0, "SCORE");
+  num(166, 5, 1, ${K('#ffe14a')}, 0, score);
+  for (int i = 0; i < 3; i++) tft.fillRect(204 + i * 12, 5, 9, 8, i < lives ? SHIP : ${K('#252c3c')});
+  x = random(30, 210);
+  y = 46;
+  vx = random(-8, 9) / 10.0;
+  vy = 0;
+  fuel = 100;
+}
+void newGame() {
+  score = 0;
+  lives = 3;
+  level = 1;
+  newLevel();
+}
+${END_()}
+
+${SU_()}
+
+void loop() {
+  frame++;
+  bool fire = digitalRead(FIRE) == LOW && fuel > 0;
+  vy += 0.026 + level * 0.003;
+  if (fire) {
+    vy -= 0.085;
+    fuel -= 0.55;
+    if (frame % 3 == 0) tone(BUZ, 70, 30);
+  }
+  if (dirX() != 0 && fuel > 0) {
+    vx += dirX() * 0.035;
+    fuel -= 0.12;
+  }
+  tft.fillRect(x - 12, y - 9, 26, 28, 0);
+  x += vx;
+  y += vy;
+  if (x < 13 || x > 226) {
+    x = constrain(x, 13, 226);
+    vx = 0;
+  }
+  if (y < 44) {
+    y = 44;
+    vy = 0;
+  }
+  if (frame % 2) stars();
+  // أعد رسم الأرض التي مسحتها المركبة
+  for (int q = x - 14; q < x + 16; q++) {
+    int g = ground(constrain(q, 0, 239));
+    if (g < y + 24) tft.drawFastVLine(q, g, y + 26 - g, ROCKC);
+  }
+  tft.fillRect(pad * 10, 206, wide * 10, 4, ${K('#39d98a')});
+  ship(fire);
+  if (frame % 4 == 0) hud();
+
+  int a = x;
+  int low = min(ground(a - 11), ground(min(239, a + 11)));
+  low = min(low, ground(a));
+  if (y + 10 >= low) {
+    bool good = a - 11 >= pad * 10 && a + 11 <= (pad + wide) * 10 && vy < 1.15 && abs(vx) < 0.9;
+    if (good) {
+      score += 50 + fuel;
+      level++;
+      tone(BUZ, 1000, 150);
+      delay(200);
+      tone(BUZ, 1400, 300);
+      say(60, 100, 3, ${K('#39d98a')}, 0, "LANDED");
+      delay(1300);
+      newLevel();
+    } else {
+      lives--;
+      tone(BUZ, 80, 600);
+      for (int r = 4; r < 30; r += 5) {
+        tft.fillCircle(x, y, r, r % 2 ? ${K('#ffe14a')} : ${K('#ff6a1f')});
+        delay(60);
+      }
+      delay(600);
+      if (lives == 0) gameOver("CRASHED");
+      else newLevel();
+    }
+    return;
+  }
+  delay(24);
+}
+`,
+  },
+  cross: {
+    n: 'عبور الشارع',
+    s: 'وصّل الدجاجة بين السيارات وفوق الخشب',
+    g: 'play', lv: 2, z: 'tft',
+    p: [['joystick'], ['btn', {}, '2'], ['buz', {}, '6'], ['tft', {}, null, 3]],
+    h: ['كل حركة من العصا قفزة واحدة.', 'تجنب السيارات، واقفز في النهر من خشبة إلى خشبة.', 'كل عبور يزيد السرعة.'],
+    c: `// عبور الشارع والنهر. الشاشة 12 صفًا وكل صف 20 نقطة
+${TF_}
+${JO_}
+
+const unsigned int GRASS = ${K('#58a83c')};
+const unsigned int RIVER = ${K('#2f86d1')};
+const unsigned int ROAD = ${K('#444b57')};
+const unsigned int DARK = ${K('#10151f')};
+const int WIDE[12] = {0, 0, 62, 48, 70, 54, 0, 34, 28, 40, 28, 0};
+const unsigned int COL[12] = {0, 0, 0, 0, 0, 0, 0, ${['#e24b4a', '#ffd24a', '#b07bff', '#39c6d9'].map(K).join(', ')}, 0};
+
+int off[12];
+int vel[12];
+int px;
+int row;
+int score;
+int lives;
+bool held;
+
+${SAY_}
+
+unsigned int ground(int q) {
+  if (q >= 2 && q <= 5) return RIVER;
+  if (q >= 7 && q <= 10) return ROAD;
+  return GRASS;
+}
+int place(int q, int k) {
+  return (off[q] + k * (q < 6 ? 106 : 159)) % 318 - 72;
+}
+int many(int q) {
+  return q < 6 ? 3 : 2;       // في النهر 3 خشبات، وفي الشارع سيارتان
+}
+void thing(int q, int x) {
+  int y = q * 20;
+  int w = WIDE[q];
+  if (q < 6) {
+    tft.fillRoundRect(x, y + 3, w, 14, 5, ${K('#8a5a2b')});
+    tft.fillRect(x + 8, y + 7, w - 18, 2, ${K('#b27a40')});
+    tft.fillRect(x + 12, y + 12, w - 24, 1, ${K('#5f3a18')});
+    return;
+  }
+  tft.fillRoundRect(x, y + 3, w, 14, 4, COL[q]);
+  tft.fillRect(x + w / 4, y + 5, w / 2, 10, ${K('#cfeeff')});
+  tft.fillRect(x + w / 2 - 1, y + 5, 3, 10, COL[q]);
+}
+void hen() {
+  int y = row * 20;
+  tft.fillRoundRect(px + 2, y + 5, 14, 12, 5, 0xFFFF);
+  tft.fillCircle(px + 14, y + 6, 4, 0xFFFF);
+  tft.fillRect(px + 12, y, 4, 3, ${K('#e2383a')});
+  tft.fillRect(px + 18, y + 6, 4, 2, ${K('#ff9b2a')});
+  tft.fillRect(px + 15, y + 4, 2, 2, DARK);
+  tft.fillRect(px + 7, y + 17, 2, 2, ${K('#ff9b2a')});
+}
+void wipe() {
+  tft.fillRect(px, row * 20, 23, 20, ground(row));
+}
+void hud() {
+  num(40, 6, 1, ${K('#ffe14a')}, DARK, score);
+  for (int i = 0; i < 3; i++) tft.fillRect(200 + i * 12, 6, 9, 8, i < lives ? ${K('#ff5a7a')} : ${K('#2b3444')});
+}
+void start() {
+  px = 110;
+  row = 11;
+  hen();
+}
+void newGame() {
+  score = 0;
+  lives = 3;
+  for (int q = 0; q < 12; q++) {
+    tft.fillRect(0, q * 20, 240, 20, q == 0 ? DARK : ground(q));
+    off[q] = random(0, 160);
+    vel[q] = (q % 2 ? 1 : -1) * (1 + (q == 9 || q == 7));
+  }
+  for (int i = 0; i < 12; i++) {
+    tft.fillRect(i * 22 + 4, 24 + i % 3 * 4, 2, 4, ${K('#86d060')});
+    tft.fillRect(i * 21 + 9, 126 + i % 3 * 4, 2, 4, ${K('#86d060')});
+  }
+  say(4, 6, 1, 0xFFFF, DARK, "SCORE");
+  start();
+  hud();
+}
+${END_()}
+
+${SU_()}
+
+void lose() {
+  lives--;
+  tone(BUZ, 120, 400);
+  tft.fillCircle(px + 10, row * 20 + 10, 9, ${K('#ff5a3a')});
+  delay(600);
+  wipe();
+  hud();
+  if (lives == 0) gameOver("GAME OVER");
+  else start();
+}
+
+void loop() {
+  bool safe = row < 2 || row > 5;
+  bool dead = false;
+  for (int q = 2; q < 11; q++) {
+    if (q == 6) continue;
+    int v = vel[q];
+    off[q] = (off[q] + v + 318) % 318;
+    for (int k = 0; k < many(q); k++) {
+      int x = place(q, k);
+      if (v > 0) tft.fillRect(x - v, q * 20 + 3, v + 5, 14, ground(q));
+      else tft.fillRect(x + WIDE[q] - 5, q * 20 + 3, 5 - v, 14, ground(q));
+      thing(q, x);
+      if (q == row) {
+        bool on = px + 14 > x && px + 7 < x + WIDE[q];
+        if (q < 6 && on) safe = true;
+        if (q > 6 && px + 19 > x && px + 3 < x + WIDE[q]) dead = true;
+      }
+    }
+    if (q == row && q < 6) {
+      wipe();
+      for (int k = 0; k < 3; k++) thing(q, place(q, k));
+      px += v;
+    }
+  }
+  if (px < -6 || px > 224) dead = true;
+
+  int a = dirX();
+  int b = dirY();
+  if ((a != 0 || b != 0) && !held && !dead && safe) {
+    wipe();
+    if (b != 0) row = constrain(row + b, 1, 11);
+    else px = constrain(px + a * 20, 0, 218);
+    tone(BUZ, 600, 20);
+    safe = true;
+  }
+  held = a != 0 || b != 0;
+  hen();
+  if (dead || !safe) {
+    lose();
+    return;
+  }
+  if (row == 1) {
+    score++;
+    tone(BUZ, 1200, 200);
+    delay(300);
+    wipe();
+    if (score % 2 == 0) {
+      int q = random(7, 11);
+      if (abs(vel[q]) < 5) vel[q] += vel[q] > 0 ? 1 : -1;
+      q = random(2, 6);
+      if (abs(vel[q]) < 3) vel[q] += vel[q] > 0 ? 1 : -1;
+    }
+    hud();
+    start();
+  }
+  delay(28);
+}
+`,
+  },
+  castle: {
+    n: 'دفاع القلعة',
+    s: 'ضع الأبراج على الطريق وأوقف الموجات',
+    g: 'play', lv: 3, z: 'tft',
+    p: [['joystick'], ['btn', {}, '2'], ['buz', {}, '6'], ['tft', {}, null, 3]],
+    h: ['حرّك المربع الأصفر بالعصا، والزر يبني برجًا بـ 25.', 'الزر فوق برج موجود يقوّيه بـ 40، حتى المستوى 3.', 'كل عدو يصل القلعة يأخذ قلبًا، وكل عدو تهزمه يعطيك مالًا.'],
+    c: `// دفاع القلعة: خريطة 12 × 11
+${TF_}
+${JO_}
+
+const unsigned int DARK = ${K('#10151f')};
+const byte GRASS = 0;
+const byte PATH = 9;            // و 1 إلى 3 مستوى البرج
+const int WC[7] = {0, 9, 9, 2, 2, 10, 10};    // زوايا الطريق
+const int WR[7] = {1, 1, 4, 4, 8, 8, 9};
+const int MAXE = 8;
+
+byte m[132];
+int far[8];           // المسافة التي قطعها العدو
+int hp[8];
+int full;
+int ex;
+int ey;
+int cc;
+int cr;
+int money;
+int hearts;
+int wave;
+int toCome;
+int score;
+bool held;
+bool down;
+int frame;
+
+${SAY_}
+
+// يحوّل المسافة إلى مكان على الطريق. يرجع false عند نهاية الطريق
+bool where(int s) {
+  for (int i = 0; i < 6; i++) {
+    int a = WC[i + 1] - WC[i];
+    int b = WR[i + 1] - WR[i];
+    int len = (abs(a) + abs(b)) * 20;
+    if (s < len) {
+      ex = WC[i] * 20 + 10 + (a > 0 ? s : (a < 0 ? -s : 0));
+      ey = WR[i] * 20 + 30 + (b > 0 ? s : (b < 0 ? -s : 0));
+      return true;
+    }
+    s -= len;
+  }
+  return false;
+}
+void cell(int q, int w) {
+  if (q < 0 || q > 11 || w < 0 || w > 10) return;
+  int x = q * 20;
+  int y = 20 + w * 20;
+  byte k = m[w * 12 + q];
+  if (k == PATH) {
+    tft.fillRect(x, y, 20, 20, ${K('#d9b679')});
+    return;
+  }
+  tft.fillRect(x, y, 20, 20, (q + w) % 2 ? ${K('#6cb045')} : ${K('#75ba4c')});
+  if (k == GRASS) return;
+  tft.fillRect(x + 3, y + 8, 14, 11, ${K('#7b8496')});
+  tft.fillRect(x + 3, y + 4, 4, 4, ${K('#7b8496')});
+  tft.fillRect(x + 13, y + 4, 4, 4, ${K('#7b8496')});
+  unsigned int c = k == 1 ? ${K('#2f7fe0')} : (k == 2 ? ${K('#b05cff')} : ${K('#ff7a1f')});
+  tft.fillCircle(x + 10, y + 9, 4, c);
+}
+void castle() {
+  tft.fillRect(196, 200, 40, 40, ${K('#8d93a1')});
+  for (int i = 0; i < 4; i++) tft.fillRect(196 + i * 11, 194, 7, 6, ${K('#8d93a1')});
+  tft.fillRoundRect(208, 216, 16, 24, 7, ${K('#5a3418')});
+  tft.fillRect(215, 178, 2, 16, DARK);
+  tft.fillTriangle(217, 178, 230, 183, 217, 188, ${K('#e2383a')});
+}
+void cursor(unsigned int c) {
+  tft.drawRect(cc * 20, 20 + cr * 20, 20, 20, c);
+  tft.drawRect(cc * 20 + 1, 21 + cr * 20, 18, 18, c);
+}
+void hud() {
+  num(16, 6, 1, ${K('#ffe14a')}, DARK, money);
+  num(92, 6, 1, 0xFFFF, DARK, wave);
+  num(160, 6, 1, 0xFFFF, DARK, score);
+  num(218, 6, 1, ${K('#ff7a90')}, DARK, hearts);
+}
+void newWave() {
+  wave++;
+  toCome = 4 + wave * 2;
+  full = 3 + wave * 2;
+  hud();
+  tone(BUZ, 800, 200);
+}
+void newGame() {
+  for (int i = 0; i < 132; i++) m[i] = GRASS;
+  for (int s = 0; where(s); s += 20) m[(ey - 20) / 20 * 12 + ex / 20] = PATH;
+  for (int i = 0; i < MAXE; i++) hp[i] = 0;
+  tft.fillScreen(DARK);
+  for (int w = 0; w < 11; w++) for (int q = 0; q < 12; q++) cell(q, w);
+  castle();
+  money = 80;
+  hearts = 5;
+  score = 0;
+  wave = 0;
+  cc = 5;
+  cr = 2;
+  say(4, 6, 1, ${K('#ffe14a')}, DARK, "$");
+  say(60, 6, 1, 0xFFFF, DARK, "WAVE");
+  say(122, 6, 1, 0xFFFF, DARK, "SCORE");
+  say(200, 6, 1, ${K('#ff7a90')}, DARK, "HP");
+  newWave();
+  cursor(${K('#ffe14a')});
+}
+${END_()}
+
+${SU_()}
+
+void foe(int i) {
+  unsigned int c = i % 3 == 0 ? ${K('#8b3fd0')} : (i % 3 == 1 ? ${K('#d0342f')} : ${K('#2b3040')});
+  tft.fillCircle(ex, ey, 6, c);
+  tft.fillRect(ex - 3, ey - 2, 2, 3, 0xFFFF);
+  tft.fillRect(ex + 2, ey - 2, 2, 3, 0xFFFF);
+  tft.fillRect(ex - 6, ey - 9, 13, 2, DARK);
+  tft.fillRect(ex - 6, ey - 9, 13L * hp[i] / full, 2, ${K('#39d98a')});
+}
+void clean() {
+  // امسح العدو بلون الطريق، ثم أعد ما لمسه من العشب
+  tft.fillRect(ex - 7, ey - 9, 15, 17, ${K('#d9b679')});
+}
+void fire() {
+  for (int i = 0; i < 132; i++) {
+    if (m[i] < 1 || m[i] > 3 || (frame + i) % (26 - m[i] * 5) != 0) continue;
+    int x = i % 12 * 20 + 10;
+    int y = i / 12 * 20 + 30;
+    int best = -1;
+    for (int k = 0; k < MAXE; k++) {
+      if (hp[k] <= 0 || !where(far[k])) continue;
+      if (abs(ex - x) < 46 && abs(ey - y) < 46 && (best < 0 || far[k] > far[best])) best = k;
+    }
+    if (best < 0) continue;
+    where(far[best]);
+    tft.fillCircle(x, y - 1, 2, 0xFFFF);
+    tft.fillCircle(ex, ey, 4, ${K('#fff36b')});
+    hp[best] -= m[i];
+    tone(BUZ, 900, 10);
+    if (hp[best] <= 0) {
+      clean();
+      money += 6;
+      score++;
+      hud();
+    }
+    delay(3);
+    cell(i % 12, i / 12);
+  }
+}
+
+void loop() {
+  frame++;
+  int a = dirX();
+  int b = dirY();
+  if ((a != 0 || b != 0) && (!held || frame % 6 == 0)) {
+    cell(cc, cr);
+    if (cc > 8 && cr > 6) castle();
+    cc = constrain(cc + a, 0, 11);
+    cr = constrain(cr + b, 0, 10);
+  }
+  held = a != 0 || b != 0;
+  bool press = digitalRead(FIRE) == LOW;
+  if (press && !down) {
+    byte k = m[cr * 12 + cc];
+    int cost = k == GRASS ? 25 : 40;
+    if (k < 3 && money >= cost && !(cc > 8 && cr > 7)) {
+      m[cr * 12 + cc] = k + 1;
+      money -= cost;
+      tone(BUZ, 500 + k * 200, 60);
+      cell(cc, cr);
+      hud();
+    } else tone(BUZ, 130, 80);
+  }
+  down = press;
+
+  if (toCome > 0 && frame % 28 == 0) {
+    for (int i = 0; i < MAXE; i++) {
+      if (hp[i] > 0) continue;
+      hp[i] = full;
+      far[i] = 0;
+      toCome--;
+      break;
+    }
+  }
+  bool any = false;
+  for (int i = 0; i < MAXE; i++) {
+    if (hp[i] <= 0) continue;
+    any = true;
+    where(far[i]);
+    clean();
+    far[i] += 1 + (wave > 4);
+    if (!where(far[i])) {
+      hp[i] = 0;
+      hearts--;
+      tone(BUZ, 110, 200);
+      castle();
+      hud();
+      if (hearts == 0) {
+        gameOver("CASTLE LOST");
+        return;
+      }
+      continue;
+    }
+    foe(i);
+  }
+  fire();
+  if (!any && toCome == 0) {
+    money += 20;
+    newWave();
+  }
+  cursor(${K('#ffe14a')});
+  delay(24);
+}
+`,
+  },
+  fish: {
+    n: 'صيد بدجلة',
+    s: 'أنزل الشبكة على السمك الغالي وتجنب القرش',
+    g: 'play', lv: 1, z: 'tft',
+    p: [['joystick'], ['btn', {}, '2'], ['buz', {}, '6'], ['tft', {}, null, 3]],
+    h: ['حرّك الزورق بالعصا، والزر ينزل الصنارة.', 'الذهبية بـ 20، والحمراء بـ 10، والفضية بـ 5.', 'القرش الرمادي يقطع الخيط ويأخذ 5 ثوانٍ.'],
+    c: `// صيد بدجلة
+${TF_}
+${JO_}
+
+const unsigned int WATER = ${K('#2b7f8f')};
+const unsigned int SKY = ${K('#ffd9a0')};
+const unsigned int DARK = ${K('#10151f')};
+const int TOP = 78;
+const int PRICE[4] = {5, 10, 20, 0};
+const unsigned int SKIN[4] = {${['#cfd9e2', '#ff7a5a', '#ffd23a', '#56616f'].map(K).join(', ')}};
+
+int bx;
+int hook;            // عمق الصنارة، و 0 يعني أنها في الزورق
+int way;
+int got;             // نوع السمكة على الصنارة، أو -1
+int fx[5];
+int fy[5];
+int fv[5];
+int ft[5];
+int score;
+int goal;
+int timeLeft;
+unsigned long tick;
+
+${SAY_}
+
+void palm(int x) {
+  tft.fillRect(x, 40, 4, 30, ${K('#6b4420')});
+  tft.fillTriangle(x + 2, 36, x - 15, 46, x - 1, 42, ${K('#2f8f46')});
+  tft.fillTriangle(x + 2, 36, x + 19, 46, x + 5, 42, ${K('#2f8f46')});
+  tft.fillTriangle(x + 2, 40, x - 9, 30, x + 4, 34, ${K('#3fae58')});
+  tft.fillTriangle(x + 2, 40, x + 13, 30, x, 34, ${K('#3fae58')});
+}
+void sky() {
+  tft.fillRect(0, 18, 240, 52, SKY);
+  tft.fillCircle(196, 40, 12, ${K('#ff9b4a')});
+  for (int i = 0; i < 5; i++) palm(14 + i * 34);
+  tft.fillRect(0, 68, 240, 3, ${K('#7a9a3c')});
+}
+void boat() {
+  tft.fillRect(bx, TOP - 6, 48, 8, ${K('#6b3d1c')});
+  tft.fillTriangle(bx - 8, TOP - 6, bx, TOP - 6, bx, TOP + 1, ${K('#6b3d1c')});
+  tft.fillTriangle(bx + 48, TOP - 6, bx + 56, TOP - 6, bx + 48, TOP + 1, ${K('#6b3d1c')});
+  tft.fillRect(bx, TOP - 6, 48, 2, ${K('#c98a4a')});
+}
+void clearRow() {
+  tft.fillRect(0, 71, 240, TOP - 69, WATER);
+}
+void hookAt() {
+  tft.fillRect(bx + 24, TOP + 2, 1, hook, 0xFFFF);
+  tft.fillRect(bx + 20, TOP + 2 + hook, 9, 2, 0xFFFF);
+  tft.fillRect(bx + 20, TOP + hook - 1, 2, 4, 0xFFFF);
+  if (got >= 0) tft.fillRoundRect(bx + 16, TOP + 5 + hook, 17, 9, 4, SKIN[got]);
+}
+void fishAt(int i) {
+  int t = ft[i];
+  int w = t == 3 ? 34 : (t == 2 ? 16 : 21);
+  int h = t == 3 ? 14 : (t == 2 ? 8 : 10);
+  int x = fx[i];
+  int y = fy[i];
+  tft.fillRoundRect(x, y, w, h, h / 2, SKIN[t]);
+  int e = fv[i] > 0 ? x + w - 6 : x + 4;
+  tft.fillRect(e, y + 2, 2, 2, DARK);
+  if (fv[i] > 0) tft.fillTriangle(x + 3, y + h / 2, x - 7, y, x - 7, y + h, SKIN[t]);
+  else tft.fillTriangle(x + w - 3, y + h / 2, x + w + 7, y, x + w + 7, y + h, SKIN[t]);
+  if (t == 3) tft.fillTriangle(x + 12, y + 1, x + 22, y + 1, x + 17, y - 6, SKIN[t]);
+}
+void wipeFish(int i) {
+  tft.fillRect(fx[i] - 8, fy[i] - 6, 51, 21, WATER);
+}
+void newFish(int i) {
+  int v = random(0, 100);
+  ft[i] = i == 4 ? 3 : (v < 45 ? 0 : (v < 78 ? 1 : 2));
+  fv[i] = (random(0, 2) ? 1 : -1) * (ft[i] == 2 ? 4 : random(1, 4));
+  fx[i] = fv[i] > 0 ? -40 - random(0, 60) : 245 + random(0, 60);
+}
+void hud() {
+  num(40, 5, 1, ${K('#ffe14a')}, DARK, score);
+  num(112, 5, 1, 0xFFFF, DARK, goal);
+  num(210, 5, 1, timeLeft < 10 ? ${K('#ff6b6b')} : 0xFFFF, DARK, timeLeft);
+}
+void newGame() {
+  score = 0;
+  goal = 60;
+  timeLeft = 45;
+  bx = 96;
+  hook = 0;
+  way = 0;
+  got = -1;
+  tft.fillScreen(WATER);
+  tft.fillRect(0, 0, 240, 18, DARK);
+  say(4, 5, 1, 0xFFFF, DARK, "MONEY");
+  say(82, 5, 1, 0xFFFF, DARK, "GOAL");
+  say(180, 5, 1, 0xFFFF, DARK, "TIME");
+  sky();
+  for (int i = 0; i < 5; i++) {
+    fy[i] = 104 + i * 25;
+    newFish(i);
+  }
+  boat();
+  hud();
+}
+${END_()}
+
+${SU_()}
+
+void loop() {
+  if (way == 0) {
+    int a = dirX();
+    if (a != 0) {
+      clearRow();
+      bx = constrain(bx + a * 5, 8, 184);
+      boat();
+    }
+    if (digitalRead(FIRE) == LOW) {
+      way = 1;
+      hook = 4;
+      tone(BUZ, 400, 40);
+    }
+  } else {
+    tft.fillRect(bx + 14, TOP + hook - 3, 21, 20, WATER);
+    if (way < 0) tft.fillRect(bx + 24, TOP + 2, 1, hook + 6, WATER);
+    hook += way * (way > 0 ? 5 : 4);
+    if (hook > 144) way = -1;
+    if (hook <= 4) {
+      way = 0;
+      hook = 0;
+      tft.fillRect(bx + 14, TOP + 2, 21, 20, WATER);
+      if (got >= 0) {
+        score += PRICE[got];
+        tone(BUZ, 900 + got * 300, 120);
+        got = -1;
+        if (score >= goal) {
+          goal += 80;
+          timeLeft = min(99, timeLeft + 30);
+          tone(BUZ, 1500, 300);
+        }
+        hud();
+      }
+      boat();
+    }
+  }
+  for (int i = 0; i < 5; i++) {
+    wipeFish(i);
+    fx[i] += fv[i];
+    if (fx[i] < -110 || fx[i] > 320) newFish(i);
+    int w = ft[i] == 3 ? 34 : 20;
+    int ty = TOP + 2 + hook;
+    if (way != 0 && bx + 27 > fx[i] && bx + 21 < fx[i] + w && ty + 4 > fy[i] && ty < fy[i] + 14) {
+      if (ft[i] == 3) {
+        tone(BUZ, 100, 300);
+        tft.fillRect(bx + 14, TOP + 2, 21, hook + 18, WATER);
+        hook = 0;
+        way = 0;
+        got = -1;
+        timeLeft = max(0, timeLeft - 5);
+        boat();
+        hud();
+      } else if (got < 0) {
+        got = ft[i];
+        way = -1;
+        newFish(i);
+        tone(BUZ, 700, 50);
+        continue;
+      }
+    }
+    fishAt(i);
+  }
+  if (way != 0) hookAt();
+  if (millis() - tick >= 1000) {
+    tick = millis();
+    timeLeft--;
+    hud();
+    if (timeLeft <= 0) {
+      gameOver("TIME UP");
+      return;
+    }
+  }
+  delay(20);
+}
+`,
+  },
+  tap: {
+    n: 'سباق الضغط',
+    s: 'اضغط بسرعة على الأخضر وتوقف على الأحمر',
+    g: 'play', lv: 1, z: 'tft', np: 'لاعبان',
+    p: [['btn', {}, '2'], ['btn', {}, '3'], ['buz', {}, '6'], ['tft', {}, null, 3]],
+    h: ['كل لاعب بزر، وكل ضغطة تدفع سيارته.', 'إذا ضغطت والإشارة حمراء ترجع إلى الوراء.', 'الفائز من يكسب 3 سباقات.'],
+    c: `// سباق الضغط: لاعبان وإشارة مرور
+${TF_}
+const int BTN[2] = {2, 3};
+
+const unsigned int GRASS = ${K('#4f9e3a')};
+const unsigned int ROAD = ${K('#444b57')};
+const unsigned int DARK = ${K('#10151f')};
+const unsigned int PAINT[2] = {${K('#e2383a')}, ${K('#2f7fe0')}};
+
+int x[2];
+int wins[2];
+bool was[2];
+bool green;
+int score;
+unsigned long flipAt;
+
+${SAY_}
+
+void car(int i) {
+  int y = 82 + i * 62;
+  tft.fillRect(x[i], y - 2, 7, 26, DARK);
+  tft.fillRect(x[i] + 25, y - 2, 7, 26, DARK);
+  tft.fillRoundRect(x[i] - 2, y, 38, 22, 7, PAINT[i]);
+  tft.fillRoundRect(x[i] + 9, y + 3, 14, 16, 3, ${K('#cfeeff')});
+  tft.fillRect(x[i] + 32, y + 3, 3, 4, ${K('#fff3a0')});
+  tft.fillRect(x[i] + 32, y + 15, 3, 4, ${K('#fff3a0')});
+  tft.fillRect(x[i] + 2, y + 9, 5, 4, 0xFFFF);
+}
+void road(int i, int a, int w) {
+  int y = 68 + i * 62;
+  tft.fillRect(a, y, w, 50, ROAD);
+}
+void marks() {
+  for (int i = 0; i < 2; i++) {
+    for (int k = 0; k < 10; k++) {
+      tft.fillRect(218, 68 + i * 62 + k * 5, 5, 5, k % 2 ? DARK : 0xFFFF);
+      tft.fillRect(223, 68 + i * 62 + k * 5, 5, 5, k % 2 ? 0xFFFF : DARK);
+    }
+  }
+}
+void light() {
+  tft.fillRoundRect(98, 4, 44, 56, 8, DARK);
+  tft.fillCircle(120, 19, 11, green ? ${K('#4a1c1c')} : ${K('#ff4a3d')});
+  tft.fillCircle(120, 45, 11, green ? ${K('#3df07a')} : ${K('#1b4a2a')});
+}
+void hud() {
+  for (int i = 0; i < 3; i++) {
+    tft.fillCircle(16 + i * 20, 42, 7, i < wins[0] ? ${K('#ffe14a')} : ${K('#2f6a22')});
+    tft.fillCircle(184 + i * 20, 42, 7, i < wins[1] ? ${K('#ffe14a')} : ${K('#2f6a22')});
+  }
+}
+void newRace() {
+  tft.fillRect(0, 62, 240, 178, GRASS);
+  for (int i = 0; i < 2; i++) {
+    x[i] = 8;
+    road(i, 0, 240);
+  }
+  tft.fillRect(0, 118, 240, 2, 0xFFFF);
+  tft.fillRect(0, 128, 240, 2, 0xFFFF);
+  for (int i = 0; i < 9; i++) {
+    tft.fillCircle(14 + i * 27, 214, 10, ${K('#2f7a2a')});
+    tft.fillCircle(18 + i * 27, 210, 5, ${K('#7fc85a')});
+  }
+  marks();
+  car(0);
+  car(1);
+  hud();
+  green = false;
+  light();
+  tone(BUZ, 500, 150);
+  delay(random(900, 2200));
+  green = true;
+  light();
+  tone(BUZ, 1000, 300);
+  flipAt = millis() + random(1200, 3000);
+}
+void newGame() {
+  wins[0] = 0;
+  wins[1] = 0;
+  tft.fillScreen(GRASS);
+  say(8, 10, 2, 0xFFFF, GRASS, "P1");
+  say(208, 10, 2, 0xFFFF, GRASS, "P2");
+  newRace();
+}
+${END_('BTN[0]')}
+
+${SU_('  pinMode(BTN[0], INPUT_PULLUP);\n  pinMode(BTN[1], INPUT_PULLUP);')}
+
+void loop() {
+  if (millis() >= flipAt) {
+    green = !green;
+    light();
+    tone(BUZ, green ? 1000 : 300, 80);
+    flipAt = millis() + (green ? random(1200, 3200) : random(700, 1500));
+  }
+  for (int i = 0; i < 2; i++) {
+    bool now = digitalRead(BTN[i]) == LOW;
+    if (now && !was[i]) {
+      int old = x[i];
+      x[i] = max(8, x[i] + (green ? 5 : -14));
+      if (x[i] > old) road(i, old - 2, x[i] - old + 1);
+      else road(i, x[i] + 30, old - x[i] + 8);
+      if (x[i] > 170) marks();
+      car(i);
+      tone(BUZ, green ? 200 + x[i] * 3 : 110, green ? 12 : 90);
+      if (x[i] > 190) {
+        wins[i]++;
+        score = max(wins[0], wins[1]);
+        hud();
+        tone(BUZ, 1500, 400);
+        delay(1100);
+        if (wins[i] == 3) {
+          gameOver(i == 0 ? "P1 WINS" : "P2 WINS");
+          return;
+        }
+        newRace();
+        return;
+      }
+    }
+    was[i] = now;
+  }
+  delay(8);
+}
+`,
+  },
+});
+
+const HM_ = `#include <SoftwareSerial.h>
+
+SoftwareSerial hmi(2, 3);     // RX من TX الشاشة، و TX إلى RX الشاشة
+const int BUZ = 6;
+int tx;                       // مكان آخر لمسة
+int ty;
+
+// كل أمر للشاشة ينتهي بثلاث بايتات 0xFF
+void done() {
+  hmi.write(0xFF);
+  hmi.write(0xFF);
+  hmi.write(0xFF);
+}
+void nums(int a, int b, int c) {
+  hmi.print(a);
+  hmi.print(",");
+  hmi.print(b);
+  hmi.print(",");
+  hmi.print(c);
+  hmi.print(",");
+}
+void box(int x, int y, int w, int h, unsigned int c) {
+  hmi.print("fill ");
+  nums(x, y, w);
+  hmi.print(h);
+  hmi.print(",");
+  hmi.print(c);
+  done();
+}
+void ball(int x, int y, int r, unsigned int c) {
+  hmi.print("cirs ");
+  nums(x, y, r);
+  hmi.print(c);
+  done();
+}
+// font: 0 الصغير و 1 الكبير، وهما خطان تضيفهما في Nextion Editor
+void text(int x, int y, int w, int h, int font, unsigned int c, unsigned int bg, const char* t) {
+  hmi.print("xstr ");
+  nums(x, y, w);
+  nums(h, font, 0);
+  hmi.print(c);
+  hmi.print(",");
+  hmi.print(bg);
+  hmi.print(",1,1,1,\\"");
+  hmi.print(t);
+  hmi.print("\\"");
+  done();
+}
+void number(int x, int y, int w, int h, int font, unsigned int c, unsigned int bg, int v) {
+  char t[8];
+  sprintf(t, "%d", v);
+  text(x, y, w, h, font, c, bg, t);
+}
+// بعد sendxy=1 ترسل الشاشة: 67 xH xL yH yL 1 FF FF FF
+bool touched() {
+  if (hmi.available() < 9) return false;
+  if (hmi.read() != 0x67) return false;
+  tx = hmi.read() * 256;
+  tx += hmi.read();
+  ty = hmi.read() * 256;
+  ty += hmi.read();
+  return hmi.read() == 1;
+}
+bool inside(int x, int y, int w, int h) {
+  return tx >= x && tx < x + w && ty >= y && ty < y + h;
+}
+void waitTouch() {
+  while (hmi.available()) hmi.read();
+  while (!touched()) delay(10);
+}`.replace('nums(h, font, 0);\n  hmi.print(c);', 'hmi.print(h);\n  hmi.print(",");\n  hmi.print(font);\n  hmi.print(",");\n  hmi.print(c);'),
+  HS_ = `void setup() {
+  Serial.begin(9600);
+  randomSeed(analogRead(A5));
+  hmi.begin(9600);
+  delay(300);
+  done();
+  hmi.print("baud=38400");
+  done();
+  delay(60);
+  hmi.begin(38400);
+  hmi.print("sendxy=1");
+  done();
+  newGame();
+}`,
+  HE_ = `void gameOver(const char* t) {
+  Serial.print("Score: ");
+  Serial.println(score);
+  box(56, 66, 208, 108, ${K('#ffd24a')});
+  box(59, 69, 202, 102, ${K('#101830')});
+  text(62, 78, 196, 24, 1, ${K('#ffd24a')}, ${K('#101830')}, t);
+  text(90, 110, 80, 20, 1, 65535, ${K('#101830')}, "SCORE");
+  number(180, 110, 50, 20, 1, 65535, ${K('#101830')}, score);
+  text(80, 144, 160, 16, 0, ${K('#8fd3ff')}, ${K('#101830')}, "TOUCH TO PLAY");
+  tone(BUZ, 330, 150);
+  delay(200);
+  tone(BUZ, 220, 300);
+  delay(700);
+  waitTouch();
+  newGame();
+}`;
+Object.assign(G2, {
+  falafel: {
+    n: 'محل الفلافل',
+    s: 'جهّز طلب الزبون بالترتيب قبل أن يزعل',
+    g: 'play', lv: 2, z: 'nextion',
+    p: [['buz', {}, '6'], ['nextion', {}, null, 3]],
+    h: ['فوق الزبون طلبه. المس المكونات من اليسار إلى اليمين.', 'المكون الغلط يضيّع الصمونة وينقص وقت الزبون.', 'كل طلب بألف، والسريع يأخذ إكرامية. إذا زعل 3 زبائن أغلق المحل.'],
+    c: `// محل الفلافل على شاشة Nextion بالرسم المباشر، بلا ملف HMI خاص
+${HM_}
+
+const unsigned int WALL = ${K('#fff1d6')};
+const unsigned int DARK = ${K('#2a1a10')};
+const unsigned int WOOD = ${K('#c07a3c')};
+const unsigned int SHIRT[4] = {${['#2f7fe0', '#1d9e75', '#b05cff', '#e2563a'].map(K).join(', ')}};
+
+int order[6];
+int want;            // عدد مكونات الطلب
+int have;            // كم وضعنا
+int score;           // بالآلاف
+int angry;
+int served;
+int who;
+float mood;          // من 100 إلى 0
+int shown;
+
+// رسم مكون واحد: 0 فلافل، 1 طماطة، 2 خيار، 3 طرشي، 4 عنبة، 5 بطاطا
+void food(int k, int x, int y) {
+  if (k == 0) {
+    ball(x, y, 9, ${K('#8a5226')});
+    ball(x - 3, y - 3, 3, ${K('#c08a4c')});
+  }
+  if (k == 1) {
+    ball(x, y, 9, ${K('#e2383a')});
+    ball(x, y, 5, ${K('#ff8a7a')});
+  }
+  if (k == 2) {
+    ball(x, y, 9, ${K('#2f8f3a')});
+    ball(x, y, 7, ${K('#c9f0a8')});
+  }
+  if (k == 3) {
+    box(x - 9, y - 7, 5, 15, ${K('#e0408a')});
+    box(x - 2, y - 7, 5, 15, ${K('#ff7ab8')});
+    box(x + 5, y - 7, 5, 15, ${K('#e0408a')});
+  }
+  if (k == 4) {
+    ball(x, y + 2, 8, ${K('#ffb81f')});
+    ball(x + 3, y - 4, 4, ${K('#ffd75a')});
+  }
+  if (k == 5) {
+    box(x - 8, y - 8, 4, 16, ${K('#ffdc6a')});
+    box(x - 2, y - 6, 4, 14, ${K('#ffe99a')});
+    box(x + 4, y - 9, 4, 17, ${K('#ffdc6a')});
+  }
+}
+void bread() {
+  box(60, 112, 200, 34, WALL);
+  box(66, 128, 188, 16, ${K('#d99a4e')});
+  ball(66, 136, 8, ${K('#d99a4e')});
+  ball(253, 136, 8, ${K('#d99a4e')});
+  box(66, 128, 188, 3, ${K('#f0c078')});
+}
+void face(int m) {
+  // m: 0 راضٍ، 1 عادي، 2 زعلان
+  ball(38, 66, 20, ${K('#f3c79b')});
+  box(20, 44, 37, 9, DARK);
+  box(29, 62, 4, 5, DARK);
+  box(43, 62, 4, 5, DARK);
+  if (m == 0) {
+    box(30, 74, 16, 3, ${K('#b0402f')});
+    box(27, 71, 4, 3, ${K('#b0402f')});
+    box(45, 71, 4, 3, ${K('#b0402f')});
+  } else if (m == 1) box(30, 75, 16, 3, ${K('#b0402f')});
+  else {
+    box(30, 73, 16, 3, ${K('#b0402f')});
+    box(27, 76, 4, 3, ${K('#b0402f')});
+    box(45, 76, 4, 3, ${K('#b0402f')});
+  }
+}
+void hud() {
+  number(66, 2, 50, 16, 0, ${K('#ffe14a')}, DARK, score);
+  for (int i = 0; i < 3; i++) ball(280 + i * 14, 9, 5, i < angry ? ${K('#ff4a3d')} : ${K('#5a4030')});
+}
+void customer() {
+  who = random(0, 4);
+  box(0, 40, 320, 72, WALL);
+  box(16, 86, 45, 26, SHIRT[who]);
+  want = constrain(3 + served / 4, 3, 6);
+  box(76, 44, 34 * want + 12, 38, 65535);
+  box(68, 60, 10, 6, 65535);
+  for (int i = 0; i < want; i++) {
+    order[i] = random(0, 6);
+    food(order[i], 98 + i * 34, 60);
+  }
+  have = 0;
+  mood = 100;
+  shown = -1;
+  bread();
+}
+void newGame() {
+  score = 0;
+  angry = 0;
+  served = 0;
+  hmi.print("cls ");
+  hmi.print(WALL);
+  done();
+  box(0, 0, 320, 18, DARK);
+  text(4, 2, 60, 16, 0, 65535, DARK, "MONEY");
+  text(110, 2, 100, 16, 0, ${K('#ffb03a')}, DARK, "FALAFEL");
+  text(226, 2, 46, 16, 0, 65535, DARK, "ANGRY");
+  for (int i = 0; i < 10; i++) box(i * 32, 18, 32, 16, i % 2 ? 65535 : ${K('#e2383a')});
+  for (int i = 0; i < 10; i++) ball(i * 32 + 16, 33, 7, i % 2 ? 65535 : ${K('#e2383a')});
+  box(0, 150, 320, 90, WOOD);
+  for (int i = 0; i < 6; i++) {
+    box(6 + i * 52, 162, 48, 66, ${K('#7a4a22')});
+    box(9 + i * 52, 165, 42, 60, 65535);
+    food(i, 30 + i * 52, 188);
+  }
+  text(9, 208, 42, 16, 0, DARK, 65535, "FALAF");
+  text(61, 208, 42, 16, 0, DARK, 65535, "TOMAT");
+  text(113, 208, 42, 16, 0, DARK, 65535, "CUCUM");
+  text(165, 208, 42, 16, 0, DARK, 65535, "PICKL");
+  text(217, 208, 42, 16, 0, DARK, 65535, "AMBA");
+  text(269, 208, 42, 16, 0, DARK, 65535, "FRIES");
+  customer();
+  hud();
+}
+${HE_}
+
+${HS_}
+
+void loop() {
+  mood -= 0.16 + served * 0.012;
+  int m = mood > 60 ? 0 : (mood > 28 ? 1 : 2);
+  if (m != shown) {
+    face(m);
+    shown = m;
+  }
+  int w = constrain(mood * 2, 0, 200);
+  box(76, 90, w, 8, m == 0 ? ${K('#2fbf6a')} : (m == 1 ? ${K('#ffb03a')} : ${K('#ff4a3d')}));
+  box(76 + w, 90, 200 - w, 8, ${K('#e5d3b0')});
+
+  if (touched() && ty > 158) {
+    int k = constrain((tx - 6) / 52, 0, 5);
+    if (k == order[have]) {
+      food(k, 84 + have * 30, 121);
+      have++;
+      tone(BUZ, 500 + have * 90, 50);
+      if (have == want) {
+        served++;
+        score += mood > 60 ? 2 : 1;
+        box(66, 112, 188, 10, ${K('#e8b062')});
+        tone(BUZ, 1300, 180);
+        hud();
+        delay(500);
+        customer();
+        return;
+      }
+    } else {
+      tone(BUZ, 120, 200);
+      have = 0;
+      mood -= 14;
+      bread();
+    }
+  }
+  if (mood <= 0) {
+    angry++;
+    tone(BUZ, 100, 400);
+    hud();
+    box(16, 40, 46, 72, WALL);
+    delay(600);
+    if (angry == 3) {
+      gameOver("SHOP CLOSED");
+      return;
+    }
+    customer();
+  }
+  delay(20);
+}
+`,
+  },
+  mhebes: {
+    n: 'المحيبس',
+    s: 'خبّئ المحبس في يد، والفريق الثاني يبحث',
+    g: 'play', lv: 1, z: 'nextion', np: 'فريقان',
+    p: [['buz', {}, '6'], ['nextion', {}, null, 3]],
+    h: ['الفريق الذي يخبئ يلمس يدًا، والثاني لا ينظر.', 'أعطوا الجهاز للفريق الثاني. له 4 محاولات ليجد المحبس.', 'إذا وجده فالنقطة له، وإلا فالنقطة لمن خبأ. الأول إلى 5 يفوز.'],
+    c: `// المحيبس: فريقان وعشر أيادٍ
+${HM_}
+
+const unsigned int BACK = ${K('#4a1626')};
+const unsigned int TILE = ${K('#6d2a3e')};
+const unsigned int SKIN = ${K('#f0c090')};
+const unsigned int LINE = ${K('#a86c44')};
+const unsigned int GOLD = ${K('#ffd24a')};
+
+int ring;
+int hider;           // 0 أو 1
+int tries;
+bool opened[10];
+int pts[2];
+int score;
+
+void fist(int i, unsigned int tile) {
+  int x = 6 + i % 5 * 62;
+  int y = 60 + i / 5 * 86;
+  box(x, y, 58, 80, tile);
+  box(x + 16, y + 52, 26, 28, ${K('#2f5fa8')});
+  box(x + 10, y + 26, 39, 24, SKIN);
+  ball(x + 16, y + 48, 6, SKIN);
+  ball(x + 42, y + 48, 6, SKIN);
+  box(x + 16, y + 48, 26, 7, SKIN);
+  for (int k = 0; k < 4; k++) ball(x + 14 + k * 10, y + 26, 5, SKIN);
+  for (int k = 1; k < 4; k++) box(x + 9 + k * 10, y + 25, 1, 15, LINE);
+  box(x + 14, y + 40, 28, 8, ${K('#dba574')});
+  ball(x + 42, y + 43, 4, ${K('#dba574')});
+}
+void palm(int i, bool has) {
+  int x = 6 + i % 5 * 62;
+  int y = 60 + i / 5 * 86;
+  box(x, y, 58, 80, has ? ${K('#2a7a4a')} : ${K('#38101c')});
+  box(x + 16, y + 56, 26, 24, ${K('#2f5fa8')});
+  for (int k = 0; k < 4; k++) box(x + 12 + k * 9, y + 6 + (k == 0 || k == 3) * 5, 7, 34, SKIN);
+  ball(x + 29, y + 44, 18, SKIN);
+  box(x + 46, y + 36, 9, 7, SKIN);
+  if (has) {
+    ball(x + 29, y + 44, 10, GOLD);
+    ball(x + 29, y + 44, 6, SKIN);
+    ball(x + 29, y + 33, 4, ${K('#3fd0ff')});
+  }
+}
+void top(const char* a, unsigned int c) {
+  text(70, 20, 180, 30, 1, c, BACK, a);
+}
+void hud() {
+  box(4, 4, 60, 48, hider == 0 ? TILE : BACK);
+  box(256, 4, 60, 48, hider == 1 ? TILE : BACK);
+  text(6, 6, 56, 14, 0, ${K('#8fd3ff')}, hider == 0 ? TILE : BACK, "TEAM A");
+  text(258, 6, 56, 14, 0, ${K('#ffb0a0')}, hider == 1 ? TILE : BACK, "TEAM B");
+  number(6, 24, 56, 24, 1, 65535, hider == 0 ? TILE : BACK, pts[0]);
+  number(258, 24, 56, 24, 1, 65535, hider == 1 ? TILE : BACK, pts[1]);
+}
+void dots() {
+  for (int i = 0; i < 4; i++) ball(139 + i * 14, 12, 4, i < tries ? GOLD : ${K('#2a0c15')});
+}
+int which() {
+  for (;;) {
+    waitTouch();
+    for (int i = 0; i < 10; i++) {
+      if (inside(6 + i % 5 * 62, 60 + i / 5 * 86, 58, 80)) return i;
+    }
+  }
+}
+void table() {
+  hmi.print("cls ");
+  hmi.print(BACK);
+  done();
+  hud();
+  for (int i = 0; i < 10; i++) {
+    opened[i] = false;
+    fist(i, TILE);
+  }
+}
+void newGame() {
+  pts[0] = 0;
+  pts[1] = 0;
+  hider = random(0, 2);
+  score = 0;
+}
+${HE_}
+
+${HS_}
+
+void loop() {
+  // 1. الفريق الأول يخبئ
+  table();
+  top(hider == 0 ? "A: HIDE IT" : "B: HIDE IT", GOLD);
+  ring = which();
+  palm(ring, true);
+  tone(BUZ, 900, 120);
+  delay(900);
+
+  // 2. ستارة، حتى لا يرى الفريق الثاني
+  hmi.print("cls ");
+  hmi.print(${K('#1c0a10')});
+  done();
+  ball(160, 92, 34, GOLD);
+  ball(160, 92, 24, ${K('#1c0a10')});
+  ball(160, 56, 11, ${K('#3fd0ff')});
+  text(20, 146, 280, 26, 1, 65535, ${K('#1c0a10')}, hider == 0 ? "GIVE TO TEAM B" : "GIVE TO TEAM A");
+  text(60, 184, 200, 16, 0, ${K('#8fd3ff')}, ${K('#1c0a10')}, "TOUCH WHEN READY");
+  waitTouch();
+
+  // 3. الفريق الثاني يبحث
+  table();
+  top(hider == 0 ? "B: FIND IT" : "A: FIND IT", ${K('#8fffb0')});
+  tries = 4;
+  dots();
+  bool found = false;
+  while (tries > 0 && !found) {
+    int i = which();
+    if (opened[i]) continue;
+    opened[i] = true;
+    tone(BUZ, 300, 60);
+    fist(i, GOLD);
+    delay(650);
+    found = i == ring;
+    palm(i, found);
+    if (!found) {
+      tries--;
+      tone(BUZ, 140, 160);
+      dots();
+    }
+  }
+  int w = found ? 1 - hider : hider;
+  pts[w]++;
+  score = max(pts[0], pts[1]);
+  if (found) {
+    tone(BUZ, 1000, 150);
+    delay(170);
+    tone(BUZ, 1400, 300);
+    top("FOUND IT!", GOLD);
+  } else {
+    palm(ring, true);
+    top("NOT FOUND", ${K('#ff8a7a')});
+  }
+  hud();
+  delay(1700);
+  if (pts[w] == 5) {
+    gameOver(w == 0 ? "TEAM A WINS" : "TEAM B WINS");
+    return;
+  }
+  hider = w;          // الفائز يخبئ
+}
+`,
+  },
+  ships: {
+    n: 'حرب السفن',
+    s: 'المس البحر وأغرق سفن الأردوينو قبل سفنك',
+    g: 'play', lv: 2, z: 'nextion',
+    p: [['buz', {}, '6'], ['nextion', {}, null, 3]],
+    h: ['المربع الكبير بحر العدو. المس خانة لتطلق عليها.', 'الأحمر إصابة، والأبيض ماء. الإصابة تعطيك رمية ثانية.', 'لكل طرف 4 سفن. من يغرقها كلها أولًا يفوز.'],
+    c: `// حرب السفن ضد الأردوينو
+${HM_}
+
+const unsigned int DEEP = ${K('#0b2f52')};
+const unsigned int CELL = ${K('#1d6fae')};
+const unsigned int LAND = ${K('#0a1626')};
+const int SIZE[4] = {4, 3, 3, 2};
+
+byte his[64];         // 0 ماء، 1 سفينة، +2 بعد الإطلاق
+byte mine[64];
+int hisLeft;
+int myLeft;
+int score;
+int shots;
+int aimAt;            // آخر إصابة للأردوينو، ليبحث حولها
+
+void one(int i) {
+  int x = 6 + i % 8 * 25;
+  int y = 34 + i / 8 * 25;
+  box(x, y, 23, 23, CELL);
+  if (his[i] == 2) ball(x + 11, y + 11, 4, 65535);
+  if (his[i] == 3) {
+    box(x + 2, y + 2, 19, 19, ${K('#5b6475')});
+    ball(x + 11, y + 11, 7, ${K('#ff4a2d')});
+    ball(x + 11, y + 11, 3, ${K('#ffe14a')});
+  }
+}
+void small(int i) {
+  int x = 214 + i % 8 * 13;
+  int y = 34 + i / 8 * 13;
+  box(x, y, 12, 12, mine[i] % 2 ? ${K('#9aa4b5')} : CELL);
+  if (mine[i] == 2) ball(x + 6, y + 6, 2, 65535);
+  if (mine[i] == 3) ball(x + 6, y + 6, 4, ${K('#ff4a2d')});
+}
+int spot(int s, int k, int side) {
+  // خانة رقم k من سفينة تبدأ عند s
+  return s + (side ? k * 8 : k);
+}
+void placeHis() {
+  hisLeft = 0;
+  for (int i = 0; i < 64; i++) his[i] = 0;
+  for (int n = 0; n < 4; n++) {
+    for (;;) {
+      int side = random(0, 2);
+      int c = random(0, side ? 8 : 9 - SIZE[n]);
+      int r = random(0, side ? 9 - SIZE[n] : 8);
+      bool ok = true;
+      for (int k = 0; k < SIZE[n]; k++) if (his[spot(r * 8 + c, k, side)]) ok = false;
+      if (!ok) continue;
+      for (int k = 0; k < SIZE[n]; k++) his[spot(r * 8 + c, k, side)] = 1;
+      hisLeft += SIZE[n];
+      break;
+    }
+  }
+}
+void hud() {
+  number(276, 150, 36, 18, 1, ${K('#ff8a7a')}, LAND, hisLeft);
+  number(276, 176, 36, 18, 1, ${K('#8fffb0')}, LAND, myLeft);
+  number(276, 202, 36, 18, 1, 65535, LAND, shots);
+}
+void turnIs(bool me) {
+  text(6, 6, 199, 22, 1, me ? ${K('#8fffb0')} : ${K('#ffb03a')}, LAND, me ? "YOUR TURN" : "ENEMY FIRE");
+}
+void newGame() {
+  // نستعمل الدالة نفسها مرتين، ثم ننسخ الأولى إلى خريطتك
+  placeHis();
+  for (int i = 0; i < 64; i++) mine[i] = his[i];
+  myLeft = hisLeft;
+  placeHis();
+  shots = 0;
+  score = 0;
+  aimAt = -1;
+  hmi.print("cls ");
+  hmi.print(LAND);
+  done();
+  box(4, 32, 203, 203, DEEP);
+  box(212, 32, 107, 107, DEEP);
+  for (int i = 0; i < 64; i++) one(i);
+  for (int i = 0; i < 64; i++) small(i);
+  text(214, 10, 103, 16, 0, ${K('#8fd3ff')}, LAND, "MY FLEET");
+  text(214, 152, 60, 16, 0, 65535, LAND, "ENEMY");
+  text(214, 178, 60, 16, 0, 65535, LAND, "MINE");
+  text(214, 204, 60, 16, 0, 65535, LAND, "SHOTS");
+  hud();
+  turnIs(true);
+}
+${HE_}
+
+${HS_}
+
+void enemy() {
+  turnIs(false);
+  bool again = true;
+  while (again && myLeft > 0) {
+    delay(650);
+    int t = -1;
+    if (aimAt >= 0) {
+      // جرّب الخانات الأربع حول آخر إصابة
+      int c = aimAt % 8;
+      if (c < 7 && mine[aimAt + 1] < 2) t = aimAt + 1;
+      else if (c > 0 && mine[aimAt - 1] < 2) t = aimAt - 1;
+      else if (aimAt < 56 && mine[aimAt + 8] < 2) t = aimAt + 8;
+      else if (aimAt > 7 && mine[aimAt - 8] < 2) t = aimAt - 8;
+      else aimAt = -1;
+    }
+    while (t < 0 || mine[t] > 1) t = random(0, 64);
+    again = mine[t] == 1;
+    mine[t] += 2;
+    small(t);
+    if (again) {
+      myLeft--;
+      aimAt = t;
+      tone(BUZ, 120, 250);
+      hud();
+    } else tone(BUZ, 300, 60);
+  }
+  delay(300);
+  turnIs(true);
+  while (hmi.available()) hmi.read();
+}
+
+void loop() {
+  if (touched() && inside(6, 34, 200, 200)) {
+    int i = (ty - 34) / 25 * 8 + (tx - 6) / 25;
+    if (his[i] < 2) {
+      bool hit = his[i] == 1;
+      his[i] += 2;
+      shots++;
+      one(i);
+      if (hit) {
+        hisLeft--;
+        score += 10;
+        tone(BUZ, 900, 150);
+      } else tone(BUZ, 250, 80);
+      hud();
+      if (hisLeft == 0) {
+        score += myLeft * 10;
+        delay(700);
+        gameOver("YOU WIN");
+        return;
+      }
+      if (!hit) enemy();
+      if (myLeft == 0) {
+        delay(700);
+        gameOver("YOU LOSE");
+        return;
+      }
+    }
+  }
+  delay(15);
+}
+`,
+  },
+});
+
+Object.assign(G2, {
+  highway: {
+    n: 'سباق الطريق السريع',
+    s: 'طريق بمنظور ثلاثي الأبعاد، منعطفات وليل ونهار',
+    g: 'play', lv: 3, z: 'tft',
+    p: [['joystick'], ['btn', {}, '2'], ['buz', {}, '6'], ['tft', {}, null, 3]],
+    h: ['العصا يمين ويسار للقيادة، والزر نيترو. النيترو ينفد ويرجع ببطء.', 'المنعطف يسحبك إلى الخارج، فقد عكسه.', 'كل نقطة تفتيش تزيد وقتك، ويتبدل بعدها النهار إلى ليل.'],
+    c: `// سباق الطريق السريع: طريق بمنظور، يُرسم على 30 شريطًا
+${TF_}
+${JO_}
+
+const unsigned int ROAD = ${K('#4a505c')};
+const unsigned int RED = ${K('#e2383a')};
+const unsigned int DARK = ${K('#10151f')};
+const unsigned int SKY[3] = {${['#5ab8f0', '#f08a4a', '#141c46'].map(K).join(', ')}};
+const unsigned int LAND[3] = {${['#3f9c4a', '#a8833a', '#173f33'].map(K).join(', ')}};
+const unsigned int HILL[3] = {${['#2f7f86', '#8a3f4a', '#232f66'].map(K).join(', ')}};
+const unsigned int PAINT[4] = {${['#ffd24a', '#378add', '#b07bff', '#ffffff'].map(K).join(', ')}};
+const int TOP = 90;            // خط الأفق
+
+int left[30];                  // حافة الطريق اليسرى في كل شريط
+int mid[30];                   // مكان الخط الأوسط
+float side;                    // مكانك على الطريق: -60 إلى 60
+float bend;
+float bendTo;
+float speed;
+float nitro;
+long pos;
+long goal;
+int stage;
+int look;                      // 0 نهار، 1 غروب، 2 ليل
+int timeLeft;
+int score;
+int shownKm;
+int shownFuel;
+unsigned long tick;
+float far[2];                  // بُعد كل سيارة
+float lane[2];
+int cx[2];
+int cy[2];
+int cw[2];
+unsigned int cc[2];
+
+${SAY_}
+
+int halfAt(int i) {
+  return 4 + 106 * (i + 1) / 30;
+}
+int centerAt(int i) {
+  float p = (i + 1) / 30.0;
+  return 120 + bend * (1 - p) * (1 - p) - side * p;
+}
+void myCar(bool fire) {
+  tft.fillRoundRect(98, 204, 44, 24, 6, RED);
+  tft.fillRoundRect(105, 194, 30, 14, 5, ${K('#a81f2a')});
+  tft.fillRect(109, 197, 22, 7, ${K('#bfe6ff')});
+  tft.fillRect(95, 200, 50, 4, DARK);
+  tft.fillRect(100, 212, 9, 5, ${K('#ffd24a')});
+  tft.fillRect(131, 212, 9, 5, ${K('#ffd24a')});
+  tft.fillRect(100, 228, 10, 7, DARK);
+  tft.fillRect(130, 228, 10, 7, DARK);
+  tft.fillRect(114, 226, 5, 6, fire ? ${K('#5fe0ff')} : DARK);
+  tft.fillRect(121, 226, 5, 6, fire ? ${K('#5fe0ff')} : DARK);
+}
+void band(int i, bool all) {
+  int h = halfAt(i);
+  int y = TOP + i * 5;
+  int c = centerAt(i);
+  int x = c - h;
+  int w = h * 2;
+  int r = 2 + h / 10;
+  int o = left[i];
+  if (all) {
+    tft.fillRect(0, y, 240, 5, LAND[look]);
+    tft.fillRect(x, y, w, 5, ROAD);
+    mid[i] = c;
+  } else if (x > o) {
+    tft.fillRect(o, y, x - o, 5, LAND[look]);
+    tft.fillRect(o + w - r, y, x - o + r, 5, ROAD);
+  } else if (x < o) {
+    tft.fillRect(x + w, y, o - x, 5, LAND[look]);
+    tft.fillRect(x, y, o - x + r, 5, ROAD);
+  }
+  // الحافة المخططة والخط الأوسط يتحركان مع المسافة
+  long z = pos + 1800 / (i + 2);
+  unsigned int k = z / 14 % 2 ? RED : 0xFFFF;
+  tft.fillRect(x, y, r, 5, k);
+  tft.fillRect(x + w - r, y, r, 5, k);
+  int m = 1 + h / 28;
+  bool car = i > 20 && abs(mid[i] - 120) < 30;
+  if (!car && mid[i] != c) tft.fillRect(mid[i] - m, y, m * 2, 5, ROAD);
+  if (!(i > 20 && abs(c - 120) < 30)) tft.fillRect(c - m, y, m * 2, 5, z / 14 % 2 ? 0xFFFF : ROAD);
+  left[i] = x;
+  mid[i] = c;
+}
+void scene() {
+  tft.fillRect(0, 0, 240, TOP, SKY[look]);
+  tft.fillCircle(188, 48, 13, look == 2 ? ${K('#e8ecff')} : ${K('#ffe27a')});
+  if (look == 2) {
+    tft.fillCircle(194, 44, 11, SKY[look]);
+    for (int i = 0; i < 16; i++) tft.fillRect(random(0, 170), random(26, 66), 2, 2, 0xFFFF);
+  }
+  for (int i = 0; i < 5; i++) {
+    int h = 20 + i * 37 % 26;
+    tft.fillTriangle(i * 56 - 34, TOP, i * 56 + 10, TOP - h, i * 56 + 56, TOP, HILL[look]);
+  }
+  tft.fillRect(0, 0, 240, 22, DARK);
+  say(4, 3, 1, ${K('#8fd3ff')}, DARK, "KM/H");
+  say(92, 3, 1, ${K('#8fd3ff')}, DARK, "TIME");
+  say(166, 3, 1, ${K('#8fd3ff')}, DARK, "SCORE");
+  shownKm = -1;
+  shownFuel = -1;
+  for (int i = 0; i < 30; i++) band(i, true);
+  myCar(false);
+  num(120, 4, 2, 0xFFFF, DARK, timeLeft);
+}
+void hud() {
+  int km = speed * 26;
+  if (km / 4 != shownKm / 4) num(32, 4, 2, 0xFFFF, DARK, km);
+  shownKm = km;
+  int f = nitro * 0.8;
+  if (f != shownFuel) {
+    tft.fillRect(4, 18, f, 3, ${K('#5fe0ff')});
+    tft.fillRect(4 + f, 18, 80 - f, 3, ${K('#2b3444')});
+  }
+  shownFuel = f;
+  num(200, 4, 1, ${K('#ffd24a')}, DARK, score);
+}
+void newRival(int i) {
+  far[i] = 300 + random(0, 160) + i * 90;
+  lane[i] = random(0, 2) ? 0.52 : -0.52;
+  if (random(0, 3) == 0) lane[i] = 0;
+  cc[i] = PAINT[random(0, 4)];
+  cw[i] = 0;
+}
+void rival(int i) {
+  float p = 20.0 / (far[i] + 20);
+  int b = constrain(p * 30, 0, 29);
+  int w = 4 + 40 * p;
+  int h = w * 0.62;
+  int y = TOP + p * 150 - h;
+  int x = centerAt(b) + lane[i] * halfAt(b) - w / 2;
+  if (cw[i] > 0) {
+    // امسح الأطراف التي تركتها السيارة
+    int oh = cw[i] * 0.62;
+    if (y > cy[i]) tft.fillRect(cx[i], cy[i], cw[i], min(y - cy[i], oh), ROAD);
+    if (x > cx[i]) tft.fillRect(cx[i], cy[i], min(x - cx[i], cw[i]), oh, ROAD);
+    if (x + w < cx[i] + cw[i]) tft.fillRect(max(x + w, cx[i]), cy[i], cx[i] + cw[i] - max(x + w, cx[i]), oh, ROAD);
+    if (y + h < cy[i] + oh) tft.fillRect(cx[i], y + h, cw[i], cy[i] + oh - y - h, ROAD);
+  }
+  // قرب الأفق يضيق الطريق، فنعيد رسم الأشرطة كلها
+  if (w < 13) for (int k = max((min(y, cy[i]) - TOP) / 5, 0); k <= b; k++) band(k, true);
+  tft.fillRect(x, y + h / 3, w, h - h / 3, cc[i]);
+  tft.fillRect(x + w / 6, y, w - w / 3, h / 3 + 1, DARK);
+  if (w > 9) {
+    tft.fillRect(x + 1, y + h / 2, w / 5, h / 6 + 1, RED);
+    tft.fillRect(x + w - 1 - w / 5, y + h / 2, w / 5, h / 6 + 1, RED);
+    tft.fillRect(x + 1, y + h - h / 6, w - 2, h / 6 + 1, DARK);
+  }
+  cx[i] = x;
+  cy[i] = y;
+  cw[i] = w;
+}
+void newGame() {
+  side = 0;
+  bend = 0;
+  bendTo = 40;
+  speed = 0;
+  nitro = 100;
+  pos = 0;
+  goal = 2600;
+  stage = 0;
+  look = 0;
+  score = 0;
+  timeLeft = 40;
+  newRival(0);
+  newRival(1);
+  scene();
+  for (int i = 3; i > 0; i--) {
+    say(108, 110, 4, ${K('#ffd24a')}, ROAD, i == 3 ? "3" : (i == 2 ? "2" : "1"));
+    tone(BUZ, 440, 120);
+    delay(600);
+  }
+  tone(BUZ, 880, 350);
+  for (int i = 3; i < 11; i++) band(i, true);
+  tick = millis();
+}
+${END_()}
+
+${SU_()}
+
+void loop() {
+  bool boost = digitalRead(FIRE) == LOW && nitro > 1;
+  float top = boost ? 9.5 : 6.6;
+  if (speed < top) speed += boost ? 0.16 : 0.07;
+  else speed -= 0.1;
+  if (boost) nitro -= 1.4;
+  else if (nitro < 100) nitro += 0.18;
+
+  side += dirX() * (1.2 + speed * 0.36);
+  side -= bend * speed * 0.0042;
+  side = constrain(side, -62, 62);
+  if (abs(side) > 56 && speed > 3) speed -= 0.25;       // خارج الطريق
+
+  if (random(0, 70) == 0) bendTo = random(-90, 91);
+  bend += (bendTo - bend) * 0.03;
+  int before = pos / 100;
+  pos += speed;
+  if (pos / 100 != before) score++;
+
+  for (int i = 0; i < 30; i++) band(i, false);
+  int first = far[0] > far[1] ? 0 : 1;                  // الأبعد يُرسم أولًا
+  for (int n = 0; n < 2; n++) {
+    int i = n == 0 ? first : 1 - first;
+    far[i] -= speed * 0.62 - 1.7;
+    if (far[i] > 520) newRival(i);
+    if (far[i] < 5) {
+      if (cw[i] > 0) tft.fillRect(cx[i], cy[i], cw[i], 240 - cy[i], ROAD);
+      if (abs(120 - (cx[i] + cw[i] / 2)) < 38) {
+        tone(BUZ, 90, 300);
+        speed = 1;
+        timeLeft -= 2;
+        for (int k = 0; k < 4; k++) {
+          tft.fillCircle(120 + random(-18, 19), 200 + random(-6, 7), 10, k % 2 ? ${K('#ffd24a')} : ${K('#ff6a1f')});
+          delay(60);
+        }
+        for (int k = 20; k < 30; k++) band(k, true);
+      } else {
+        score += 5;
+        tone(BUZ, 700, 40);
+      }
+      newRival(i);
+      myCar(false);
+    } else rival(i);
+  }
+  myCar(boost);
+  hud();
+
+  if (pos > goal) {
+    goal += 2900 + stage * 250;
+    stage++;
+    look = stage % 3;
+    timeLeft += 26;
+    score += 50;
+    tone(BUZ, 1200, 250);
+    scene();
+    say(48, 34, 2, ${K('#ffd24a')}, SKY[look], "CHECKPOINT");
+    delay(500);
+    scene();
+  }
+  if (millis() - tick > 1000) {
+    tick = millis();
+    timeLeft--;
+    num(120, 4, 2, timeLeft < 8 ? ${K('#ff6b6b')} : 0xFFFF, DARK, timeLeft);
+    if (timeLeft < 6) tone(BUZ, 500, 60);
+  }
+  if (timeLeft <= 0) {
+    gameOver("TIME UP");
+    return;
+  }
+  delay(14);
+}
+`,
+  },
+  circuit: {
+    n: 'حلبة السباق',
+    s: 'ثلاث لفات من الأعلى ضد سيارتين',
+    g: 'play', lv: 3, z: 'tft',
+    p: [['joystick'], ['btn', {}, '2'], ['buz', {}, '6'], ['tft', {}, null, 3]],
+    h: ['السيارة تمشي وحدها. لفها بالعصا يمينًا ويسارًا.', 'الزر نيترو، ولك 3 في كل سباق.', 'الجدار يبطئك. أكمل 3 لفات قبل الحمراء والصفراء.'],
+    c: `// حلبة السباق من الأعلى: لفات، وسيارتان يقودهما الأردوينو
+${TF_}
+${JO_}
+
+const unsigned int ROAD = ${K('#5a606c')};
+const unsigned int GRASS = ${K('#2f8f46')};
+const unsigned int DARK = ${K('#10151f')};
+// مقاطع الحلبة: من نقطة إلى نقطة، بعرض 38
+const int N = 8;
+const int PX[8] = {28, 28, 104, 104, 164, 164, 212, 212};
+const int PY[8] = {208, 52, 52, 128, 128, 52, 52, 208};
+const int HALF = 19;
+const unsigned int PAINT[3] = {${['#3fa9ff', '#ff4a4a', '#ffd24a'].map(K).join(', ')}};
+
+float x[3];
+float y[3];
+float a[3];                   // الزاوية
+float v[3];
+int next[3];                  // النقطة القادمة
+int lap[3];
+int ox[3];
+int oy[3];
+int turbo;
+int turboT;
+bool held;
+int score;
+int place;
+int shown;
+
+${SAY_}
+
+bool onRoad(float px, float py, int gap) {
+  int h = HALF - gap;
+  for (int i = 0; i < N; i++) {
+    int j = (i + 1) % N;
+    if (px >= min(PX[i], PX[j]) - h && px <= max(PX[i], PX[j]) + h &&
+        py >= min(PY[i], PY[j]) - h && py <= max(PY[i], PY[j]) + h) return true;
+  }
+  return false;
+}
+void line() {
+  // خط النهاية
+  for (int i = 0; i < 6; i++) for (int j = 0; j < 2; j++) tft.fillRect(10 + i * 6, 150 + j * 5, 6, 5, (i + j) % 2 ? 0xFFFF : DARK);
+}
+void car(int i) {
+  float c = cos(a[i]);
+  float s = sin(a[i]);
+  int fx = x[i] + c * 7;
+  int fy = y[i] + s * 7;
+  int bx = x[i] - c * 6;
+  int by = y[i] - s * 6;
+  int wx = -s * 4;
+  int wy = c * 4;
+  tft.fillTriangle(bx + wx, by + wy, bx - wx, by - wy, fx + wx, fy + wy, PAINT[i]);
+  tft.fillTriangle(bx - wx, by - wy, fx - wx, fy - wy, fx + wx, fy + wy, PAINT[i]);
+  tft.fillCircle(x[i], y[i], 2, DARK);
+  if (i == 0 && turboT > 0) tft.fillCircle(bx, by, 2, ${K('#ff8a1f')});
+}
+void clearCar(int i) {
+  tft.fillRect(ox[i] - 9, oy[i] - 9, 19, 19, ROAD);
+  if (ox[i] < 56 && oy[i] > 138 && oy[i] < 170) line();
+}
+void hud() {
+  say(4, 4, 2, 0xFFFF, DARK, "LAP");
+  num(46, 4, 2, ${K('#ffd24a')}, DARK, min(lap[0] + 1, 3));
+  for (int i = 0; i < 3; i++) tft.fillCircle(150 + i * 12, 11, 4, i < turbo ? ${K('#ff8a1f')} : ${K('#2b3444')});
+}
+int rank() {
+  int r = 1;
+  long me = lap[0] * 100L + next[0];
+  for (int i = 1; i < 3; i++) if (lap[i] * 100L + next[i] > me) r++;
+  return r;
+}
+void track() {
+  tft.fillScreen(GRASS);
+  for (int i = 0; i < 26; i++) tft.fillCircle(random(0, 240), random(26, 240), 3, ${K('#3fae58')});
+  for (int w = HALF + 4; w >= HALF; w -= 4) {
+    unsigned int k = w == HALF ? ROAD : 0xFFFF;
+    for (int i = 0; i < N; i++) {
+      int j = (i + 1) % N;
+      int x0 = min(PX[i], PX[j]) - w;
+      int y0 = min(PY[i], PY[j]) - w;
+      tft.fillRect(x0, y0, abs(PX[i] - PX[j]) + w * 2, abs(PY[i] - PY[j]) + w * 2, k);
+    }
+  }
+  tft.fillCircle(66, 96, 10, ${K('#1f6f34')});
+  tft.fillCircle(66, 92, 8, ${K('#58c06a')});
+  tft.fillRect(66, 156, 100, 24, DARK);
+  say(75, 160, 1, ${K('#ffd24a')}, DARK, "DECODING");
+  say(75, 170, 1, 0xFFFF, DARK, "ARDUINO GP");
+  tft.fillRect(0, 0, 240, 24, DARK);
+  line();
+}
+void newGame() {
+  score = 0;
+  turbo = 3;
+  turboT = 0;
+  held = true;
+  shown = 0;
+  track();
+  for (int i = 0; i < 3; i++) {
+    x[i] = i == 0 ? 28 : (i == 1 ? 19 : 37);
+    y[i] = i == 0 ? 194 : 172;
+    a[i] = -1.571;
+    v[i] = 0;
+    next[i] = 1;
+    lap[i] = 0;
+    ox[i] = x[i];
+    oy[i] = y[i];
+    car(i);
+  }
+  hud();
+  for (int i = 0; i < 3; i++) {
+    tft.fillCircle(100 + i * 20, 104, 8, ${K('#ff4a4a')});
+    tone(BUZ, 440, 120);
+    delay(600);
+  }
+  for (int i = 0; i < 3; i++) tft.fillCircle(100 + i * 20, 104, 8, ${K('#39d98a')});
+  tone(BUZ, 880, 400);
+  delay(200);
+  track();
+  hud();
+}
+${END_()}
+
+${SU_()}
+
+void step(int i) {
+  float nx = x[i] + cos(a[i]) * v[i];
+  float ny = y[i] + sin(a[i]) * v[i];
+  if (onRoad(nx, ny, 9)) {
+    x[i] = nx;
+    y[i] = ny;
+  } else {
+    // احتكاك بالجدار: يكمل بالاتجاه المفتوح فقط
+    v[i] *= 0.8;
+    if (i == 0 && v[i] > 1) tone(BUZ, 110, 30);
+    if (onRoad(nx, y[i], 9)) x[i] = nx;
+    else if (onRoad(x[i], ny, 9)) y[i] = ny;
+  }
+  int k = next[i];
+  if (abs(x[i] - PX[k]) < 22 && abs(y[i] - PY[k]) < 22) {
+    if (k == 1) {
+      // تجاوز خط النهاية قبل هذه النقطة مباشرة
+      if (score > 0 || i > 0) lap[i] += v[i] > 0 && ticks(i) ? 1 : 0;
+    }
+    next[i] = (k + 1) % N;
+    if (i == 0) score += 5;
+  }
+}
+int seen[3];
+bool ticks(int i) {
+  // أول مرور بعد الانطلاق ليس لفة
+  seen[i]++;
+  return seen[i] > 1;
+}
+void drive(int i) {
+  // تقود نحو النقطة القادمة، وكل سيارة لها خط مختلف قليلًا
+  int k = next[i];
+  float want = atan2(PY[k] + (i == 1 ? 5 : -5) - y[i], PX[k] + (i == 1 ? 5 : -5) - x[i]);
+  float d = want - a[i];
+  while (d > 3.1416) d -= 6.2832;
+  while (d < -3.1416) d += 6.2832;
+  a[i] += constrain(d, -0.16, 0.16);
+  float top = (i == 1 ? 2.4 : 2.15) - (abs(d) > 0.5 ? 0.6 : 0);
+  v[i] += constrain(top - v[i], -0.12, 0.05);
+}
+
+void loop() {
+  if (score == 0 && v[0] == 0) for (int i = 0; i < 3; i++) seen[i] = 0;
+  bool press = digitalRead(FIRE) == LOW;
+  if (press && !held && turbo > 0 && turboT == 0) {
+    turbo--;
+    turboT = 45;
+    tone(BUZ, 1200, 200);
+    hud();
+  }
+  held = press;
+  if (turboT > 0) turboT--;
+  a[0] += dirX() * 0.105;
+  v[0] += constrain((turboT > 0 ? 3.5 : 2.35) - v[0], -0.08, 0.06);
+  drive(1);
+  drive(2);
+  int was = lap[0];
+  for (int i = 0; i < 3; i++) step(i);
+  for (int i = 0; i < 3; i++) clearCar(i);
+  for (int i = 2; i >= 0; i--) {
+    car(i);
+    ox[i] = x[i];
+    oy[i] = y[i];
+  }
+  place = rank();
+  if (place != shown) {
+    say(196, 4, 2, place == 1 ? ${K('#39d98a')} : 0xFFFF, DARK, place == 1 ? "1st" : (place == 2 ? "2nd" : "3rd"));
+    shown = place;
+  }
+  if (lap[0] != was) {
+    tone(BUZ, 1000, 200);
+    score += 20;
+    hud();
+  }
+  if (lap[0] >= 3) {
+    int ahead = 0;
+    for (int i = 1; i < 3; i++) if (lap[i] >= 3) ahead++;
+    score += ahead == 0 ? 200 : (ahead == 1 ? 80 : 0);
+    gameOver(ahead == 0 ? "YOU WIN" : (ahead == 1 ? "2ND PLACE" : "3RD PLACE"));
+    return;
+  }
+  delay(16);
+}
+`,
+  },
+  moto: {
+    n: 'دراجة التلال',
+    s: 'اقفز من التلال واقلب بالهواء وانزل على العجلتين',
+    g: 'play', lv: 3, z: 'tft',
+    p: [['joystick'], ['btn', {}, '2'], ['buz', {}, '6'], ['tft', {}, null, 3]],
+    h: ['اضغط الزر للغاز. اتركه حتى تبطئ.', 'وأنت في الهواء ميّل الدراجة بالعصا يمينًا ويسارًا.', 'انزل موازيًا للأرض وإلا وقعت. القلبة الكاملة بـ 50 نقطة. اجمع الدنانير قبل أن ينفد الوقود.'],
+    c: `// دراجة التلال: أرض متحركة وقفز وقلبات
+${TF_}
+${JO_}
+
+const unsigned int SKY = ${K('#ffb36b')};
+const unsigned int SOIL = ${K('#6b3f1f')};
+const unsigned int TURF = ${K('#3fae58')};
+const unsigned int DARK = ${K('#10151f')};
+const int BX = 72;             // مكان الدراجة أفقيًا
+const int R = 28;              // نصف مساحة الدراجة عند المسح
+
+byte land[60];                 // ارتفاع الأرض لكل 4 نقاط
+float pos;
+float speed;
+float by;
+float vy;
+float ang;                     // ميل الدراجة
+float turned;
+bool air;
+float fuel;
+int fuelShown;
+int score;
+int lives;
+float coinAt;                  // مكان الدينار أو الوقود على الطريق
+bool can;
+int coinX;
+int coinY;
+
+${SAY_}
+
+int ground(float p) {
+  float hard = min(1.0 + p / 9000.0, 1.7);
+  return 172 - (sin(p * 0.021) * 17 + sin(p * 0.0087 + 1) * 20) * hard;
+}
+void column(int i, int h) {
+  int o = land[i];
+  if (h < o) {
+    tft.fillRect(i * 4, h + 6, 4, o - h, SOIL);
+    tft.fillRect(i * 4, h, 4, 6, TURF);
+  } else if (h > o) {
+    tft.fillRect(i * 4, o, 4, h - o, SKY);
+    tft.fillRect(i * 4, h, 4, 6, TURF);
+  }
+  land[i] = h;
+}
+void scene() {
+  tft.fillScreen(SKY);
+  tft.fillRect(0, 0, 240, 24, DARK);
+  say(4, 4, 1, ${K('#8fd3ff')}, DARK, "FUEL");
+  for (int i = 0; i < 60; i++) {
+    land[i] = ground(pos + i * 4);
+    tft.fillRect(i * 4, land[i], 4, 240 - land[i], SOIL);
+    tft.fillRect(i * 4, land[i], 4, 6, TURF);
+  }
+  hud();
+}
+void hud() {
+  num(150, 4, 2, ${K('#ffd24a')}, DARK, score);
+  for (int i = 0; i < 3; i++) tft.fillCircle(110 + i * 12, 11, 4, i < lives ? ${K('#ff5a5a')} : ${K('#2b3444')});
+  fuelShown = -1;
+}
+void bike(int cy) {
+  float c = cos(ang);
+  float s = sin(ang);
+  int rx = BX - c * 12;
+  int ry = cy - s * 12;
+  int fx = BX + c * 12;
+  int fy = cy + s * 12;
+  int ux = s * 10;             // إلى أعلى الدراجة
+  int uy = -c * 10;
+  tft.fillCircle(rx, ry, 6, DARK);
+  tft.fillCircle(fx, fy, 6, DARK);
+  tft.fillCircle(rx, ry, 3, ${K('#cfd6e4')});
+  tft.fillCircle(fx, fy, 3, ${K('#cfd6e4')});
+  tft.fillTriangle(rx, ry, fx, fy, BX + ux, cy + uy, ${K('#e2383a')});
+  tft.drawLine(fx, fy, BX + ux * 1.2 + c * 7, cy + uy * 1.2 + s * 7, DARK);
+  // الراكب
+  int hx = BX + s * 21 + c * 2;
+  int hy = cy - c * 21 + s * 2;
+  tft.fillTriangle(BX + ux - c * 5, cy + uy - s * 5, BX + ux + c * 4, cy + uy + s * 4, hx, hy, ${K('#2f5fe0')});
+  tft.drawLine(hx - s * 5, hy + c * 5, BX + ux * 1.2 + c * 7, cy + uy * 1.2 + s * 7, ${K('#2f5fe0')});
+  tft.fillCircle(hx, hy, 4, 0xFFFF);
+}
+void clearBike(int cy) {
+  for (int i = (BX - R) / 4; i <= (BX + R) / 4; i++) {
+    int t = max(cy - R, 24);
+    int b = min(cy + R, land[i]);
+    if (b > t) tft.fillRect(i * 4, t, 4, b - t, SKY);
+    if (cy + R > land[i]) tft.fillRect(i * 4, land[i], 4, 6, TURF);
+    if (cy + R > land[i] + 6) tft.fillRect(i * 4, land[i] + 6, 4, cy + R - land[i] - 6, SOIL);
+  }
+}
+void newCoin() {
+  coinAt = pos + 260 + random(0, 160);
+  can = random(0, 3) == 0;
+  coinX = -1;
+}
+void coin() {
+  if (coinX >= 0) tft.fillRect(coinX - 7, coinY - 7, 15, 15, SKY);
+  coinX = -1;
+  int x = coinAt - pos;
+  if (x < 8) {
+    newCoin();
+    return;
+  }
+  if (x > 231) return;
+  coinX = x;
+  coinY = min(min(ground(coinAt), ground(coinAt - 7)), ground(coinAt + 7)) - 12;
+  if (abs(x - BX) < 20 && abs(coinY - by) < 28) {
+    tone(BUZ, can ? 700 : 1400, 90);
+    if (can) fuel = min(fuel + 35, 100.0);
+    else score += 10;
+    newCoin();
+    hud();
+    return;
+  }
+  if (can) {
+    tft.fillRect(x - 5, coinY - 5, 10, 12, ${K('#e2383a')});
+    tft.fillRect(x - 3, coinY - 7, 4, 2, DARK);
+    tft.fillRect(x - 3, coinY, 6, 2, 0xFFFF);
+  } else {
+    tft.fillCircle(x, coinY, 6, ${K('#ffe14a')});
+    tft.fillCircle(x, coinY, 3, ${K('#d99a1f')});
+  }
+}
+void respawn() {
+  speed = 1;
+  vy = 0;
+  ang = 0;
+  turned = 0;
+  air = false;
+  by = ground(pos + BX) - 6;
+}
+void newGame() {
+  score = 0;
+  lives = 3;
+  pos = 0;
+  fuel = 100;
+  respawn();
+  newCoin();
+  scene();
+}
+${END_()}
+
+${SU_()}
+
+void crash() {
+  tone(BUZ, 90, 400);
+  lives--;
+  for (int i = 0; i < 5; i++) {
+    tft.fillCircle(BX + random(-14, 15), by + random(-14, 7), 7, i % 2 ? ${K('#ffe14a')} : ${K('#ff6a1f')});
+    delay(70);
+  }
+  respawn();
+  scene();
+}
+
+void loop() {
+  int old = by;
+  bool gas = digitalRead(FIRE) == LOW && fuel > 0;
+  if (gas) fuel -= 0.085;
+  if (!air) speed += gas ? 0.075 : -0.05;
+  speed = constrain(speed, 0.0, 6.2);
+  int km = pos / 200;
+  pos += speed;
+  if (pos / 200 >= km + 1) score++;
+
+  float g = ground(pos + BX) - 6;
+  float slope = atan2(ground(pos + BX + 12) - ground(pos + BX - 12), 24);
+  if (air) {
+    vy += 0.2;
+    by += vy;
+    ang += dirX() * 0.13;
+    turned += dirX() * 0.13;
+    if (by >= g) {
+      float d = ang - slope;
+      while (d > 3.1416) d -= 6.2832;
+      while (d < -3.1416) d += 6.2832;
+      if (abs(d) > 0.95) {
+        crash();
+        if (lives == 0) gameOver("CRASHED");
+        return;
+      }
+      if (abs(turned) > 4.9) {
+        score += 50;
+        tone(BUZ, 1500, 300);
+        hud();
+      } else tone(BUZ, 160, 40);
+      air = false;
+      vy = 0;
+      by = g;
+      ang = slope;
+      turned = 0;
+    }
+  } else {
+    // إذا نزلت الأرض أسرع من سقوط الدراجة، تطير
+    float move = g - by;
+    if (move > vy + 0.65 && speed > 3) {
+      air = true;
+      by += vy;
+    } else {
+      vy = min(move, 0.0) * 1.15;
+      by = g;
+      ang += (slope - ang) * 0.5;
+      speed += slope * 0.06;
+    }
+  }
+  if (by < 44) {
+    by = 44;
+    vy = max(vy, 0.0);
+  }
+
+  for (int i = 0; i < 60; i++) column(i, ground(pos + i * 4));
+  coin();
+  clearBike(old);
+  bike(by);
+  int f = fuel * 0.68;
+  if (f != fuelShown) {
+    tft.fillRect(30, 6, f, 8, fuel < 25 ? ${K('#ff5a5a')} : ${K('#39d98a')});
+    tft.fillRect(30 + f, 6, 68 - f, 8, ${K('#2b3444')});
+    fuelShown = f;
+  }
+  if (int(pos / 200) != km) num(150, 4, 2, ${K('#ffd24a')}, DARK, score);
+  if (fuel <= 0 && speed < 0.1) {
+    gameOver("NO FUEL");
+    return;
+  }
+  delay(10);
+}
+`,
+  },
+  drag: {
+    n: 'دراغ ريس',
+    s: 'انطلق على الأخضر وبدّل الگير بوقته الصحيح',
+    g: 'play', lv: 2, z: 'nextion',
+    p: [['buz', {}, '6'], ['nextion', {}, null, 3]],
+    h: ['انتظر الضوء الأخضر ثم المس GO. قبله تُحسب عليك.', 'راقب عداد الدوران. المس SHIFT وهو في المنطقة الخضراء.', 'التبديل المبكر يبطئك، والمتأخر يخنق المحرك. كل خصم أسرع من الذي قبله.'],
+    c: `// دراغ ريس: سباق مستقيم وتبديل گير على شاشة Nextion
+${HM_}
+
+const unsigned int DARK = ${K('#0d1220')};
+const unsigned int ROAD = ${K('#3d434f')};
+const unsigned int PANEL = ${K('#1a2338')};
+const unsigned int OFF = ${K('#2c3852')};
+const unsigned int GOOD = ${K('#2fd07a')};
+const unsigned int HOT = ${K('#ff4a3d')};
+const unsigned int PAINT[4] = {${['#ff8a1f', '#b05cff', '#ffe14a', '#f04a8a'].map(K).join(', ')}};
+
+float rpm;             // من 0 إلى 100
+int gear;
+float speed;
+float dist;            // النهاية عند 1000
+float hisSpeed;
+float hisDist;
+int level;
+int score;
+int bars;
+int myX;
+int hisX;
+int kmh;
+
+void car(int x, int y, unsigned int c) {
+  box(x, y + 7, 46, 10, c);
+  box(x + 11, y, 21, 8, ${K('#bfe6ff')});
+  ball(x + 10, y + 17, 5, 0);
+  ball(x + 36, y + 17, 5, 0);
+}
+void light(int i, unsigned int c) {
+  ball(124 + i * 24, 30, 9, c);
+}
+void meter() {
+  // 20 خانة. الخضراء من 14 إلى 16
+  int n = constrain(rpm / 5, 0, 20);
+  while (bars < n) {
+    box(10 + bars * 15, 134, 12, 28, bars > 16 ? HOT : (bars > 13 ? GOOD : ${K('#4aa8ff')}));
+    bars++;
+  }
+  while (bars > n) {
+    bars--;
+    box(10 + bars * 15, 134, 12, 28, OFF);
+  }
+}
+void button(const char* t, unsigned int c) {
+  box(110, 176, 200, 54, c);
+  text(114, 186, 192, 34, 1, DARK, c, t);
+}
+void dash() {
+  number(12, 180, 40, 34, 1, 65535, PANEL, gear);
+  number(56, 180, 46, 34, 1, ${K('#ffe14a')}, PANEL, kmh);
+}
+void race() {
+  hmi.print("cls ");
+  hmi.print(DARK);
+  done();
+  box(0, 48, 320, 74, ROAD);
+  box(0, 48, 320, 3, 65535);
+  box(0, 119, 320, 3, 65535);
+  for (int i = 0; i < 8; i++) box(8 + i * 40, 84, 22, 2, 65535);
+  for (int i = 0; i < 9; i++) {
+    box(306, 51 + i * 8, 5, 7, i % 2 ? 65535 : 0);
+    box(311, 51 + i * 8, 5, 7, i % 2 ? 0 : 65535);
+  }
+  text(4, 4, 60, 14, 0, ${K('#8fd3ff')}, DARK, "RIVAL");
+  number(64, 4, 24, 14, 0, 65535, DARK, level + 1);
+  text(222, 4, 50, 14, 0, ${K('#8fd3ff')}, DARK, "SCORE");
+  number(272, 4, 44, 14, 0, ${K('#ffe14a')}, DARK, score);
+  for (int i = 0; i < 20; i++) box(10 + i * 15, 134, 12, 28, OFF);
+  box(10 + 14 * 15, 164, 42, 4, GOOD);
+  box(6, 176, 98, 54, PANEL);
+  text(12, 214, 40, 14, 0, ${K('#8fa3c8')}, PANEL, "GEAR");
+  text(56, 214, 46, 14, 0, ${K('#8fa3c8')}, PANEL, "KM/H");
+  rpm = 0;
+  bars = 0;
+  gear = 1;
+  speed = 0;
+  dist = 0;
+  hisSpeed = 0;
+  hisDist = 0;
+  kmh = 0;
+  myX = 4;
+  hisX = 4;
+  car(4, 58, PAINT[level % 4]);
+  car(4, 94, ${K('#3fa9ff')});
+  dash();
+}
+void newGame() {
+  level = 0;
+  score = 0;
+}
+${HE_}
+
+${HS_}
+
+void moveCar(int o, int x, int y, unsigned int c) {
+  // السيارة تمشي خطوات من 6 نقاط
+  box(o, y, x - o, 23, ROAD);
+  box(o, y + 17, x - o + 46, 6, ROAD);
+  car(x, y, c);
+}
+// يرجع true إذا كان التبديل أو الانطلاق جيدًا
+void note(const char* t, unsigned int c) {
+  text(100, 6, 120, 38, 1, c, DARK, t);
+}
+
+void loop() {
+  race();
+  button("READY", ${K('#8fa3c8')});
+  for (int i = 0; i < 3; i++) light(i, OFF);
+  delay(700);
+  for (int i = 0; i < 2; i++) {
+    light(i, ${K('#ffb03a')});
+    tone(BUZ, 440, 100);
+    delay(650);
+  }
+  while (hmi.available()) hmi.read();
+  unsigned long wait = millis() + random(300, 1500);
+  bool early = false;
+  while (millis() < wait) {
+    if (touched()) early = true;
+    delay(5);
+  }
+  if (early) {
+    light(2, HOT);
+    tone(BUZ, 110, 500);
+    note("TOO EARLY", HOT);
+    delay(900);
+    // انطلاق مبكر: الخصم يسبقك
+    hisDist = 130;
+  }
+  light(2, GOOD);
+  tone(BUZ, 900, 300);
+  button("GO", GOOD);
+  bool gone = false;
+  int slow = 0;
+  while (dist < 1000 && hisDist < 1000) {
+    if (touched() && ty > 126) {
+      if (!gone) {
+        gone = true;
+        button("SHIFT", ${K('#ffb03a')});
+        note(slow < 14 ? "FAST START" : "GO GO GO", GOOD);
+        speed = slow < 14 ? 1.1 : 0.7;
+      } else if (gear < 6) {
+        if (rpm >= 70 && rpm < 85) {
+          speed += 0.45;
+          score += 10;
+          note("PERFECT", GOOD);
+          tone(BUZ, 1300, 90);
+        } else if (rpm < 70) {
+          speed *= 0.86;
+          note("TOO SOON", ${K('#ffb03a')});
+          tone(BUZ, 200, 90);
+        } else {
+          note("LATE", HOT);
+          tone(BUZ, 160, 90);
+        }
+        gear++;
+        rpm = 30;
+        dash();
+      }
+    }
+    if (gone) {
+      rpm += 3.4 - gear * 0.36;
+      if (rpm >= 100) {
+        rpm = 100;                       // المحرك مخنوق
+        speed *= 0.992;
+      } else speed += 0.026 - gear * 0.002;
+      dist += speed;
+    } else slow++;
+    hisSpeed += (2.75 + level * 0.3 - hisSpeed) * 0.017;
+    hisDist += hisSpeed;
+    meter();
+    int x = 4 + min(dist, 1000.0) * 0.252;
+    if (x - myX >= 6) {
+      moveCar(myX, x, 94, ${K('#3fa9ff')});
+      myX = x;
+    }
+    x = 4 + min(hisDist, 1000.0) * 0.252;
+    if (x - hisX >= 6) {
+      moveCar(hisX, x, 58, PAINT[level % 4]);
+      hisX = x;
+    }
+    int k = speed * 58;
+    if (abs(k - kmh) > 9) {
+      kmh = k;
+      dash();
+    }
+    delay(12);
+  }
+  if (dist >= hisDist) {
+    level++;
+    score += 100;
+    note("YOU WIN", GOOD);
+    for (int i = 0; i < 4; i++) {
+      tone(BUZ, 700 + i * 200, 120);
+      delay(140);
+    }
+    delay(1100);
+  } else {
+    note("YOU LOSE", HOT);
+    delay(1200);
+    gameOver("RACE OVER");
+  }
+}
+`,
+  },
+  four: {
+    n: 'أربعة تربح',
+    s: 'وصّل أربع كرات قبل الأردوينو أو قبل صديقك',
+    g: 'play', lv: 2, z: 'nextion', np: 'واحد أو اثنان',
+    p: [['buz', {}, '6'], ['nextion', {}, null, 3]],
+    h: ['المس العمود الذي تريده، وتنزل كرتك إلى أسفله.', 'أربع كرات متصلة تربح: أفقيًا أو عموديًا أو مائلًا.', 'من البداية اختر: ضد الأردوينو، أو لاعبان على الشاشة نفسها.'],
+    c: `// أربعة تربح: ضد الأردوينو أو لاعبان
+${HM_}
+
+const unsigned int BOARD = ${K('#1f56d8')};
+const unsigned int HOLE = ${K('#0e1f4d')};
+const unsigned int BACK = ${K('#0b1430')};
+const unsigned int COL[3] = {HOLE, ${K('#ffd23a')}, ${K('#ff4a4a')}};
+
+byte cell[42];          // 0 فارغ، 1 أصفر، 2 أحمر
+bool robot;
+int turn;
+int moves;
+int score;
+int w4[4];              // الخانات الرابحة
+
+int cxOf(int c) {
+  return 72 + c * 30;
+}
+int cyOf(int r) {
+  return 51 + r * 31;
+}
+int freeRow(int c) {
+  for (int r = 5; r >= 0; r--) if (cell[r * 7 + c] == 0) return r;
+  return -1;
+}
+int lineFrom(int c, int r, int dx, int dy, int who) {
+  int n = 0;
+  while (c >= 0 && c < 7 && r >= 0 && r < 6 && cell[r * 7 + c] == who && n < 4) {
+    w4[n] = r * 7 + c;
+    n++;
+    c += dx;
+    r += dy;
+  }
+  return n;
+}
+bool wins(int who) {
+  for (int r = 0; r < 6; r++) for (int c = 0; c < 7; c++) {
+    if (cell[r * 7 + c] != who) continue;
+    if (lineFrom(c, r, 1, 0, who) == 4) return true;
+    if (lineFrom(c, r, 0, 1, who) == 4) return true;
+    if (lineFrom(c, r, 1, 1, who) == 4) return true;
+    if (lineFrom(c, r, -1, 1, who) == 4) return true;
+  }
+  return false;
+}
+bool tryWin(int c, int who) {
+  int r = freeRow(c);
+  if (r < 0) return false;
+  cell[r * 7 + c] = who;
+  bool ok = wins(who);
+  cell[r * 7 + c] = 0;
+  return ok;
+}
+int think() {
+  for (int c = 0; c < 7; c++) if (tryWin(c, 2)) return c;
+  for (int c = 0; c < 7; c++) if (tryWin(c, 1)) return c;
+  // الأقرب إلى الوسط أحسن، بشرط ألا يفتح لك ربحًا فوقه
+  int best = -1;
+  int top = -999;
+  for (int c = 0; c < 7; c++) {
+    int r = freeRow(c);
+    if (r < 0) continue;
+    int s = random(0, 5) - abs(3 - c) * 2;
+    cell[r * 7 + c] = 2;
+    if (r > 0 && tryWin(c, 1)) s -= 60;
+    int ways = 0;
+    for (int k = 0; k < 7; k++) if (tryWin(k, 2)) ways++;
+    s += ways * 12;
+    cell[r * 7 + c] = 0;
+    if (s > top) {
+      top = s;
+      best = c;
+    }
+  }
+  return best;
+}
+void who() {
+  ball(26, 60, 14, turn == 1 ? COL[1] : ${K('#4a4020')});
+  ball(294, 60, 14, turn == 2 ? COL[2] : ${K('#4a1c20')});
+}
+void table() {
+  hmi.print("cls ");
+  hmi.print(BACK);
+  done();
+  box(54, 32, 216, 200, BOARD);
+  box(48, 26, 6, 214, ${K('#4a82ff')});
+  box(270, 26, 6, 214, ${K('#4a82ff')});
+  for (int i = 0; i < 42; i++) {
+    cell[i] = 0;
+    ball(cxOf(i % 7), cyOf(i / 7), 12, HOLE);
+  }
+  text(4, 82, 44, 14, 0, COL[1], BACK, robot ? "YOU" : "ONE");
+  text(278, 82, 40, 14, 0, COL[2], BACK, robot ? "UNO" : "TWO");
+  who();
+}
+void newGame() {
+  score = 0;
+  moves = 0;
+  turn = 1;
+  hmi.print("cls ");
+  hmi.print(BACK);
+  done();
+  for (int i = 0; i < 4; i++) ball(88 + i * 48, 52, 19, COL[i % 2 + 1]);
+  text(40, 84, 240, 30, 1, 65535, BACK, "FOUR IN A ROW");
+  box(30, 128, 122, 72, COL[1]);
+  box(168, 128, 122, 72, COL[2]);
+  text(34, 140, 114, 24, 1, BACK, COL[1], "1 PLAYER");
+  text(34, 168, 114, 16, 0, BACK, COL[1], "VS ARDUINO");
+  text(172, 140, 114, 24, 1, BACK, COL[2], "2 PLAYER");
+  text(172, 168, 114, 16, 0, BACK, COL[2], "SAME SCREEN");
+  for (;;) {
+    waitTouch();
+    if (inside(30, 128, 122, 72)) {
+      robot = true;
+      break;
+    }
+    if (inside(168, 128, 122, 72)) {
+      robot = false;
+      break;
+    }
+  }
+  tone(BUZ, 800, 100);
+  table();
+}
+${HE_}
+
+${HS_}
+
+void drop(int c) {
+  int r = freeRow(c);
+  for (int k = 0; k <= r; k++) {
+    ball(cxOf(c), cyOf(k), 12, COL[turn]);
+    delay(35);
+    if (k < r) ball(cxOf(c), cyOf(k), 12, HOLE);
+  }
+  tone(BUZ, 200 + turn * 100, 50);
+  cell[r * 7 + c] = turn;
+  moves++;
+}
+
+void loop() {
+  int c = -1;
+  if (robot && turn == 2) {
+    delay(350);
+    c = think();
+    while (hmi.available()) hmi.read();
+  } else if (touched() && tx >= 57 && tx < 267) {
+    c = (tx - 57) / 30;
+    if (freeRow(c) < 0) c = -1;
+  }
+  if (c >= 0) {
+    drop(c);
+    if (wins(turn)) {
+      for (int n = 0; n < 6; n++) {
+        for (int i = 0; i < 4; i++) ball(cxOf(w4[i] % 7), cyOf(w4[i] / 7), 7, n % 2 ? COL[turn] : 65535);
+        tone(BUZ, 700 + n * 120, 90);
+        delay(180);
+      }
+      delay(600);
+      score = 50 - moves;
+      if (robot) {
+        if (turn == 2) score = 0;
+        gameOver(turn == 1 ? "YOU WIN" : "ARDUINO WINS");
+      } else gameOver(turn == 1 ? "YELLOW WINS" : "RED WINS");
+      return;
+    }
+    if (moves == 42) {
+      delay(600);
+      gameOver("DRAW");
+      return;
+    }
+    turn = 3 - turn;
+    who();
+  }
+  delay(15);
+}
+`,
+  },
+  penalty: {
+    n: 'ضربات الجزاء',
+    s: 'سدد خمسًا وصدّ خمسًا ضد الأردوينو',
+    g: 'play', lv: 2, z: 'nextion',
+    p: [['buz', {}, '6'], ['nextion', {}, null, 3]],
+    h: ['عند التسديد: المس المكان الذي تريده داخل المرمى.', 'عند الصد: راقب الكرة، فهي تميل قليلًا قبل الركلة. ثم المس الجهة التي يقفز إليها حارسك.', 'الحارس يتذكر أين سددت، فلا تكرر الزاوية نفسها.'],
+    c: `// ضربات الجزاء: تسديد وصد
+${HM_}
+
+const unsigned int FIELD = ${K('#2f9e4a')};
+const unsigned int LIGHT = ${K('#3bb458')};
+const unsigned int NET = ${K('#1d4f7a')};
+const unsigned int DARK = ${K('#0d1626')};
+const unsigned int SKIN = ${K('#f0c090')};
+
+int score;             // أهدافك
+int his;               // أهداف الأردوينو
+int shot;              // رقم الركلة، من 0 إلى 9
+int often[3];          // كم مرة سددت في كل جهة
+int kx;                // مكان الحارس
+int ky;
+
+void net(int x, int y, int w, int h) {
+  // يعيد رسم جزء من الشبكة
+  box(x, y, w, h, NET);
+  for (int i = (x + 19) / 20 * 20; i < x + w; i += 20) box(i, y, 1, h, ${K('#8fb8d8')});
+  for (int i = (y + 14) / 15 * 15; i < y + h; i += 15) box(x, i, w, 1, ${K('#8fb8d8')});
+}
+// يعيد العشب المخطط تحت الكرة
+void grass(int x, int y, int w, int h) {
+  int k = y;
+  while (k < y + h) {
+    // نهاية الشريط الحالي
+    int e = k < 172 ? 172 : (k < 190 ? 190 : (k < 208 ? 208 : (k < 226 ? 226 : 240)));
+    e = min(e, y + h);
+    box(x, k, w, e - k, (k >= 172 && k < 190) || (k >= 208 && k < 226) ? LIGHT : FIELD);
+    k = e;
+  }
+}
+void keeper(int x, int y, int d, unsigned int c) {
+  // d: -1 يسار، 0 واقف، 1 يمين
+  if (d == 0) {
+    ball(x, y - 24, 7, SKIN);
+    box(x - 9, y - 17, 18, 21, c);
+    box(x - 18, y - 17, 9, 5, c);
+    box(x + 9, y - 17, 9, 5, c);
+    box(x - 8, y + 4, 6, 15, DARK);
+    box(x + 2, y + 4, 6, 15, DARK);
+  } else {
+    ball(x + d * 22, y - 12, 7, SKIN);
+    box(x - 14, y - 16, 28, 14, c);
+    box(d > 0 ? x + 26 : x - 44, y - 20, 18, 5, c);
+    box(d > 0 ? x - 32 : x + 14, y - 12, 18, 6, DARK);
+  }
+}
+void pitch() {
+  hmi.print("cls ");
+  hmi.print(FIELD);
+  done();
+  box(0, 0, 320, 20, DARK);
+  box(0, 20, 320, 26, ${K('#5b6b8c')});
+  for (int i = 0; i < 22; i++) ball(8 + i * 15, 28 + i % 3 * 5, 4, i % 4 == 0 ? ${K('#ffd23a')} : (i % 4 == 1 ? ${K('#ff5a5a')} : (i % 4 == 2 ? 65535 : ${K('#3fa9ff')})));
+  for (int i = 0; i < 2; i++) box(0, 172 + i * 36, 320, 18, LIGHT);
+  box(36, 46, 248, 5, 65535);
+  box(36, 46, 5, 92, 65535);
+  box(279, 46, 5, 92, 65535);
+  net(41, 51, 238, 87);
+  box(0, 138, 320, 2, 65535);
+  ball(160, 214, 4, 65535);
+}
+void hud() {
+  text(4, 3, 30, 14, 0, ${K('#8fffb0')}, DARK, "YOU");
+  text(286, 3, 30, 14, 0, ${K('#ff9a8a')}, DARK, "UNO");
+  number(134, 2, 20, 16, 0, 65535, DARK, score);
+  text(154, 2, 12, 16, 0, 65535, DARK, "-");
+  number(166, 2, 20, 16, 0, 65535, DARK, his);
+  for (int i = 0; i < 5; i++) {
+    ball(44 + i * 14, 10, 4, i < (shot + 1) / 2 ? ${K('#8fffb0')} : ${K('#33415f')});
+    ball(214 + i * 14, 10, 4, i < shot / 2 ? ${K('#ff9a8a')} : ${K('#33415f')});
+  }
+}
+void say(const char* t, unsigned int c) {
+  text(70, 146, 180, 24, 1, c, FIELD, t);
+}
+void newGame() {
+  score = 0;
+  his = 0;
+  shot = 0;
+  for (int i = 0; i < 3; i++) often[i] = 0;
+}
+${HE_}
+
+${HS_}
+
+// الكرة تطير من النقطة إلى الهدف، والحارس يقفز في منتصف الطريق
+void fly(int gx, int gy, int zone, int low, unsigned int c) {
+  int ox = 160;
+  int oy = 206;
+  int oldR = 10;
+  grass(142, 195, 38, 25);
+  for (int i = 1; i <= 8; i++) {
+    int x = 160 + (gx - 160) * i / 8;
+    int y = 206 + (gy - 206) * i / 8;
+    int r = 10 - i / 2;
+    if (oy - oldR < 138) net(max(ox - oldR, 41), max(oy - oldR, 51), min(oldR * 2 + 1, 279 - max(ox - oldR, 41)), 138 - max(oy - oldR, 51));
+    if (oy + oldR >= 138) {
+      grass(ox - oldR, max(oy - oldR, 140), oldR * 2 + 1, oy + oldR + 1 - max(oy - oldR, 140));
+      box(ox - oldR, 138, oldR * 2 + 1, 2, 65535);
+    }
+    if (i == 4) {
+      net(kx - 19, 86, 38, 52);
+      kx = 160 + zone * 72;
+      ky = low ? 128 : 92;
+      keeper(kx, ky, zone, c);
+    }
+    ball(x, y, r, 65535);
+    ball(x, y, r / 3, 0);
+    ox = x;
+    oy = y;
+    oldR = r;
+    delay(30);
+  }
+}
+void result(bool goal, bool mine) {
+  if (goal) {
+    say("GOAL!", ${K('#ffe14a')});
+    for (int i = 0; i < 4; i++) {
+      tone(BUZ, 600 + i * 150, 90);
+      delay(110);
+    }
+    if (mine) score++;
+    else his++;
+  } else {
+    say(mine ? "SAVED" : "GREAT SAVE", mine ? ${K('#ffb0a0')} : ${K('#c8ffd8')});
+    tone(BUZ, 150, 350);
+  }
+  shot++;
+  hud();
+  delay(1100);
+}
+
+void loop() {
+  bool mine = shot % 2 == 0;
+  pitch();
+  hud();
+  kx = 160;
+  ky = 118;
+  keeper(160, 118, 0, mine ? ${K('#ff8a1f')} : ${K('#3fa9ff')});
+  ball(160, 206, 10, 65535);
+  ball(160, 206, 3, 0);
+  say(mine ? "SHOOT" : "SAVE IT", 65535);
+  while (hmi.available()) hmi.read();
+  int gx;
+  int gy;
+  int zone;
+  int low;
+  if (mine) {
+    do waitTouch();
+    while (!inside(41, 46, 238, 92));
+    gx = constrain(tx, 50, 270);
+    gy = constrain(ty, 60, 130);
+    int col = (gx - 41) / 80;
+    // الحارس يقفز غالبًا إلى الجهة التي تكررها
+    int all = often[0] + often[1] + often[2];
+    int pick = random(0, all + 3);
+    zone = pick < often[0] + 1 ? 0 : (pick < often[0] + often[1] + 2 ? 1 : 2);
+    low = random(0, 2);
+    often[col] += 2;
+    tone(BUZ, 200, 60);
+    fly(gx, gy, zone - 1, low, ${K('#ff8a1f')});
+    bool sameRow = (gy > 94) == (low == 1);
+    result(!(zone == col && (sameRow || random(0, 3) == 0)), true);
+  } else {
+    // الخصم يركض، ولك وقت قصير لتختار الجهة
+    int col = random(0, 3);
+    gx = 81 + col * 79 + random(-22, 23);
+    gy = random(62, 130);
+    int run = 1500 - shot * 90;
+    unsigned long t0 = millis();
+    int pick = -1;
+    int seen = 0;
+    while (millis() - t0 < run) {
+      if (touched() && ty > 24) pick = constrain((tx - 41) / 80, 0, 2);
+      int step = (millis() - t0) * 10 / run;
+      if (step != seen) {
+        // شريط الوقت
+        box(60 + seen * 20, 230, 20, 6, ${K('#1d6f34')});
+        seen = step;
+        if (step == 6) {
+          // الكرة تميل قليلًا قبل الركلة، وتكشف الجهة غالبًا
+          int lean = random(0, 4) == 0 ? random(-1, 2) : col - 1;
+          grass(149, 195, 23, 23);
+          ball(160 + lean * 5, 206, 10, 65535);
+          ball(160 + lean * 5, 206, 3, 0);
+        }
+      }
+      delay(8);
+    }
+    tone(BUZ, 200, 60);
+    zone = pick < 0 ? 0 : pick - 1;
+    low = gy > 94;
+    fly(gx, gy, zone, low, ${K('#3fa9ff')});
+    result(!(pick == col || (pick < 0 && col == 1)), false);
+  }
+  if (shot >= 10) {
+    if (score == his) {
+      say("SUDDEN DEATH", ${K('#ffe14a')});
+      delay(900);
+      shot = 8;                // جولة إضافية
+      return;
+    }
+    bool won = score > his;
+    score = score * 10 + (won ? 50 : 0);
+    gameOver(won ? "YOU WIN" : "YOU LOSE");
+  }
+}
+`,
+  },
+});
+
+  // ترتيب العرض: الأحلى أولًا
+  const ORD = ['highway', 'drag', 'circuit', 'four', 'moto', 'penalty'];
+  for (const k of [...ORD, ...Object.keys(G2).filter((k) => !ORD.includes(k))]) {
+    const g = G2[k];
+    g.cg = 1;
+    PLAY[k] = g;
+    EX.push([k, g.n, g.p.map((x) => x[0])]);
+  }
+  return { G: G2, Board, Raster, GFX };
+})();
+// ---- الشاشتان في المختبر: كود يرسم كثيرًا يُرسم نقطة نقطة، وغيره يبقى كما كان
+{
+  const url = (R) => {
+    const c = (R.cv ??= document.createElement('canvas'));
+    c.width = R.w;
+    c.height = R.h;
+    c.getContext('2d').putImageData(new ImageData(new Uint8ClampedArray((R.f || R.d).buffer), R.w, R.h), 0, 0);
+    return c.toDataURL();
+  };
+  // الصورة تُعرض عند اكتمال الرسم، أي عند delay
+  Sim.prototype.idle = function () {
+    for (const R of this.ras || []) if (R.v != R.sv) ((R.f ??= new Uint32Array(R.d.length)).set(R.d), (R.sv = R.v));
+  };
+  const old = LX.Adafruit_ST7789,
+    heavy = (c) => (c.sim.cgH ??= (String(c.sim.pj.code).match(/\.(?:fill|draw)\w+\s*\(/g) || []).length > 16),
+    now = () => performance.now();
+  LX.Adafruit_ST7789 = new Proxy(old, {
+    get: (_, m) => {
+      const f = old[m],
+        g = CG.GFX[m];
+      if (!f || !g || m == 'color565' || m == 'width' || m == 'height') return f;
+      return (c, a, ty) => {
+        if (!heavy(c) || (c.o.S && c.o.S.w0 != 240)) return f(c, a, ty);
+        const o = c.o,
+          vm = c.vm,
+          s = c.pin(['tft'], 'CS', o.a[0]);
+        if (m == 'init' || !s || o.rw !== c.sim.wv) {
+          o.rw = c.sim.wv;
+          const t = vm.t;
+          old.begin(c, []); // ينبه إذا كان سلك DC أو CS خطأ
+          vm.t = t;
+          if (!s) return 0;
+          o.good = !!s.p.fx.tft;
+        }
+        if (!o.good) return 0;
+        const b = (o.B ??= { R: new CG.Raster(240, 240), ts: 1, tc: 65535, tb: null, cx: 0, cy: 0 });
+        if (!(c.sim.ras ??= new Set()).has(b.R)) c.sim.ras.add(b.R);
+        s.p.fx.tft = b;
+        const [, , w, h] = a;
+        vm.t += m == 'fillScreen' ? 6e4 : /Rect/.test(m) ? Math.min(3e4, Math.abs(w * h) * 1.1 + 40) : m == 'print' ? 600 * b.ts : m == 'fillCircle' ? w * w * 3.4 + 40 : 40;
+        return g(b, a, ty) ?? 0;
+      };
+    },
+  });
+  const live = D.tft.live;
+  D.tft.live = (p, el, ok) => {
+    const q = (ok && p.fx?.tft) || null,
+      s = el('scr');
+    if (!q?.R) return live(p, el, ok);
+    if (!s || (s._q === q.R && s._v === q.R.sv) || now() - (s._t || 0) < 32) return;
+    if (s._q !== q.R) {
+      s.setAttribute('viewBox', '0 0 240 240');
+      s.innerHTML = '<image width="240" height="240" style="image-rendering:pixelated"/>';
+    }
+    s._q = q.R;
+    s._v = q.R.sv;
+    s._t = now();
+    s.firstChild.setAttribute('href', url(q.R));
+  };
+  // Nextion: أوامر الرسم المباشر cls و fill و cirs و xstr، واللمس بإحداثياته
+  Sim.prototype.nxd = function (p, w, vm, o) {
+    if (!/^(cls|fill|cirs?|line|xstr|sendxy|baud)\b/.test(w)) return;
+    vm.t -= w.length * (o.bd > 9600 ? 740 : 0);
+    const b = (p.fx.nxr ??= { R: new CG.Raster(320, 240), w: '' });
+    (this.ras ??= new Set()).add(b.R);
+    CG.Board.prototype.nx.call(b, w + '\xff', { t: 0 });
+  };
+  const nl = D.nextion.live;
+  D.nextion.live = (p, el, ok) => {
+    const R = ok && p.fx.nxr?.R,
+      g = el('scr');
+    if (g)
+      for (const r of g.parentNode.querySelectorAll('[data-nx="1"],[data-nx="2"]')) r.style.pointerEvents = R ? 'none' : '';
+    if (!R) {
+      if (g?._r) ((g._r = null), (g.innerHTML = ''), delete g.dataset.s);
+      return nl(p, el, ok);
+    }
+    if (!g || (g._r === R && g._v === R.sv) || now() - (g._t || 0) < 32) return;
+    if (g._r !== R)
+      g.innerHTML =
+        '<rect x="18" y="13" width="160" height="72" rx="1" fill="#000"/><image x="50" y="13" width="96" height="72" style="image-rendering:pixelated"/><rect data-nx="xy" x="50" y="13" width="96" height="72" fill="#fff" fill-opacity="0" style="cursor:pointer"/>';
+    g._r = R;
+    g._v = R.sv;
+    g._t = now();
+    g.querySelector('image').setAttribute('href', url(R));
+  };
+}
+
 // The wiring lesson, without any screen code: what to connect, whether it is right, and why.
 const cloneP = (q) =>
   JSON.parse(JSON.stringify({ parts: q.parts.map(({ fx, burn, ...p }) => p), wires: q.wires, code: q.code || '', auto: true }));
@@ -24949,9 +29327,17 @@ cv.addEventListener('pointerdown', (e) => {
       S.sim.dirty = true;
     }
     if (g?.dataset?.nx && p?.t == 'nextion') {
-      (p.fx.nq ??= []).push(0x65, 0, +g.dataset.nx, 1, 255, 255, 255);
-      g.setAttribute('fill-opacity', 0.4);
-      setTimeout(() => g.setAttribute('fill-opacity', 0), 160);
+      if (g.dataset.nx == 'xy') {
+        const r = g.getBoundingClientRect(),
+          q = (v, n) => Math.max(0, Math.min(n - 1, (v * n) | 0)),
+          x = q((e.clientX - r.left) / r.width, 320),
+          y = q((e.clientY - r.top) / r.height, 240);
+        (p.fx.nq ??= []).push(0x67, x >> 8, x & 255, y >> 8, y & 255, 1, 255, 255, 255);
+      } else {
+        (p.fx.nq ??= []).push(0x65, 0, +g.dataset.nx, 1, 255, 255, 255);
+        g.setAttribute('fill-opacity', 0.4);
+        setTimeout(() => g.setAttribute('fill-opacity', 0), 160);
+      }
     }
     if (p?.t == 'btn') {
       p.fx.down = true;
@@ -29313,6 +33699,255 @@ password: `كلمة مرور مؤقتة لحساب ${p.name}؟ القديمة ت
   };
 }
 
+// ---- صفحة اللعب: الشاشة كبيرة وتحتها العصا والأزرار. الكود نفسه يعمل هنا وفي المختبر
+const CGPLAY = (() => {
+  const LBL = { highway: 'نيترو', circuit: 'نيترو', moto: 'غاز', lander: 'محرك', castle: 'ابنِ', fish: 'صنارة' };
+  let osc = null,
+    loud = true;
+  const tone = (f, d) => {
+    if (!AC || !loud || !f) return;
+    const o = AC.createOscillator(),
+      g = AC.createGain(),
+      t = AC.currentTime,
+      e = t + (d || 300) / 1000;
+    try {
+      osc?.stop();
+    } catch {}
+    osc = o;
+    o.type = 'square';
+    o.frequency.value = f;
+    g.gain.setValueAtTime(0.045, t);
+    g.gain.setValueAtTime(0.045, Math.max(t, e - 0.01));
+    g.gain.linearRampToValueAtTime(0, e);
+    o.connect(g).connect(AC.destination);
+    o.start();
+    o.stop(e + 0.02);
+  };
+  return (K, root, next) => {
+    const G = CG.G[K],
+      hm = G.z == 'nextion',
+      j = G.p[0][0] == 'joystick',
+      q = (s) => root.querySelector(s);
+    let B = null,
+      on = false,
+      T = 0,
+      last = 0,
+      seen = -1,
+      alive = true,
+      out = '';
+    const key = (p, t, c = '') => `<button class="cgk ${c}" data-p="${p}">${t}</button>`;
+    let pad = '';
+    if (j)
+      pad =
+        `<div class="cgst" role="group" aria-label="عصا التحكم"><span style="left:50%;top:11%">▲</span><span style="left:50%;top:89%">▼</span><span style="left:11%;top:50%">◀</span><span style="left:89%;top:50%">▶</span><i></i></div>` +
+        key(2, LBL[K] || 'ابدأ');
+    if (K == 'tanks')
+      pad = `<div>${key(2, 'اعكس', 's')}${key(3, 'أطلق', 's')}</div><div>${key(5, 'أطلق', 's b')}${key(4, 'اعكس', 's b')}</div>`;
+    if (K == 'tap') pad = key(2, 'لاعب 1', 'w') + key(3, 'لاعب 2', 'w b');
+    if (K == 'hockey') pad = `<p>اسحب على الشاشة: كل لاعب على جهته</p>` + key(2, 'ابدأ', 's');
+    const keys = j
+      ? 'من الكيبورد: الأسهم والمسافة.'
+      : { tanks: 'من الكيبورد: 1 و 2 للأول، و 3 و 4 للثاني.', tap: 'من الكيبورد: 1 و 2.', hockey: 'من الكيبورد: W و S للأول، والسهمان للثاني.' }[K] ||
+        'اللعبة كلها باللمس على الشاشة.';
+    const best = () => bestOf(K);
+    root.innerHTML =
+      `<p class="crm"><a href="#games">الألعاب</a> / ${G.n}</p><div class="cgw"><div class="cgm"><div class="cgb"><h1>${G.n}</h1><button class="b2 sm" data-g="snd" aria-pressed="${loud}">${loud ? 'صوت' : 'صامت'}</button><button class="b2 sm" data-g="re">من جديد</button></div>` +
+      `<div class="cgd${hm ? ' h' : ''}"><canvas width="${hm ? 320 : 240}" height="240" role="img" aria-label="شاشة اللعبة"></canvas><button class="b1" data-g="go">العب</button></div><p class="cge" role="alert" hidden></p>${pad ? `<div class="cgp">${pad}</div>` : ''}</div>` +
+      `<div class="cgi"><p class="cgr"${best() == null ? ' hidden' : ''}>أفضل نتيجة <b>${best() ?? ''}</b></p><ol>${G.h.map((t) => `<li>${t}</li>`).join('')}</ol><p class="xsm">${keys}</p><div class="r2"><a class="b1" href="#lab" data-x="${K}">افتح الدائرة في المختبر</a><button class="b2" data-g="code" aria-expanded="false">شاهد الكود</button></div><p class="xsm">${hm ? 'شاشة Nextion بقياس 320×240: ‏TX على D2 و RX على D3. أضف في ملفها خطين فقط، والرسم يأتي من الأردوينو.' : 'شاشة ST7789 بقياس 240×240: ‏CS على D10 و DC على D9 و RST على D8. إذا كانت شاشتك 3.3V فضع محول مستوى.'}</p></div></div><pre class="cgc" dir="ltr" tabindex="0" hidden></pre>`;
+    const cv = q('canvas'),
+      paint = () => {
+        const R = B.R;
+        cv.getContext('2d').putImageData(new ImageData(new Uint8ClampedArray((R.f || R.d).buffer), R.w, R.h), 0, 0);
+      };
+    const oops = (e) => {
+      on = false;
+      q('.cge').hidden = false;
+      q('.cge').textContent = 'توقفت اللعبة: ' + e.message + (e.line ? '، سطر ' + e.line : '');
+    };
+    const boot = () => {
+      q('.cge').hidden = true;
+      out = '';
+      B = new CG.Board(G, {
+        tone,
+        out: (s) => {
+          out = (out + s).slice(-200);
+          const m = [...out.matchAll(/Score: (\d{1,6})\r?\n/g)].pop();
+          if (!m) return;
+          out = '';
+          if (+m[1] > (best() || 0)) {
+            const b = BESTS();
+            b[K] = +m[1];
+            store.set('da-best', JSON.stringify(b));
+            q('.cgr').hidden = false;
+            q('.cgr b').textContent = m[1];
+          }
+        },
+      });
+      T = last = 0;
+      seen = -1;
+      paint();
+    };
+    const go = () => {
+      try {
+        AC ??= new (self.AudioContext || self.webkitAudioContext)();
+        AC.resume();
+      } catch {}
+      q('[data-g=go]').hidden = true;
+      on = true;
+    };
+    const frame = (t) => {
+      if (!alive) return;
+      requestAnimationFrame(frame);
+      if (!on) return void (last = 0);
+      const dt = last ? Math.min(0.05, (t - last) / 1000) : 0.016;
+      last = t;
+      T += dt * 1e6;
+      try {
+        B.vm.run(T);
+      } catch (e) {
+        oops(e);
+      }
+      if (B.R.sv != seen) {
+        seen = B.R.sv;
+        paint();
+      }
+    };
+    for (const b of root.querySelectorAll('.cgk')) {
+      const s = (v) => {
+        B.pins[b.dataset.p] = v;
+        b.classList.toggle('on', v);
+      };
+      b.onpointerdown = (e) => {
+        e.preventDefault();
+        try {
+          b.setPointerCapture(e.pointerId);
+        } catch {}
+        s(true);
+      };
+      b.onpointerup = b.onpointercancel = b.onlostpointercapture = () => s(false);
+      b.oncontextmenu = (e) => e.preventDefault();
+    }
+    const st = q('.cgst');
+    if (st) {
+      let id = null;
+      const mv = (e) => {
+        const r = st.getBoundingClientRect();
+        let x = ((e.clientX - r.left) / r.width) * 2 - 1,
+          y = ((e.clientY - r.top) / r.height) * 2 - 1;
+        const m = Math.hypot(x, y);
+        if (m > 0.62) {
+          x *= 0.62 / m;
+          y *= 0.62 / m;
+        }
+        st.lastElementChild.style.transform = `translate(${(x * r.width) / 2}px,${(y * r.height) / 2}px)`;
+        const z = (v, w) => (Math.abs(v) < 0.2 || Math.abs(v) < Math.abs(w) * 0.45 ? 512 : v < 0 ? 0 : 1023);
+        B.an[14] = z(x, y);
+        B.an[15] = z(y, x);
+      };
+      st.onpointerdown = (e) => {
+        e.preventDefault();
+        id = e.pointerId;
+        try {
+          st.setPointerCapture(id);
+        } catch {}
+        mv(e);
+      };
+      st.onpointermove = (e) => e.pointerId === id && mv(e);
+      st.onpointerup = st.onpointercancel = () => {
+        id = null;
+        B.an[14] = B.an[15] = 512;
+        st.lastElementChild.style.transform = '';
+      };
+    }
+    // اللمس على الشاشة نفسها: HMI، أو مضربا الهوكي
+    const at = (e) => {
+        const r = cv.getBoundingClientRect();
+        return [((e.clientX - r.left) / r.width) * B.R.w, ((e.clientY - r.top) / r.height) * 240];
+      },
+      puck = (e) => {
+        const [x, y] = at(e);
+        B.an[x < 120 ? 14 : 15] = Math.max(0, Math.min(1023, ((y - 37) / 186) * 1023));
+      };
+    cv.onpointerdown = (e) => {
+      if (!on) return;
+      e.preventDefault();
+      const [x, y] = at(e);
+      if (hm) B.touch(Math.max(0, Math.min(319, x | 0)), Math.max(0, Math.min(239, y | 0)));
+      else if (K == 'hockey') puck(e);
+    };
+    cv.onpointermove = (e) => on && K == 'hockey' && (e.buttons || e.pointerType == 'touch') && puck(e);
+    const held = {},
+      kb = (e) => {
+        const d = e.type == 'keydown',
+          c = e.code;
+        if (e.ctrlKey || e.metaKey || e.altKey || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+        const ar = { ArrowLeft: [14, 0], ArrowRight: [14, 1023], ArrowUp: [15, 0], ArrowDown: [15, 1023] }[c];
+        if (ar && j && on) {
+          B.an[ar[0]] = d ? ar[1] : 512;
+          e.preventDefault();
+        }
+        if (K == 'hockey' && on) {
+          held[c] = d;
+          if (ar) e.preventDefault();
+        }
+        if (c == 'Space' && !/^(BUTTON|A|PRE)$/.test(e.target.tagName)) {
+          if (!on && d) go();
+          else B.pins[2] = d;
+          e.preventDefault();
+        }
+        const n = /^Digit([1-4])$/.exec(c);
+        if (n && !j) B.pins[+n[1] + 1] = d;
+      },
+      tm = setInterval(() => {
+        if (K == 'hockey')
+          for (const [a, u, w] of [
+            [14, 'KeyW', 'KeyS'],
+            [15, 'ArrowUp', 'ArrowDown'],
+          ])
+            if (held[u] || held[w]) B.an[a] = Math.max(0, Math.min(1023, B.an[a] + (held[u] ? -45 : 45)));
+      }, 20),
+      hide = () => (last = 0);
+    addEventListener('keydown', kb);
+    addEventListener('keyup', kb);
+    addEventListener('visibilitychange', hide);
+    root.onclick = (e) => {
+      const b = e.target.closest('[data-g]')?.dataset.g;
+      if (b == 'go') go();
+      if (b == 're') {
+        boot();
+        go();
+      }
+      if (b == 'snd') {
+        loud = !loud;
+        e.target.textContent = loud ? 'صوت' : 'صامت';
+        e.target.setAttribute('aria-pressed', loud);
+      }
+      if (b == 'code') {
+        const p = q('.cgc');
+        p.textContent = G.c;
+        p.hidden = !p.hidden;
+        e.target.setAttribute('aria-expanded', !p.hidden);
+        e.target.textContent = p.hidden ? 'شاهد الكود' : 'أخفِ الكود';
+        if (!p.hidden) p.scrollIntoView({ block: 'nearest' });
+      }
+    };
+    boot();
+    requestAnimationFrame(frame);
+    return () => {
+      if (!alive) return;
+      alive = on = false;
+      clearInterval(tm);
+      root.onclick = null;
+      removeEventListener('keydown', kb);
+      removeEventListener('keyup', kb);
+      removeEventListener('visibilitychange', hide);
+      try {
+        osc?.stop();
+      } catch {}
+    };
+  };
+})();
+
 // One project definition for the preview, tests and lab.
 function distanceProject(board,cm) {
   const q={parts:[],wires:[],code:'',auto:true};
@@ -30583,7 +35218,7 @@ function sampleDistance(q) {
   }
   // the games page
   const LVN = ['', 'سهلة', 'متوسطة', 'صعبة'],
-    GTOP = ['blocks', 'space', 'bricks', 'bird', 'snake', 'xo', 'race', 'memory'],
+    GTOP = ['highway', 'drag', 'circuit', 'kia', 'ghosts', 'moto', 'falafel', 'four', 'blocks', 'space', 'bricks', 'bird', 'snake', 'xo', 'race', 'memory'],
     GL = () => [
       ...GTOP,
       ...EX.filter((e) => PLAY[e[0]]?.g == 'play')
@@ -30593,13 +35228,13 @@ function sampleDistance(q) {
     gmC = (k) => {
       const p = PLAY[k],
         b = bestOf(k);
-      return `<a href="#lab" data-x="${k}"><span class="gmi"><img src="g/${k}.webp" alt="" width="480" height="300" loading="lazy"></span><span class="in"><b>${p.n}</b><small>${p.s}</small><span class="gmt">${p.lv ? `<i>${LVN[p.lv]}</i>` : ''}<i>${p.np || 'لاعب واحد'}</i>${b != null ? `<i class="on">أفضل نتيجة ${b}</i>` : ''}</span></span></a>`;
+      return `<a ${p.cg ? `href="#game-${k}"` : `href="#lab" data-x="${k}"`}><span class="gmi"><img src="g/${k}.webp" alt="" width="480" height="300" loading="lazy"></span><span class="in"><b>${p.n}</b><small>${p.s}</small><span class="gmt">${p.lv ? `<i>${LVN[p.lv]}</i>` : ''}<i>${p.np || 'لاعب واحد'}</i>${p.cg ? `<i>${p.z == 'tft' ? 'TFT ملونة' : 'HMI باللمس'}</i>` : ''}${b != null ? `<i class="on">أفضل نتيجة ${b}</i>` : ''}</span></span></a>`;
     };
   let GF = 0;
   function pGames() {
     const L = GL(),
       dr = () => {
-        $('gmg').innerHTML = L.filter((k) => !GF || (GF == 4 ? PLAY[k].np : PLAY[k].lv == GF))
+        $('gmg').innerHTML = L.filter((k) => !GF || (GF == 5 ? PLAY[k].cg : GF == 4 ? PLAY[k].np : PLAY[k].lv == GF))
           .map(gmC)
           .join('');
         $('gmf')
@@ -30609,6 +35244,7 @@ function sampleDistance(q) {
     $('pgb').innerHTML =
       `<h1>الألعاب</h1><p class="ld">${L.length} لعبة، وكل واحدة دائرة أردوينو مع كودها. إذا أعجبتك لعبة فابنِها على طاولتك.</p><div class="gmf" id="gmf">${[
         [0, 'الكل'],
+        [5, 'شاشات ملونة'],
         [1, 'سهلة'],
         [2, 'متوسطة'],
         [3, 'صعبة'],
@@ -30625,6 +35261,14 @@ function sampleDistance(q) {
       }
     };
     exW($('pgb'));
+  }
+  let gEnd = null;
+  function pGame(k) {
+    gEnd = CGPLAY(k, $('pgb'));
+    $('pgb').querySelector('[data-x]').onclick = (e) => {
+      e.preventDefault();
+      toLab(example(k), EXN(k));
+    };
   }
   // cards of the projects that open in the lab
   const exC1 = (k) =>
@@ -31011,7 +35655,7 @@ const OFF = (k) => !!CMS.c.site.off?.[k],
   FEA = { chat: 'المساعد داخل المختبر', theme: 'اختيار الثيم للزائر' };
 const offKey = (h) => {
   if (OFF('maint')) return 'maint';
-  const p = /^(parts|part-|cat-)/.test(h) ? 'parts' : /^board/.test(h) ? 'boards' : /^project/.test(h) ? 'projects' : h;
+  const p = /^(parts|part-|cat-)/.test(h) ? 'parts' : /^board/.test(h) ? 'boards' : /^project/.test(h) ? 'projects' : /^game-/.test(h) ? 'games' : h;
   if (PGS[p] && OFF('p_' + p)) return 'p_' + p;
   const m = h.match(/^parts-(\w+)$/),
     x = m ? null : /^(part|cat)-/.test(h) && ALL.find((x) => x.h == h),
@@ -36272,6 +40916,8 @@ function sImages(h, keep) {
         pParts();
       };
     if (R1[h]) return R1[h];
+    m = h.match(/^game-(\w+)$/);
+    if (m && Object.hasOwn(CG.G, m[1])) return () => pGame(m[1]);
     if (IH[h]) return () => pPart(IH[h]);
     if (PH[h]) return () => pProject(PH[h]);
     m = h.match(/^board-(.+)$/);
@@ -36326,6 +40972,8 @@ function sImages(h, keep) {
     if (prevH != null) POS[prevH] = prevY;
     kill(PS);
     PS = null;
+    gEnd?.();
+    gEnd = null;
     c.toggle('lab', L);
     c.toggle('sub', !!p);
     const nk = p
@@ -36335,11 +40983,14 @@ function sImages(h, keep) {
           ? 'boards'
           : h.startsWith('verify')
             ? 'exam'
-            : h.startsWith('project') || h == 'games'
+            : h.startsWith('project')
             ? 'projects'
+            : h.startsWith('game')
+            ? 'games'
             : h
       : '';
     c.toggle('adm', h.startsWith('admin'));
+    c.toggle('gam', h.startsWith('game-'));
     admTheme(h.startsWith('admin'));
     for (const a of $('nv').children) a.toggleAttribute('aria-current', a.hash == '#' + nk);
     if (L) {
