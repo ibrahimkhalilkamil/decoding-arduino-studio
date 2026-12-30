@@ -16357,7 +16357,7 @@ FREE2.push(
 // قطع مشهورة أُضيفت في V6.3. بلا صورة حقيقية بعد
 if (typeof GUIDE != "undefined" && !GUIDE.cat.some((c) => c[0] == "esp-01")) {
   CAT.push(...[["ESP-01", "واي فاي ESP8266 رخيص يربط UNO بالشبكة", "U", 0], ["HC-06", "بلوتوث تابع، يستقبل من الهاتف", "U", 0], ["HM-10", "بلوتوث BLE منخفض الطاقة", "U", 0], ["SIM900", "شبكة هاتف 2G ورسائل SMS", "U", 0], ["ENC28J60", "شبكة سلكية رخيصة", "SPI", 0], ["LCD 20x4 I2C", "شاشة نصية بأربعة أسطر وعشرين حرفًا", "I2C", 0], ["MG996R", "سيرفو قوي بتروس معدنية", "D", 0], ["MG995", "سيرفو قوي بتروس معدنية، أقدم من MG996R", "D", 0], ["TMC2208", "مشغل محرك خطوي هادئ", "D", 0], ["SSR-40DA", "مرحل ساكن للأحمال الكبيرة", "D", 0], ["LM2596", "خافض فولتية حتى 3 أمبير", "-", 0], ["XL4015", "خافض فولتية حتى 5 أمبير", "-", 0], ["MT3608", "رافع فولتية صغير حتى 28V", "-", 0], ["XL6009", "رافع فولتية حتى 4 أمبير", "-", 0], ["TP4056", "شاحن بطارية ليثيوم بخلية واحدة", "-", 0], ["AMS1117", "منظم 3.3V أو 5V خطي", "-", 0], ["PAM8403", "مكبر صوت ستيريو 3 واط", "A", 0], ["LM386", "مكبر صوت بسيط لسماعة صغيرة", "A", 0], ["ISD1820", "يسجل مقطع صوت قصيرًا ويعيده", "D", 0], ["74HC165", "يزيد ثمانية مداخل بثلاثة أسلاك", "SPI", 0], ["ULN2803", "يشغل ثمانية أحمال صغيرة", "D", 0], ["AT24C32", "ذاكرة 4 كيلوبايت تحتفظ بالبيانات", "I2C", 0], ["AT24C256", "ذاكرة 32 كيلوبايت تحتفظ بالبيانات", "I2C", 0]]);
-  GUIDE.cat.push(...[["esp-01", "comm", 2635, "", "", 3], ["hc-06", "comm", -1, "", "hc05", 0], ["hm-10", "comm", 2636, "", "", 3], ["sim900", "comm", 2637, "", "", 3], ["enc28j60", "comm", 2642, "", "", 3], ["lcd-20x4-i2c", "screen", -1, "", "", 0], ["mg996r", "motor", -1, "", "servo", 0, "P"], ["mg995", "motor", -1, "", "servo", 0, "P"], ["tmc2208", "motor", 2638, "", "nema17", 3], ["ssr-40da", "motor", -1, "", "relay", 0], ["lm2596", "power", 2643, "", "", 3], ["xl4015", "power", 2644, "", "", 3], ["mt3608", "power", 2639, "", "", 3], ["xl6009", "power", 2645, "", "", 3], ["tp4056", "power", 2640, "", "", 3], ["ams1117", "power", -1, "", "", 0], ["pam8403", "audio", -1, "", "", 0], ["lm386", "audio", 2646, "", "", 3], ["isd1820", "audio", 2641, "", "", 3], ["74hc165", "aux", -1, "", "", 0], ["uln2803", "aux", 2647, "", "", 3], ["at24c32", "aux", -1, "", "", 0], ["at24c256", "aux", -1, "", "", 0]]);
+  GUIDE.cat.push(...[["esp-01", "comm", 2635, "", "", 3], ["hc-06", "comm", -1, "", "hc05", 0], ["hm-10", "comm", 2636, "", "", 3], ["sim900", "comm", 2637, "", "", 3], ["enc28j60", "comm", 2642, "", "", 3], ["lcd-20x4-i2c", "screen", -1, "", "", 0], ["mg996r", "motor", -1, "", "servo", 0, "P"], ["mg995", "motor", -1, "", "servo", 0, "P"], ["tmc2208", "motor", 2638, "", "nema17", 3], ["ssr-40da", "motor", 2648, "", "relay", 3], ["lm2596", "power", 2643, "", "", 3], ["xl4015", "power", 2644, "", "", 3], ["mt3608", "power", 2639, "", "", 3], ["xl6009", "power", 2645, "", "", 3], ["tp4056", "power", 2640, "", "", 3], ["ams1117", "power", -1, "", "", 0], ["pam8403", "audio", -1, "", "", 0], ["lm386", "audio", 2646, "", "", 3], ["isd1820", "audio", 2641, "", "", 3], ["74hc165", "aux", -1, "", "", 0], ["uln2803", "aux", 2647, "", "", 3], ["at24c32", "aux", -1, "", "", 0], ["at24c256", "aux", -1, "", "", 0]]);
 }
 const IFK = {};
 for (const k in D) {
@@ -40890,6 +40890,26 @@ function sImages(h, keep) {
       'صور القطع',
       'Adafruit و SparkFun و DFRobot و Seeed و Soldered و M5Stack و ESPHome و LILYGO و SimpleFOC و ArduPilot و ControlEverything و Keyestudio و SunFounder و Waveshare و Pimoroni و OpenBCI و Tasmota و ESPEasy وآخرون',
       'مستودعاتهم المفتوحة',
+    ],
+    [
+      'صور MyoWare و LTC4150 و AT42QT1010 و GP-20U7 و LIDAR-Lite v4 و Pixy2 و APDS-9301 و TAS606 و ZX Gesture و MPU9250 و NEO-M8U و SHT15 و M6E Nano و ADXL337 و ADXL377 و LV-MaxSonar-EZ1 و SSR-40DA',
+      '<a href="https://www.flickr.com/photos/sparkfun/" target="_blank" rel="noopener">SparkFun Electronics على Flickr</a>',
+      '<a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener" dir="ltr">CC BY 2.0</a>',
+    ],
+    [
+      'صور TSOP1738 (Suyash Dwivedi) و FlexiForce A301 (Rockportguy) و Strain Gauge (Pleriche) و Half-Bridge 50kg (Gannu03) و Pyranometer (Hannes Grobe) و Ultrasonic 40KHz (DMGualtieri) و BPW21 (Gerben49) و IR Thermometer (Ph0705) و Wii Nunchuck (Born2BGod)',
+      '<a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a>',
+      '<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener" dir="ltr">CC BY-SA 4.0</a>',
+    ],
+    [
+      'صور BPW34 (Dantor) و Leaf Wetness (Massimiliano Lincetto)',
+      '<a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a>',
+      '<a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener" dir="ltr">CC BY-SA 3.0</a>',
+    ],
+    [
+      'صور TGS822 (Stefan Riepl) و K-Type (Harke) و Wrist BP (Marvelousola01)',
+      '<a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a>',
+      'ملكية عامة',
     ],
     ['صور اللوحات', 'Arduino و Espressif و CircuitPython.org و MicroPython و Zephyr و PJRC', 'مستودعاتهم المفتوحة'],
     ['أسماء أطراف اللوحات', 'Wokwi', 'MIT'],
