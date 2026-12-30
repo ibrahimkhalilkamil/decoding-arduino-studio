@@ -32956,7 +32956,7 @@ function exWake() {
     const end = Date.now() + 120000,
       go = () => {
         const i = new Image();
-        i.onload = () => done(true);
+        i.onload = () => (setTimeout(() => (exUp = null), 6e5), done(true)); // ينام بعد 15 دقيقة، فنسأله من جديد بعد 10
         i.onerror = () => (Date.now() > end ? ((exUp = null), done(false)) : setTimeout(go, 2500));
         i.src = window.DA_EXAM + '/da192.png?' + Date.now();
       };
