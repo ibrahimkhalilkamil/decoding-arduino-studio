@@ -1,0 +1,19 @@
+<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="robots" content="noindex"><title>الصفحة غير موجودة | Decoding Arduino</title>
+<style>body{margin:0;min-height:100vh;display:grid;place-content:center;justify-items:center;padding:24px;box-sizing:border-box;background:#f0f4fc;color:#0a1838;font:18px/1.8 "Segoe UI",Tahoma,sans-serif;text-align:center}img{width:72px;height:72px;border-radius:16px}h1{font-size:28px;line-height:1.4;margin:20px 0 4px}p{margin:0 0 24px;color:#44526f;max-width:32em}a{font-weight:700;padding:10px 28px;border-radius:12px;background:#155eef;color:#fff;text-decoration:none}</style>
+<img src="/decoding-arduino-studio/da192.png" alt=""><h1 id="h">الصفحة غير موجودة</h1><p id="p" role="status">تأكد من الرابط، أو ارجع إلى الصفحة الرئيسية.</p><a id="a" href="/decoding-arduino-studio/">الصفحة الرئيسية</a>
+<script>
+// عنوان اللوحة على موقع الطلاب: ننتظر الخادم ثم ننتقل إليه
+if (/\/admin\/?$/i.test(location.pathname)) {
+  const S = 'https://decoding-arduino-exam.onrender.com', q = (i) => document.getElementById(i), end = Date.now() + 120000;
+  document.title = q('h').textContent = 'نفتح لوحة الإدارة';
+  q('p').textContent = 'قد يأخذ دقيقة إذا كان الخادم نائمًا. تفتح وحدها.';
+  q('a').href = S + '/admin';
+  q('a').textContent = 'افتحها الآن';
+  (function go() {
+    const i = new Image();
+    i.onload = () => location.replace(S + '/admin');
+    i.onerror = () => Date.now() > end ? (q('p').textContent = 'لم يرد الخادم. تأكد من الاتصال واضغط الزر.') : setTimeout(go, 2500);
+    i.src = S + '/da192.png?' + Date.now();
+  })();
+}
+</script></html>
