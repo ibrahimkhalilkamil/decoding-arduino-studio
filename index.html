@@ -4060,6 +4060,8 @@ html:is(.sub,.maint) #hsf{display:none}
 
 .xok{color:var(--ok);font-weight:700}
 
+.xfn{font-size:15px;line-height:1.7}.xfn p{margin:4px 0 10px}.xfn b{font-weight:700}
+
 </style><style>
 #lab {
   height: 100%;
@@ -33042,7 +33044,7 @@ function exSide() {
     return `<div class="xcd">${window.DA_EXAM ? `<h2>ادخل الامتحان</h2><p>سجّل باسمك وإيميلك، واجتز المستويات، وتصدر شهادتك باسمك.</p><a class="b1" id="xgo" href="${esc(window.DA_EXAM)}/#exam">سجّل وابدأ</a><p class="xsm" id="xgs" role="status" hidden></p>` : '<h2>جرّب نفسك</h2>'}<button class="${window.DA_EXAM ? 'b2' : 'b1'}" id="xdm">نموذج قصير: 6 أسئلة</button></div>`;
   if (!s) return '<div class="xcd"><p>جارٍ الاتصال بالخادم…</p></div>';
   if (!s.user && EXM.rs)
-    return `<form class="xcd" id="xrs"><h2>اختر كلمة مرور جديدة</h2><p class="xsm" role="status">${esc(EXM.rs.text)}</p><p class="xsm"><bdi dir="ltr">${esc(EXM.rs.email)}</bdi></p><label>الرمز من الرسالة<input class="fld" id="xrc" dir="ltr" inputmode="numeric" autocomplete="one-time-code" maxlength="8" required></label><label>كلمة المرور الجديدة، 10 أحرف على الأقل<input class="fld" id="xrp" type="password" autocomplete="new-password" minlength="10" maxlength="128" required></label><button class="b1">غيّرها وادخل</button><button class="b2" type="button" id="xrb">رجوع</button><p id="xer" class="xer" role="alert" hidden></p></form>`;
+    return `<form class="xcd" id="xrs"><h2>اختر كلمة مرور جديدة</h2><p class="xsm" role="status">${esc(EXM.rs.text)}</p><p class="xsm"><bdi dir="ltr">${esc(EXM.rs.email)}</bdi></p>${exFind(EXM.rs.email)}<label>الرمز من الرسالة<input class="fld" id="xrc" dir="ltr" inputmode="numeric" autocomplete="one-time-code" maxlength="8" required></label><label>كلمة المرور الجديدة، 10 أحرف على الأقل<input class="fld" id="xrp" type="password" autocomplete="new-password" minlength="10" maxlength="128" required></label><button class="b1">غيّرها وادخل</button><button class="b2" type="button" id="xrb">رجوع</button><p id="xer" class="xer" role="alert" hidden></p></form>`;
   if (!s.user)
     return EXM.old
       ? `<form class="xcd" id="xlg"><h2>الدخول</h2><label>الإيميل<input class="fld" id="xu" dir="ltr" inputmode="email" autocapitalize="none" autocomplete="username" required maxlength="120"></label><label>كلمة المرور<input class="fld" id="xp" type="password" autocomplete="current-password" required></label><button class="b1" type="submit" value="login">دخول</button><button class="b2" type="button" id="xsw">حساب جديد</button><button class="lk" type="button" id="xfg">نسيت كلمة المرور؟</button><p class="xsm" id="xfm" role="status" hidden></p><p id="xer" class="xer" role="alert" hidden></p></form>`
@@ -33258,6 +33260,9 @@ function exCert(c) {
   scrollTo(0, 0);
   $('xpr').onclick = () => certPrint(c);
 }
+// أين يجد الطالب الرسالة. الحسابات الجديدة تذهب رسائلها أحيانًا إلى غير المرغوب
+const exFind = (to) =>
+  `<div class="xap xfn"><b>لم تجد الرسالة؟</b><p>انتظر دقيقة، ثم افتح مجلد <b>غير مرغوب فيها</b> (Spam). إذا وجدتها هناك اضغط <b>ليست غير مرغوب فيها</b>، فتصلك التالية في الوارد.</p>${/@gmail\.com$/i.test(to) ? `<a class="b2" target="_blank" rel="noopener" href="https://mail.google.com/mail/?authuser=${encodeURIComponent(to)}#search/${encodeURIComponent('in:anywhere "Decoding Arduino" newer_than:1d')}">ابحث عنها في Gmail</a>` : ''}</div>`;
 // يرسل رمزًا إلى الإيميل ويطلب كتابته. يرجع true إذا تأكد
 async function exVer(to) {
   try {
@@ -33266,7 +33271,7 @@ async function exVer(to) {
     if (!/قبل قليل/.test(e.message)) throw e; // الرمز السابق ما زال يعمل
   }
   for (let note = ''; ; ) {
-    const f = await exForm('تأكيد الإيميل', [['code', 'الرمز من الرسالة']], 'أكّد', `<p class="xsm">أرسلنا رمزًا من ستة أرقام إلى <bdi dir="ltr">${esc(to)}</bdi>. ابحث في البريد غير المرغوب أيضًا.</p>${note}`);
+    const f = await exForm('تأكيد الإيميل', [['code', 'الرمز من الرسالة']], 'أكّد', `<p class="xsm">أرسلنا رمزًا من ستة أرقام إلى <bdi dir="ltr">${esc(to)}</bdi>.</p>${exFind(to)}${note}`);
     if (!f) return false;
     try {
       await exApi('me_verify', { code: f.code });
