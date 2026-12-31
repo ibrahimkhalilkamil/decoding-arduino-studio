@@ -1,4 +1,4 @@
-const key = 'da-studio-6.5.11';
+const key = 'da-studio-6.5.12';
 self.addEventListener('install', (e) =>
   e.waitUntil(
     caches

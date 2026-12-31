@@ -3153,11 +3153,44 @@ html.lab #ownb {
   stroke-width: 4;
   stroke-linecap: round;
 }
-html.maint :is(#nv, #ftr, #ann, #hd .b1, #hd .ibt:not(.thb)) {
+html.maint :is(#hd, #ftr, #ann, #ctb) {
   display: none !important;
 }
-html.maint #hd .wrap {
-  justify-content: space-between;
+html.maint #offp {
+  min-height: 88vh;
+}
+#offp .ofl {
+  width: 132px;
+  stroke-width: initial;
+}
+#offp .ofw {
+  stroke-dasharray: 100;
+  animation: ofw 2.6s ease-in-out infinite;
+}
+@keyframes ofw {
+  from {
+    stroke-dashoffset: 100;
+  }
+  55%,
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #offp .ofw {
+    animation: none;
+  }
+}
+.ofn {
+  display: grid;
+  gap: 2px;
+}
+.ofn b {
+  font-size: 24px;
+}
+.ofn span {
+  color: var(--mut);
+  font-size: 17px;
 }
 
 #ctb {
@@ -6239,6 +6272,79 @@ dialog[open] {
   }
 }
 
+/* سهم الطي على حافة القائمة */
+#lab {
+  position: relative;
+  --lw: 312px;
+  --sw: 352px;
+}
+#lab.nl {
+  --lw: 0px;
+  grid-template-columns: 0 minmax(0, 1fr);
+}
+#lab.nl.cd {
+  grid-template-columns: 0 minmax(0, 1fr) var(--sw);
+}
+#lab.nl #lib {
+  visibility: hidden;
+  overflow: hidden;
+  border: 0;
+}
+.edg {
+  position: absolute;
+  top: calc(50% + 4px);
+  width: 24px;
+  height: 64px;
+  min-height: 0;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  z-index: 5;
+  background: var(--k1);
+  color: var(--gt);
+  border: 1px solid var(--ln2);
+  transition: background 0.15s;
+}
+.edg:hover {
+  background: var(--g1);
+}
+#libx {
+  right: var(--lw);
+  border-right: 0;
+  border-radius: 12px 0 0 12px;
+}
+#sidx {
+  left: 0;
+  border-left: 0;
+  border-radius: 0 12px 12px 0;
+}
+.cd #sidx {
+  left: var(--sw);
+}
+.nl #libx svg,
+.cd #sidx svg {
+  transform: scaleX(-1);
+}
+@media (max-width: 1300px) {
+  #lab {
+    --lw: 268px;
+    --sw: 316px;
+  }
+}
+@media (max-width: 860px) {
+  .edg {
+    display: none;
+  }
+  #lab.nl,
+  #lab.nl.cd {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #lab.nl #lib {
+    visibility: visible;
+    overflow: visible;
+  }
+}
+
 </style><style>
 .vh {
   position: absolute;
@@ -7936,6 +8042,8 @@ html.stu .card.svx .b1 {
   border-radius: 50%;
   object-fit: cover;
 }
+
+.mnc{margin-bottom:18px;display:grid;gap:10px;justify-items:start}.mnc.on{border-color:var(--red)}.mnc>*{margin:0}.mnc textarea{width:100%;max-width:640px}.mnh{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.mnh h2{margin:0}
 /* ألوان اللوحة: كحلي وأزرق وتركوازي. لا تتبع مظهر الموقع */
 html.adm.t-adm {
   --k0: #0a1428;
@@ -9397,7 +9505,7 @@ html.studio-active{overflow:hidden}
 
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="defs"></defs><defs><symbol id="i-search" viewBox="0 0 24 24"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20.500 20.500 16 16"/></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.500A8.500 8.500 0 1 1 9.500 4 6.800 6.800 0 0 0 20 14.500z"/></symbol><symbol id="i-sun" viewBox="0 0 24 24"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M5.300 18.700l1.400-1.400M17.300 6.700l1.400-1.400"/></symbol><symbol id="i-save" viewBox="0 0 24 24"><path d="M6.500 3.500h11v17L12 16.500l-5.500 4z"/></symbol><symbol id="i-arrow" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20l1-4.500L16 4.500a2 2 0 0 1 3 0l.5.500a2 2 0 0 1 0 3L8.500 19zM14 6.500l3.500 3.500"/></symbol><symbol id="i-trash" viewBox="0 0 24 24"><path d="M4.500 7h15M9.500 7V4h5v3M6.500 7l1 13h9l1-13M10.500 11v5M13.500 11v5"/></symbol><symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></symbol><symbol id="i-eyex" viewBox="0 0 24 24"><path d="M4 4l16 16M9.500 6A9 9 0 0 1 12 5.500c6 0 9.500 6.500 9.500 6.500a17 17 0 0 1-3 3.700M6 8a17 17 0 0 0-3.500 4S6 18.500 12 18.500a9 9 0 0 0 3.500-.7"/></symbol><symbol id="i-up" viewBox="0 0 24 24"><path d="M12 15.500V4M7 8.500l5-4.500 5 4.500M4 15v3a2.500 2.500 0 0 0 2.500 2.500h11A2.500 2.500 0 0 0 20 18v-3"/></symbol><symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11.500M7 11l5 4.500 5-4.500M4 15v3a2.500 2.500 0 0 0 2.500 2.500h11A2.500 2.500 0 0 0 20 18v-3"/></symbol><symbol id="i-home" viewBox="0 0 24 24"><path d="M3.500 10.500 12 3.500l8.500 7V19a1.500 1.500 0 0 1-1.500 1.500h-4v-6H9v6H5A1.500 1.500 0 0 1 3.500 19z"/></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2.800 4.500 5.800v5.700c0 4.600 3.100 8.600 7.500 9.700 4.400-1.100 7.500-5.100 7.500-9.700V5.800zM8.800 12l2.300 2.300 4.200-4.400"/></symbol><symbol id="i-paint" viewBox="0 0 24 24"><path d="M12 3.500a8.500 8.500 0 0 0 0 17c1.500 0 2-1 1.500-2.200-.6-1.500.3-2.800 2-2.800H18a2.500 2.500 0 0 0 2.500-2.500c0-5.200-3.800-9.500-8.500-9.500zM7.800 12v.1M9.800 8v.1M14.200 8v.1"/></symbol><symbol id="i-text" viewBox="0 0 24 24"><path d="M5 7V5h14v2M12 5v14M9 19h6"/></symbol><symbol id="i-db" viewBox="0 0 24 24"><path d="M12 4c4.500 0 7.500 1.300 7.500 3s-3 3-7.500 3-7.500-1.300-7.500-3S7.500 4 12 4zM4.500 7v5c0 1.700 3 3 7.500 3s7.500-1.300 7.500-3V7M4.500 12v5c0 1.700 3 3 7.500 3s7.500-1.300 7.500-3v-5"/></symbol><symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5M4 9h10.500a5.500 5.500 0 0 1 0 11H11"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></symbol><symbol id="i-wire" viewBox="0 0 24 24"><path d="M5 19c0-8 14-6 14-14M5 21a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM19 7a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/></symbol><symbol id="i-code" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></symbol><symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2.500 4.500 13.500H11l-1 8 8.500-11H12z"/></symbol><symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6L4.500 18.500A1.700 1.700 0 0 0 6 21h12a1.700 1.700 0 0 0 1.500-2.500L14 9V3M7.500 15h9"/></symbol><symbol id="i-chip" viewBox="0 0 24 24"><path d="M7 7h10v10H7zM10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"/></symbol><symbol id="i-folder" viewBox="0 0 24 24"><path d="M3.500 6A1.500 1.500 0 0 1 5 4.500h4l2 2.500h8A1.500 1.500 0 0 1 20.500 8.500V18a1.500 1.500 0 0 1-1.500 1.500H5A1.500 1.500 0 0 1 3.500 18z"/></symbol><symbol id="i-book" viewBox="0 0 24 24"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11"/></symbol><symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.500l2.600 5.400 5.900.8-4.300 4.100 1 5.900L12 16.900l-5.200 2.800 1-5.900L3.500 9.700l5.900-.8z"/></symbol><symbol id="i-s-med" viewBox="0 0 24 24"><path d="M12 20C4 14.500 3.500 9.500 6.500 7S12 8 12 9.500C12 8 14.500 4.500 17.500 7S20 14.500 12 20zM6 12.500h3l1.500-2.500 2 5 1.500-2.500h4"/></symbol><symbol id="i-s-gas" viewBox="0 0 24 24"><path d="M12 3q6 5.500 6 11a6 6 0 0 1-12 0q0-3.500 3-6 0 3 2 4 2-4 1-9z"/></symbol><symbol id="i-s-temp" viewBox="0 0 24 24"><path d="M10 13.500V5.500a2 2 0 0 1 4 0v8a4 4 0 1 1-4 0zM12 9v7M17.500 6h2.500M17.500 10h2.500"/></symbol><symbol id="i-s-press" viewBox="0 0 24 24"><path d="M4 17a8.500 8.500 0 1 1 16 0M12 15l4-5M12 17a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/></symbol><symbol id="i-s-dist" viewBox="0 0 24 24"><path d="M3.500 9h17v6h-17zM7.500 9v3M11 9v2M14.500 9v3M18 9v2"/></symbol><symbol id="i-s-move" viewBox="0 0 24 24"><path d="M12 3v18M3 12h18M12 3l-2.500 2.500M12 3l2.500 2.500M12 21l-2.500-2.500M12 21l2.500-2.500M3 12l2.500-2.500M3 12l2.500 2.500M21 12l-2.500-2.500M21 12l-2.500 2.500"/></symbol><symbol id="i-s-light" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3 11.200V15h6v-.8A6 6 0 0 0 12 3z"/></symbol><symbol id="i-s-sound" viewBox="0 0 24 24"><path d="M4 9.500v5h4l5 4v-13l-5 4zM16.500 9q2 3 0 6M19 6.500q4 5.500 0 11"/></symbol><symbol id="i-s-water" viewBox="0 0 24 24"><path d="M12 3.500S5.500 10.500 5.500 15a6.500 6.500 0 0 0 13 0C18.500 10.500 12 3.500 12 3.500zM9 15.500a3 3 0 0 0 3 3"/></symbol><symbol id="i-s-force" viewBox="0 0 24 24"><path d="M6.500 9h11l2.500 11H4zM12 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/></symbol><symbol id="i-s-elec" viewBox="0 0 24 24"><path d="M13 2.500 4.500 13.500H11l-1 8 8.500-11H12z"/></symbol><symbol id="i-s-id" viewBox="0 0 24 24"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11zM12 12.500a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5z"/></symbol><symbol id="i-s-angle" viewBox="0 0 24 24"><path d="M5 4v15h15M5 12a7 7 0 0 1 7 7"/></symbol><symbol id="i-s-input" viewBox="0 0 24 24"><path d="M7 11h10v8H7zM9.500 11V8h5v3M12 2.500v3M4 21h16"/></symbol><symbol id="i-s-motor" viewBox="0 0 24 24"><path d="M4 8h11v8H4zM15 10.500h5v3h-5M7 8V5.500h5V8M7 16v2.500h5V16"/></symbol><symbol id="i-s-screen" viewBox="0 0 24 24"><path d="M3 5h18v12H3zM9 20.500h6M7 9h6M7 12.500h10"/></symbol><symbol id="i-s-basic" viewBox="0 0 24 24"><path d="M2.500 12h4l1.500-4 3 8 3-8 3 8 1.500-4h3"/></symbol><symbol id="i-s-comm" viewBox="0 0 24 24"><path d="M12 19v.1M8.500 15.500a5 5 0 0 1 7 0M5.500 12.500a9.200 9.200 0 0 1 13 0M2.800 9.500a13 13 0 0 1 18.400 0"/></symbol><symbol id="i-s-aux" viewBox="0 0 24 24"><path d="M14.500 6.500a4 4 0 0 1 5-1l-2.500 2.500 1.500 1.500L21 7a4 4 0 0 1-5.500 5L8 19.500a2 2 0 0 1-3-3L12.500 9a4 4 0 0 1 2-2.500z"/></symbol><symbol id="i-grid" viewBox="0 0 24 24"><path d="M3.500 3.500h7v7h-7zM13.500 3.500h7v7h-7zM3.500 13.500h7v7h-7zM13.500 13.500h7v7h-7z"/></symbol><symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11.500H11L6.500 20v-3.500H4zM8 9.500h8M8 12.500h5"/></symbol><symbol id="i-send" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol><symbol id="i-stop" viewBox="0 0 24 24"><path d="M7.500 7.500h9v9h-9z"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500"/></symbol><symbol id="i-s-led" viewBox="0 0 24 24"><path d="M12 3.500a6 6 0 0 0-6 6V15h12V9.500a6 6 0 0 0-6-6zM4.500 15h15v2.500h-15zM9 17.500V21M15 17.500V21"/></symbol><symbol id="i-s-mcu" viewBox="0 0 24 24"><path d="M7 7h10v10H7zM10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"/></symbol><symbol id="i-s-power" viewBox="0 0 24 24"><path d="M6 7h11v10H6zM17 10h2.500v4H17M11.500 8.800l-2.200 3.700h3.400l-2.200 3"/></symbol><symbol id="i-s-audio" viewBox="0 0 24 24"><path d="M7 3.500h10v17H7zM12 12a2.800 2.800 0 1 0 0 5.600 2.800 2.800 0 0 0 0-5.600zM12 6.500a1.300 1.300 0 1 0 0 2.600 1.300 1.300 0 0 0 0-2.600z"/></symbol><symbol id="i-back" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol><symbol id="i-power" viewBox="0 0 24 24"><path d="M12 3v9M7 6.500a7.500 7.500 0 1 0 10 0"/></symbol><symbol id="i-mail" viewBox="0 0 24 24"><path d="M4 6h16v12H4zM4 7l8 6 8-6"/></symbol><symbol id="i-phone" viewBox="0 0 24 24"><path d="M8 3h8a1.500 1.500 0 0 1 1.500 1.500v15A1.500 1.500 0 0 1 16 21H8a1.500 1.500 0 0 1-1.500-1.500v-15A1.500 1.500 0 0 1 8 3zM10.500 18h3"/></symbol><symbol id="i-cam" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4zM12 10a3.500 3.500 0 1 0 .01 0"/></symbol><symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1"/></symbol><symbol id="i-bars" viewBox="0 0 24 24"><path d="M5 20V11M12 20V4M19 20v-6"/></symbol><symbol id="i-out" viewBox="0 0 24 24"><path d="M14 4h5v16h-5M4 12h11M11 8l4 4-4 4"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol><symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol><symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16.500V11a6 6 0 0 1 12 0v5.500l1.500 1.500h-15zM10 20.800h4"/></symbol><symbol id="i-user" viewBox="0 0 24 24"><path d="M12 4a4 4 0 1 0 .01 0M4.500 20.500a7.500 7.500 0 0 1 15 0"/></symbol><symbol id="i-users" viewBox="0 0 24 24"><path d="M9 5a3.500 3.500 0 1 0 .01 0M2.500 19.500a6.500 6.500 0 0 1 13 0M16 5.500a3 3 0 0 1 0 6M18 14a6 6 0 0 1 3.500 5.500"/></symbol><symbol id="i-globe" viewBox="0 0 24 24"><path d="M12 3.500a8.500 8.500 0 1 0 .01 0M3.500 12h17M12 3.500c4.500 5 4.500 12 0 17M12 3.500c-4.500 5-4.500 12 0 17"/></symbol><symbol id="i-award" viewBox="0 0 24 24"><path d="M12 3.500a5.500 5.500 0 1 0 .01 0M8.500 13.500 7 21l5-2.500 5 2.500-1.500-7.500"/></symbol><symbol id="i-cal" viewBox="0 0 24 24"><path d="M4 6h16v14H4zM4 10.500h16M8 3.500V7M16 3.500V7"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><path d="M12 3.500a8.500 8.500 0 1 0 .01 0M12 7.500V12l3 2"/></symbol><symbol id="i-side" viewBox="0 0 24 24"><path d="M3.500 5h17v14h-17zM15 5v14"/></symbol><symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4.500 6h.01M4.500 12h.01M4.500 18h.01"/></symbol><symbol id="mk0" viewBox="0 0 40 40"><path d="M14 4h6a16 16 0 0 1 0 32h-6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z" fill="var(--lb)"/><path d="M6 10h7M6 20h7M6 30h7" stroke="var(--lb)" stroke-width="3" stroke-linecap="round"/><g fill="var(--lb)"><circle cx="4.500" cy="10" r="2.700"/><circle cx="4.500" cy="20" r="2.700"/><circle cx="4.500" cy="30" r="2.700"/></g><path d="M17 27.500l6-15 6 15M19.500 22.500h7" fill="none" stroke="var(--la)" stroke-width="3.300" stroke-linejoin="round" stroke-linecap="round"/></symbol></defs></svg>
-<div id="ownb" hidden>وضع الصيانة مفعّل: الزوار لا يرون الموقع الآن. <a href="#admin-switch">غيّره</a></div><div id="ann" hidden><div class="wrap"><svg class="i"><use href="#i-bolt"/></svg><span id="annt"></span></div></div>
+<div id="ownb" hidden>وضع الصيانة مفعّل: الزوار لا يرون الموقع الآن. <a href="#admin-system">غيّره</a></div><div id="ann" hidden><div class="wrap"><svg class="i"><use href="#i-bolt"/></svg><span id="annt"></span></div></div>
 <header id="hd"><div class="wrap"><a class="logo" href="#"><svg class="brandIcon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="20" fill="#0b1730"/><path d="M28 22H50a28 28 0 1 1 0 56H28Z" fill="none" stroke="white" stroke-width="8"/><path d="M8 51H40L47 34L56 64L62 51H93" fill="none" stroke="#21d4cf" stroke-width="6"/></svg><span><span dir="ltr">Decoding Arduino</span><small data-s="own">م. إبراهيم خليل كامل</small></span></a><nav id="nv" aria-label="الأقسام"><a href="#parts"><svg class="i shh"><use href="#i-s-mcu"/></svg>القطع</a><a href="#boards"><svg class="i shh"><use href="#i-chip"/></svg>المتحكمات</a><a href="#lab"><svg class="i shh"><use href="#i-flask"/></svg>المختبر</a><a href="#projects"><svg class="i shh"><use href="#i-folder"/></svg>المشاريع</a><a href="#games"><svg class="i shh"><use href="#i-play"/></svg>الألعاب</a><a href="#exam"><svg class="i shh"><use href="#i-star"/></svg>الامتحان</a><a href="#book"><svg class="i shh"><use href="#i-book"/></svg>الكتاب</a></nav><form class="hs1" id="hsf" role="search"><input class="fld" id="hq" type="search" placeholder="ابحث عن قطعة…" aria-label="ابحث عن قطعة" autocomplete="off"><button class="sendSearch" aria-label="ابحث"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg></button><div id="hsg" hidden></div></form><a class="usr" id="usr" href="#account" hidden></a><button id="locale" type="button" aria-label="English homepage">EN</button><a class="ibt" id="adb" href="#admin" aria-label="لوحة الإدارة" title="لوحة الإدارة" hidden><svg class="i"><use href="#i-shield"/></svg></a><a class="ibt mes" href="#me" aria-label="محفوظاتي" title="محفوظاتي"><svg class="i"><use href="#i-save"/></svg></a><button class="ibt thb" aria-label="اختر المظهر الداكن والفاتح" title="اختر المظهر"><svg class="i"><use href="#i-paint"/></svg></button></div></header>
 <div id="home"><section id="coverLab"><div class="wrap"><figure class="heroBoard"><img src="bd/uno.webp" alt="Arduino UNO R3"><figcaption>Arduino UNO R3 · ATmega328P</figcaption></figure>
 <h1><span data-s="h1">جرّب دائرتك هنا</span> <em data-s="h2">قبل أن تحترق</em> <span data-s="h3">على طاولتك</span></h1>
@@ -9477,7 +9585,7 @@ html.studio-active{overflow:hidden}
 <section id="chat" hidden><div id="cl" tabindex="0" aria-label="المحادثة"></div><form id="cf"><textarea id="ci" rows="1" aria-label="اكتب ما تريد من الدائرة" placeholder="اكتب ما تريد من الدائرة"></textarea><button class="b1" id="cs" aria-label="إرسال"></button></form></section>
 <section id="code" hidden><div class="ch2"><b>sketch.ino</b><button class="tb" id="gen" title="توليد الكود من التوصيل"><svg class="i"><path d="M12 3l2 5 5 2-5 2-2 5-2-5-5-2 5-2zM19 16l1 2 2 1-2 1-1 2-1-2-2-1 2-1z"/></svg><span>توليد</span></button><button class="tb" id="cp">نسخ</button><button class="tb" id="dl">تنزيل</button></div><div id="ed"></div><div id="err" role="alert" hidden></div></section></aside>
 <div id="beg" hidden></div><nav id="mob"><button data-v="lib"><svg class="i"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM17 14v6M14 17h6"/></svg>القطع</button><button data-v="mat"><svg class="i"><path d="M3 6h18v12H3zM7 6v12M11 10h6M11 14h4"/></svg>الطاولة</button><button data-v="chat"><svg class="i"><use href="#i-chat"/></svg>المساعد</button><button data-v="code"><svg class="i"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg>الكود</button><button data-v="mon"><svg class="i"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg>النتائج</button></nav>
-<div class="fl" id="ctx" hidden></div></div>
+<div class="fl" id="ctx" hidden></div><button class="edg" id="libx" aria-controls="lib"><svg class="i"><path d="M9 6l6 6-6 6"/></svg></button><button class="edg" id="sidx" aria-controls="side"><svg class="i"><path d="M9 6l6 6-6 6"/></svg></button></div>
 <dialog id="pal" class="pal" aria-label="بحث وأوامر"><input id="pq" placeholder="اكتب اسم قطعة أو أمر" autocomplete="off"><ul id="pr" role="listbox"></ul></dialog>
 <dialog id="bdl" class="bdl" aria-label="اختر لوحة التحكم"></dialog><dialog id="prj"><div class="prj" id="prb"></div></dialog>
 <script>/*!
@@ -31321,8 +31429,30 @@ function openLab() {
 let pend_ = null,
   resume = null,
   LIBS = null;
+// سهم على حافة كل قائمة جانبية يطويها ويفتحها
+const edgT = () => {
+  const c = $('lab').classList;
+  for (const [b, on, t] of [
+    ['libx', !c.contains('nl'), 'قائمة القطع'],
+    ['sidx', c.contains('cd'), 'لوحة التوصيل والكود'],
+  ]) {
+    $(b).setAttribute('aria-expanded', on);
+    $(b).title = (on ? 'اطوِ ' : 'افتح ') + t;
+    $(b).setAttribute('aria-label', $(b).title);
+  }
+};
+const libT = (v) => {
+  $('lab').classList.toggle('nl', !v);
+  edgT();
+  store.set('dlab-lib', v ? '1' : '0');
+  requestAnimationFrame(() => {
+    S.view();
+    fitL();
+  });
+};
 const cdT = (v) => {
   $('lab').classList.toggle('cd', v);
+  edgT();
   $('cdb').setAttribute('aria-pressed', v);
   store.set('dlab-code', v ? '1' : '0');
   requestAnimationFrame(() => {
@@ -31332,7 +31462,10 @@ const cdT = (v) => {
   });
 };
 $('brd').onclick = brdDlg;
-$('cdb').onclick = () => cdT(!$('lab').classList.contains('cd'));
+$('cdb').onclick = $('sidx').onclick = () => cdT(!$('lab').classList.contains('cd'));
+$('libx').onclick = () => libT($('lab').classList.contains('nl'));
+if (store.get('dlab-lib') == '0') $('lab').classList.add('nl');
+edgT();
 const toLab = (q, n, l) => {
   pend_ = [q, n, l];
   location.hash = 'lab';
@@ -33533,6 +33666,7 @@ function exRun(sh) {
     const o = JSON.parse(exSt.daExam);
     if (o.id == X.id) Object.assign(X.answers, o.a);
   } catch {}
+  if (!X.demo) exSt.daOpen = 1; // وضع الصيانة لا يقطع من بدأ ورقته
   exDraw();
   clearInterval(EXM.tick);
   EXM.tick = setInterval(exTick, 500);
@@ -33675,6 +33809,7 @@ async function exSend(auto) {
   } catch (e) {
     if (/انتهت هذه/.test(e.message)) {
       EXM.run = null;
+      delete exSt.daOpen;
       document.documentElement.classList.remove('exon');
       if (EXL) return exLabClose(), void (location.hash = 'exam');
       return exLoad();
@@ -33763,6 +33898,7 @@ function exResult(r, late) {
   clearTimeout(EXM.poll);
   EXM.run = null;
   delete exSt.daExam;
+  delete exSt.daOpen;
   document.documentElement.classList.remove('exon');
   const sum = {},
     st = r.state || EXM.s,
@@ -35994,7 +36130,14 @@ const OFF = (k) => !!CMS.c.site.off?.[k],
   },
   FEA = { chat: 'المساعد داخل المختبر', theme: 'اختيار الثيم للزائر' };
 const offKey = (h) => {
-  if (OFF('maint')) return 'maint';
+  if (OFF('maint')) {
+    // من بدأ ورقة يكملها، ورمز QR في الشهادة يبقى يعمل
+    let run = 0;
+    try {
+      run = sessionStorage.daOpen;
+    } catch {}
+    return /^verify/.test(h) || (run && h == 'exam') ? null : 'maint';
+  }
   const p = /^(parts|part-|cat-)/.test(h) ? 'parts' : /^board/.test(h) ? 'boards' : /^project/.test(h) ? 'projects' : /^game-/.test(h) ? 'games' : h;
   if (PGS[p] && OFF('p_' + p)) return 'p_' + p;
   const m = h.match(/^parts-(\w+)$/),
@@ -36532,7 +36675,9 @@ function applyOff() {
   R.toggle('maint', OFF('maint') && !CMS.own);
   R.toggle('noch', OFF('c_chat'));
   R.toggle('noth', OFF('c_theme') && !CMS.own);
-  if (!CMS.own && offKey(location.hash.slice(1)) && !document.getElementById('offp') && !R.contains('booting'))
+  const k = offKey(location.hash.slice(1)),
+    f = document.getElementById('offp')?.offsetParent;
+  if (!CMS.own && !!k != !!f && !R.contains('booting') && !(f && location.hash.startsWith('#admin')))
     queueMicrotask(route);
   const b = $('ownb');
   b.hidden = !(CMS.own && OFF('maint'));
@@ -36540,7 +36685,7 @@ function applyOff() {
 function pOff(k) {
   const m = str(CMS.c.site.off?.msg, 300);
   $('pgb').innerHTML =
-    `<div id="offp"><svg viewBox="0 0 120 70" aria-hidden="true"><path d="M4 35h34M82 35h34" /><circle cx="42" cy="35" r="5"/><circle cx="78" cy="35" r="5"/><path d="M46 32l26-19"/></svg><h1>${k == 'maint' ? 'الموقع متوقف مؤقتًا' : 'هذا القسم متوقف مؤقتًا'}</h1><p class="ld">${esc(m) || (k == 'maint' ? 'نعمل على تحديثه. عد بعد قليل.' : 'أوقفه صاحب الموقع الآن، وبقية الأقسام تعمل.')}</p>${k == 'maint' ? '' : '<a class="b1" href="#">الصفحة الرئيسية</a>'}</div>`;
+    `<div id="offp">${k == 'maint' || k == 'p_lab' ? `<svg class="ofl" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="20" fill="#0b1730"/><path d="M28 22H50a28 28 0 1 1 0 56H28Z" fill="none" stroke="#fff" stroke-width="8"/><path class="ofw" pathLength="100" d="M8 51H40L47 34L56 64L62 51H93" fill="none" stroke="#21d4cf" stroke-width="6"/></svg><div class="ofn"><b dir="ltr">Decoding Arduino</b><span>م. إبراهيم خليل كامل</span></div>` : '<svg viewBox="0 0 120 70" aria-hidden="true"><path d="M4 35h34M82 35h34" /><circle cx="42" cy="35" r="5"/><circle cx="78" cy="35" r="5"/><path d="M46 32l26-19"/></svg>'}<h1>${k == 'maint' ? 'الموقع تحت الصيانة' : k == 'p_lab' ? 'المختبر تحت الصيانة' : 'هذا القسم متوقف مؤقتًا'}</h1><p class="ld">${esc(m) || (k == 'maint' ? 'نعدّل عليه الآن. ارجع بعد قليل.' : 'أوقفه صاحب الموقع الآن، وبقية الأقسام تعمل.')}</p>${k == 'maint' ? '' : '<a class="b1" href="#">الصفحة الرئيسية</a>'}</div>`;
 }
 let lastC = '';
 function applyAll() {
@@ -36589,6 +36734,30 @@ function refresh(why) {
     } else homeData();
   }
 }
+// هل أوقف صاحب الموقع شيئًا؟ الصفحة المفتوحة تعرف وحدها، والموقع العام يسأل خادم الامتحان
+let offAt = 0;
+async function offAsk() {
+  const far = !HOST && window.DA_EXAM;
+  if ((!far && !HOST?.local) || CMS.own || document.hidden || Date.now() - offAt < (far ? 3e5 : 25e3)) return;
+  offAt = Date.now();
+  try {
+    const r = await fetch((far || '') + '/state', { cache: 'no-store' });
+    if (!r.ok) throw 0;
+    const o = (await r.json()).off;
+    if (!o || typeof o != 'object' || CMS.own) return;
+    if (far) store.set('da-off', JSON.stringify(o));
+    offSet(o);
+  } catch {
+    offAt = 0; // نائم أو انقطع: نسأل في الدورة القادمة
+  }
+}
+function offSet(o) {
+  if (JSON.stringify(CMS.c.site.off || {}) == JSON.stringify(o)) return;
+  CMS.c = { ...CMS.c, site: { ...CMS.c.site, off: o } };
+  if (applyAll()) refresh('data');
+}
+setInterval(offAsk, 3e4);
+document.addEventListener('visibilitychange', offAsk);
 async function connect_() {
   let c0 = window.CONTENT;
   if (c0 && typeof c0 == 'object') {
@@ -36602,6 +36771,12 @@ async function connect_() {
   applyAll();
   if (!self.labhub?.use) {
     CMS.state = 'off';
+    if (window.DA_EXAM) {
+      try {
+        offSet(JSON.parse(store.get('da-off') || '{}'));
+      } catch {}
+      offAsk();
+    }
     refresh('same');
     return;
   }
@@ -36684,6 +36859,20 @@ function toast(m) {
   clearTimeout(ntT);
   ntT = setTimeout(() => (n.hidden = true), 3600);
 }
+// صورة لم تصل بسبب نت ضعيف أو خادم يعيد التشغيل: نطلبها ثلاث مرات قبل أن يبقى مكانها فارغًا
+document.addEventListener(
+  'error',
+  (e) => {
+    const t = e.target,
+      k = t.tagName == 'IMG' ? 'src' : t.tagName == 'image' ? 'href' : '',
+      u = k && (t.getAttribute(k) || '').split('?')[0],
+      n = +(t.dataset?.r || 0);
+    if (!u || n > 2 || !/^\/?[\w./-]+\.(webp|png|jpg|svg)$/.test(u)) return;
+    t.dataset.r = n + 1;
+    setTimeout(() => t.setAttribute(k, u + '?r=' + (n + 1)), 1200 * 3 ** n);
+  },
+  true,
+);
 
   // ---- قاموس اللوحة بالإنكليزية. {} مكان قيمة تتغير، وتُترجم هي أيضًا إذا كانت في القاموس
 // نص جديد في اللوحة يُضاف هنا، وإلا يفشل tests/panel_ui_test.py
@@ -37354,7 +37543,19 @@ const EN_ = {
  "يعمل خلف رابط HTTPS.": "Running behind an HTTPS address.",
  "يعمل على هذا الجهاز وشبكته فقط، والاتصال غير مشفر. للإنترنت اقرأ EXAM-AR.txt.": "Running on this device and its network only, and the connection is not encrypted. For the internet read EXAM-AR.txt.",
  "تشغيل وإيقاف": "Switches",
- "وضع الصيانة وإيقاف الصفحات من": "Maintenance mode and page switches are in",
+ "إيقاف صفحة أو قسم وحده من": "To stop one page or section, use",
+ "وضع الصيانة": "Maintenance mode",
+ "الموقع متوقف": "Site stopped",
+ "المختبر متوقف": "Lab stopped",
+ "الموقع يعمل": "Site running",
+ "الزوار يرون صفحة الصيانة بشعارك واسمك. أنت ترى الموقع كاملًا من رابط الإدارة، فعدّل براحتك.": "Visitors see the maintenance page with your logo and name. You still see the whole site from the admin link.",
+ "يرى الزوار صفحة فيها شعارك واسمك ورسالتك، وتبقى أنت ترى كل شيء من رابط الإدارة.": "Visitors see a page with your logo, name and message. You still see everything from the admin link.",
+ "الرسالة التي يراها الزائر": "Message for visitors",
+ "أوقف الموقع كله": "Stop the whole site",
+ "أوقف المختبر فقط": "Stop only the lab",
+ "شغّل الموقع": "Start the site",
+ "شغّل المختبر": "Start the lab",
+ "نعدّل عليه الآن. ارجع بعد قليل.": "We are working on it. Come back soon.",
  "، وفتح الامتحان وإغلاقه من": ", and opening or closing the exam is in",
  "النتائج": "Results",
  "محرك المحاكاة والتصحيح": "Simulation and grading engine",
@@ -41202,7 +41403,21 @@ function sCopies() {
 function sSystem() {
   stuLoad('admin-system', 'النظام', () => stu('system'), (r, b) => {
     const S = [['register', 'تسجيل حسابات جديدة', 'إذا أوقفته، تنشئ أنت حسابات الطلاب من صفحة الحسابات'], ['chat', 'المساعد', 'لا يعمل أثناء الامتحان في كل الأحوال'], ['certs', 'إصدار الشهادات', 'إيقافه لا يمس الشهادات الصادرة'], ['ident', 'تأكيد الهوية قبل الشهادة', 'إذا كان متوقفًا تصدر الشهادة وحدها بعد المستوى الخامس'], ['mailneed', 'تأكيد الإيميل قبل الامتحان', 'لا يبدأ الطالب قبل أن يكتب الرمز الذي وصله. يعمل فقط إذا كان إرسال الإيميل مربوطًا']];
-    b.innerHTML = `<div class="g2 shm"><div class="card"><h2>تشغيل وإيقاف</h2><ul class="swl">${S.map(([k, t, d]) => `<li><label class="swr"><span><b>${t}</b><small>${d}</small></span><input type="checkbox" role="switch" data-k="${k}"${r.now[k] ? ' checked' : ''}><i></i></label></li>`).join('')}</ul><p class="xsm">وضع الصيانة وإيقاف الصفحات من <a href="#admin-switch">الصفحات والأقسام</a>، وفتح الامتحان وإغلاقه من <a href="#admin-results">النتائج</a>.</p></div><div class="card"><h2>محرك المحاكاة والتصحيح</h2><p class="ld">كل ورقة تُفحص بالمحرك الذي بدأت به، حتى لو حدّثت الموقع بعدها.</p><ul class="vls">${r.engines.map((x) => `<li><div><b dir="ltr">${x.id}</b><small>أول تشغيل ${x.date}، ${x.papers} ورقة</small></div>${x.id == r.engine ? '<span class="bdg inf">الحالي</span>' : ''}</li>`).join('')}</ul></div><form class="card" id="ml"><h2>إرسال الإيميل</h2>${r.mail.on ? `<p><span class="bdg ${r.mail.err ? 'bad' : 'inf'}">${r.mail.err ? 'متعطل' : 'يعمل'}</span></p>${r.mail.err ? `<p class="xsm" role="alert">${esc(r.mail.err)}</p>` : ''}<p class="xsm"><span>رموز اليوم:</span> <bdi>${r.mail.sent} / ${r.mail.cap}</bdi></p><p class="xsm"><span>آخر رسالة:</span> <span>${when(r.mail.at)}</span></p><div class="xrw"><button class="b2" type="button" data-t>أرسل لي رسالة تجربة</button><button class="b2" type="button" data-o>أوقفه</button></div>` : '<p class="xsm">يرسل رمز "نسيت كلمة المرور" وتأكيد الإيميل وحده. الصق رابط السكربت من Google.</p><label>رابط السكربت<input class="fld" name="url" dir="ltr" required autocomplete="off" placeholder="https://script.google.com/macros/s/…/exec"></label><button class="b1">اربطه وجرّبه</button>'}</form><div class="card"><h2>الروابط</h2><p class="xsm">رابط الطلاب</p><p><a class="lnk" href="/" target="_blank" rel="noopener" dir="ltr" translate="no">${esc(location.origin)}/</a></p><p class="xsm">رابط الإدارة، لك ولفريقك فقط</p><p><bdi dir="ltr" translate="no">${esc(location.origin + location.pathname)}</bdi></p><p class="xsm">الطالب لا يرى أدوات الإدارة ولا تعمل من رابطه. لتغيير الرابط اكتب الاسم الجديد في ملف <bdi dir="ltr">admin-link.txt</bdi> بجانب القاعدة ثم أعد التشغيل.</p></div><div class="card"><h2>الاستضافة</h2><p class="ld">${r.origin ? 'يعمل خلف رابط HTTPS.' : 'يعمل على هذا الجهاز وشبكته فقط، والاتصال غير مشفر. للإنترنت اقرأ EXAM-AR.txt.'}</p>${r.cloud?.on ? (r.cloud.error ? `<p class="xsm" role="alert">حفظ البيانات متوقف: <bdi>${esc(r.cloud.error)}</bdi></p>` : `<p class="xsm">${r.cloud.at ? 'البيانات محفوظة في مستودع GitHub الخاص.' : 'لم تُحفظ البيانات بعد.'}</p>`) + (r.cloud.at ? `<p class="xsm"><span>آخر حفظ</span> <bdi dir="ltr">${new Date(r.cloud.at * 1000).toLocaleTimeString('en-GB')}</bdi></p>` : '') : ''}</div></div>`;
+    const M = r.off || {},
+      on = M.maint ? 'all' : M.p_lab ? 'lab' : '';
+    b.innerHTML = `<form class="card mnc${on ? ' on' : ''}" id="mn"><div class="mnh"><h2>وضع الصيانة</h2><span class="bdg ${on ? 'bad' : 'inf'}">${on == 'all' ? 'الموقع متوقف' : on ? 'المختبر متوقف' : 'الموقع يعمل'}</span></div><p class="ld">${on ? 'الزوار يرون صفحة الصيانة بشعارك واسمك. أنت ترى الموقع كاملًا من رابط الإدارة، فعدّل براحتك.' : 'يرى الزوار صفحة فيها شعارك واسمك ورسالتك، وتبقى أنت ترى كل شيء من رابط الإدارة.'}</p><label for="mn-t">الرسالة التي يراها الزائر</label><textarea class="fld" id="mn-t" rows="2" maxlength="300" placeholder="نعدّل عليه الآن. ارجع بعد قليل.">${esc(str(M.msg, 300))}</textarea><div class="xrw">${on ? `<button class="b1" data-w="">شغّل ${on == 'all' ? 'الموقع' : 'المختبر'}</button><button class="b2" data-w="${on}">احفظ الرسالة</button>` : '<button class="b1" data-w="all">أوقف الموقع كله</button><button class="b2" data-w="lab">أوقف المختبر فقط</button>'}</div></form><div class="g2 shm"><div class="card"><h2>تشغيل وإيقاف</h2><ul class="swl">${S.map(([k, t, d]) => `<li><label class="swr"><span><b>${t}</b><small>${d}</small></span><input type="checkbox" role="switch" data-k="${k}"${r.now[k] ? ' checked' : ''}><i></i></label></li>`).join('')}</ul><p class="xsm">إيقاف صفحة أو قسم وحده من <a href="#admin-switch">الصفحات والأقسام</a>، وفتح الامتحان وإغلاقه من <a href="#admin-results">النتائج</a>.</p></div><div class="card"><h2>محرك المحاكاة والتصحيح</h2><p class="ld">كل ورقة تُفحص بالمحرك الذي بدأت به، حتى لو حدّثت الموقع بعدها.</p><ul class="vls">${r.engines.map((x) => `<li><div><b dir="ltr">${x.id}</b><small>أول تشغيل ${x.date}، ${x.papers} ورقة</small></div>${x.id == r.engine ? '<span class="bdg inf">الحالي</span>' : ''}</li>`).join('')}</ul></div><form class="card" id="ml"><h2>إرسال الإيميل</h2>${r.mail.on ? `<p><span class="bdg ${r.mail.err ? 'bad' : 'inf'}">${r.mail.err ? 'متعطل' : 'يعمل'}</span></p>${r.mail.err ? `<p class="xsm" role="alert">${esc(r.mail.err)}</p>` : ''}<p class="xsm"><span>رموز اليوم:</span> <bdi>${r.mail.sent} / ${r.mail.cap}</bdi></p><p class="xsm"><span>آخر رسالة:</span> <span>${when(r.mail.at)}</span></p><div class="xrw"><button class="b2" type="button" data-t>أرسل لي رسالة تجربة</button><button class="b2" type="button" data-o>أوقفه</button></div>` : '<p class="xsm">يرسل رمز "نسيت كلمة المرور" وتأكيد الإيميل وحده. الصق رابط السكربت من Google.</p><label>رابط السكربت<input class="fld" name="url" dir="ltr" required autocomplete="off" placeholder="https://script.google.com/macros/s/…/exec"></label><button class="b1">اربطه وجرّبه</button>'}</form><div class="card"><h2>الروابط</h2><p class="xsm">رابط الطلاب</p><p><a class="lnk" href="/" target="_blank" rel="noopener" dir="ltr" translate="no">${esc(location.origin)}/</a></p><p class="xsm">رابط الإدارة، لك ولفريقك فقط</p><p><bdi dir="ltr" translate="no">${esc(location.origin + location.pathname)}</bdi></p><p class="xsm">الطالب لا يرى أدوات الإدارة ولا تعمل من رابطه. لتغيير الرابط اكتب الاسم الجديد في ملف <bdi dir="ltr">admin-link.txt</bdi> بجانب القاعدة ثم أعد التشغيل.</p></div><div class="card"><h2>الاستضافة</h2><p class="ld">${r.origin ? 'يعمل خلف رابط HTTPS.' : 'يعمل على هذا الجهاز وشبكته فقط، والاتصال غير مشفر. للإنترنت اقرأ EXAM-AR.txt.'}</p>${r.cloud?.on ? (r.cloud.error ? `<p class="xsm" role="alert">حفظ البيانات متوقف: <bdi>${esc(r.cloud.error)}</bdi></p>` : `<p class="xsm">${r.cloud.at ? 'البيانات محفوظة في مستودع GitHub الخاص.' : 'لم تُحفظ البيانات بعد.'}</p>`) + (r.cloud.at ? `<p class="xsm"><span>آخر حفظ</span> <bdi dir="ltr">${new Date(r.cloud.at * 1000).toLocaleTimeString('en-GB')}</bdi></p>` : '') : ''}</div></div>`;
+    $('mn').onsubmit = async (e) => {
+      e.preventDefault();
+      const w = e.submitter.dataset.w;
+      if (w && w != on && !(await exAsk((w == 'all' ? 'يرى الزوار صفحة الصيانة بدل الموقع كله.' : 'يرى الزوار صفحة الصيانة بدل المختبر.') + (r.open ? ' الآن ' + r.open + ' داخل الامتحان، ويكملون أوراقهم.' : ''), 'أوقفه'))) return;
+      busy(e.submitter, async () => {
+        const x = await stu('maint', { what: w, msg: $('mn-t').value.trim() });
+        CMS.c = { ...CMS.c, site: { ...CMS.c.site, off: x.off } };
+        applyAll();
+        toast(w == on ? 'حُفظت الرسالة' : w ? (w == 'lab' ? 'المختبر الآن تحت الصيانة' : 'الموقع الآن تحت الصيانة') : 'رجع يعمل للزوار');
+        sSystem();
+      });
+    };
     const ml = (a, d) => async () => {
       if (!LOCAL.me.mfa && !(await sMfa('mfa'))) return;
       const x = await stu(a, d);
