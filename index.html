@@ -33269,7 +33269,7 @@ async function exVer(to) {
     const f = await exForm('تأكيد الإيميل', [['code', 'الرمز من الرسالة']], 'أكّد', `<p class="xsm">أرسلنا رمزًا من ستة أرقام إلى <bdi dir="ltr">${esc(to)}</bdi>. ابحث في البريد غير المرغوب أيضًا.</p>${note}`);
     if (!f) return false;
     try {
-      await exApi('verify', { code: f.code });
+      await exApi('me_verify', { code: f.code });
       return true;
     } catch (e) {
       note = `<p class="xer" role="alert">${esc(e.message)}</p>`;
