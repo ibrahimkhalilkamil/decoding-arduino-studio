@@ -3587,6 +3587,15 @@ html.adm #ctb {
   color: #fff;
 }
 
+.pjw {
+  margin: 14px 0;
+  padding: 12px 16px;
+  border: 1px solid #e0a526;
+  border-radius: 12px;
+  background: color-mix(in srgb, #f5b82e 14%, var(--k1));
+  max-width: 62ch;
+}
+
 html.t-blue {
   --k0:#071329; --bg2:#0b1a34; --k1:#102240; --k2:#162e53; --k3:#1a3961;
   --gold:#57dbff; --gt:#67defc; --gold2:#aceeff; --nav:#071329f5; --mut:#b5c8e3;
@@ -35794,9 +35803,15 @@ function sampleDistance(q) {
         .join('')}<section><h2>دوائر أساسية</h2>${exG('')}</section>`;
     exW($('pgb'));
   }
+  // تنبيه يُقرأ قبل البناء، للمشاريع التي لا تكتبه في نصها
+  const PWARN = {
+    ecg: 'نموذج تعليمي، وليس للتشخيص. لا تعتمد على قراءته في قرار طبي، وشغّله من بطارية ما دامت اللواصق على الجسم.',
+    oximeter: 'نموذج تعليمي، وليس للتشخيص. لا تعتمد على قراءته في قرار طبي.',
+    centrifuge: 'لا تشغّله والغطاء مفتوح. وازن الأنابيب قبل كل تشغيل، وابتعد عنه حتى يقف تمامًا.',
+  };
   function pProject(p) {
     $('pgb').innerHTML =
-      `<p class="crm"><a href="#projects">المشاريع</a> / ${esc(p.g)}</p><div class="top1"><div><h1>${esc(p.t)}</h1><div class="en">${esc(p.en)}</div><p class="su">${esc(p.s)}</p><dl class="fx"><dt>اللوحة</dt><dd>${ltr(p.b)}</dd><dt>المكتبات</dt><dd>${esc(p.l) || 'بلا مكتبات'}</dd>${p.p ? `<dt>في الكتاب</dt><dd>صفحة ${p.p}</dd>` : ''}</dl>${CMS.own ? `<div class="ac" style="margin-top:18px"><a class="b2" href="#admin-project-${p.i}">${I('edit')}عدّل المشروع</a></div>` : ''}</div><div style="display:grid;gap:12px">${!p.m.length ? '<p class="projectPlaceholder">لا توجد صورة موثقة لهذا المشروع حالياً.</p>' : ''}${p.m.map((m) => `<div class="shot" style="height:auto;aspect-ratio:16/10"><img src="${m[0]}" alt="صورة المشروع"></div>`).join('')}</div></div>${p.n.length ? `<section><h2>قبل أن تبدأ</h2><ul class="nts">${p.n.map((n) => note2(n[0], n[1], n[0] == 'انتبه')).join('')}</ul></section>` : ''}<section><div class="g2"><div><h2 style="margin-bottom:12px">التوصيل</h2><table><thead><tr><th>القطعة وطرفها</th><th>إلى</th></tr></thead><tbody>${p.w.map((r) => `<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join('')}</tbody></table></div>${p.r.length ? `<div><h2 style="margin-bottom:12px">خطوات التشغيل</h2><ol style="margin:0;padding-inline-start:1.4em;display:grid;gap:10px">${p.r.map((r) => `<li>${esc(r)}</li>`).join('')}</ol></div>` : ''}</div></section><section><h2>الكود</h2><div style="display:grid;gap:14px">${p.code.map((c, i) => code(ltr(c[0]), c[1], 'c' + i)).join('')}</div></section>`;
+      `<p class="crm"><a href="#projects">المشاريع</a> / ${esc(p.g)}</p><div class="top1"><div><h1>${esc(p.t)}</h1><div class="en">${esc(p.en)}</div><p class="su">${esc(p.s)}</p>${PWARN[p.i] ? `<p class="pjw" role="note">${PWARN[p.i]}</p>` : ''}<dl class="fx"><dt>اللوحة</dt><dd>${ltr(p.b)}</dd><dt>المكتبات</dt><dd>${esc(p.l) || 'بلا مكتبات'}</dd>${p.p ? `<dt>في الكتاب</dt><dd>صفحة ${p.p}</dd>` : ''}</dl>${CMS.own ? `<div class="ac" style="margin-top:18px"><a class="b2" href="#admin-project-${p.i}">${I('edit')}عدّل المشروع</a></div>` : ''}</div><div style="display:grid;gap:12px">${!p.m.length ? '<p class="projectPlaceholder">لا توجد صورة موثقة لهذا المشروع حالياً.</p>' : ''}${p.m.map((m) => `<div class="shot" style="height:auto;aspect-ratio:16/10"><img src="${m[0]}" alt="صورة المشروع"></div>`).join('')}</div></div>${p.n.length ? `<section><h2>قبل أن تبدأ</h2><ul class="nts">${p.n.map((n) => note2(n[0], n[1], n[0] == 'انتبه')).join('')}</ul></section>` : ''}<section><div class="g2"><div><h2 style="margin-bottom:12px">التوصيل</h2><table><thead><tr><th>القطعة وطرفها</th><th>إلى</th></tr></thead><tbody>${p.w.map((r) => `<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join('')}</tbody></table></div>${p.r.length ? `<div><h2 style="margin-bottom:12px">خطوات التشغيل</h2><ol style="margin:0;padding-inline-start:1.4em;display:grid;gap:10px">${p.r.map((r) => `<li>${esc(r)}</li>`).join('')}</ol></div>` : ''}</div></section><section><h2>الكود</h2><div style="display:grid;gap:14px">${p.code.map((c, i) => code(ltr(c[0]), c[1], 'c' + i)).join('')}</div></section>`;
   }
   function pBook() {
     const cov = $('home').querySelector('.bk img').src;
