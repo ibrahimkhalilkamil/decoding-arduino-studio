@@ -4056,6 +4056,8 @@ html:is(.sub,.maint) #hsf{display:none}
 .xac{flex-wrap:wrap;min-width:320px}
 .xcl+p,section+.xsm{margin-top:36px}
 
+.xacg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:20px;margin:28px 0;align-items:start}#pgb .xacg section{margin:0}.xacg .xer[hidden]{display:none}.xmx{max-width:520px;margin-top:24px}.xacg .xap{margin:0}#xme .i,#xme svg{width:20px;height:20px}
+
 </style><style>
 #lab {
   height: 100%;
@@ -7880,6 +7882,31 @@ html.stu .card.svx .b1 {
   background: #fff;
   color: #a3161a;
   box-shadow: none;
+}
+
+.uak {
+  margin: 14px 0 18px !important;
+}
+.uak ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.uak li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 0;
+  border-top: 1px solid var(--ln);
+}
+.uak small {
+  display: block;
+  color: var(--mut);
+}
+.uak p {
+  margin: 4px 0 0;
 }
 /* ألوان اللوحة: كحلي وأزرق وتركوازي. لا تتبع مظهر الموقع */
 html.adm.t-adm {
@@ -32943,6 +32970,7 @@ function pExam(h) {
   }
   clearInterval(EXM.tick);
   document.documentElement.classList.remove('exon');
+  if (h == 'account') return void exMe();
   if (h.startsWith('verify')) return exVerify(h.slice(7));
   exHome();
   exLoad();
@@ -33013,14 +33041,14 @@ function exSide() {
   if (!s) return '<div class="xcd"><p>جارٍ الاتصال بالخادم…</p></div>';
   if (!s.user)
     return EXM.old
-      ? `<form class="xcd" id="xlg"><h2>الدخول</h2><label>الإيميل<input class="fld" id="xu" dir="ltr" inputmode="email" autocapitalize="none" autocomplete="username" required maxlength="120"></label><label>كلمة المرور<input class="fld" id="xp" type="password" autocomplete="current-password" required></label><button class="b1" type="submit" value="login">دخول</button><button class="b2" type="button" id="xsw">حساب جديد</button><p id="xer" class="xer" role="alert" hidden></p></form>`
+      ? `<form class="xcd" id="xlg"><h2>الدخول</h2><label>الإيميل<input class="fld" id="xu" dir="ltr" inputmode="email" autocapitalize="none" autocomplete="username" required maxlength="120"></label><label>كلمة المرور<input class="fld" id="xp" type="password" autocomplete="current-password" required></label><button class="b1" type="submit" value="login">دخول</button><button class="b2" type="button" id="xsw">حساب جديد</button><button class="lk" type="button" id="xfg">نسيت كلمة المرور؟</button><p class="xsm" id="xfm" role="status" hidden></p><p id="xer" class="xer" role="alert" hidden></p></form>`
       : `<form class="xcd" id="xlg"><h2>حساب جديد</h2><label>الاسم الكامل، كما يُطبع في الشهادة<input class="fld" id="xf" autocomplete="name" required maxlength="60" placeholder="علي حسن محمد"></label><label>الإيميل<input class="fld" id="xu" type="email" dir="ltr" autocomplete="email" required maxlength="120"></label><label>كلمة المرور، 10 أحرف على الأقل<input class="fld" id="xp" type="password" autocomplete="new-password" required minlength="10" maxlength="128"></label><button class="b1" type="submit" value="register">سجّل وابدأ</button><button class="b2" type="button" id="xsw">عندي حساب</button><p id="xer" class="xer" role="alert" hidden></p></form>`;
   if (s.mfa)
     return `<form class="xcd" id="xmc"><h2>رمز التحقق</h2><p class="xsm">افتح تطبيق المصادقة واكتب الرمز، أو اكتب رمز استرداد. قبلها يعمل حسابك كحساب طالب.</p><label>الرمز<input class="fld" id="xm" dir="ltr" autocomplete="one-time-code" autocapitalize="characters" maxlength="14" required></label><div class="xrw"><button class="b1">تأكيد</button><button class="b2" type="button" id="xout">خروج</button></div><p id="xer" class="xer" role="alert" hidden></p></form>`;
   if (s.change)
     return `<form class="xcd" id="xnp"><h2>اختر كلمة مرور جديدة</h2><p class="xsm">دخلت بكلمة مؤقتة أعطاك إياها الأستاذ. لا يفتح الامتحان قبل تغييرها.</p><label>كلمة المرور الجديدة<input class="fld" id="xp2" type="password" autocomplete="new-password" required minlength="10"></label><button class="b1">احفظها</button><p id="xer" class="xer" role="alert" hidden></p></form>`;
   const won = s.levels.filter((l) => l.won).length;
-  return `<div class="xcd"><div class="xhd"><div><h2>${esc(s.full || s.user)}</h2><p class="xsm">${won ? `اجتزت ${won} من 5` : s.levels.some((l) => l.tries) ? 'لم تجتز المستوى 1 بعد' : 'لم تبدأ بعد'}</p></div><button class="b2 sm" id="xout">خروج</button></div>${
+  return `<div class="xcd"><div class="xhd"><div><h2>${esc(s.full || s.user)}</h2><p class="xsm">${won ? `اجتزت ${won} من 5` : s.levels.some((l) => l.tries) ? 'لم تجتز المستوى 1 بعد' : 'لم تبدأ بعد'}</p></div><button class="b2 sm" id="xout">خروج</button></div><a class="b2" href="#account" id="xme">${exI('user')}حسابي وإعداداتي</a>${
     s.full
       ? ''
       : `<label>اسمك الكامل كما يظهر في الشهادة<input class="fld" id="xf" maxlength="60" autocomplete="name" placeholder="مثال: علي حسن محمد"></label>`
@@ -33122,6 +33150,13 @@ function exHome() {
     LOCAL.wait = LOCAL.me = null;
     await exLoad();
   });
+  on('xfg', async () => {
+    const f = await exForm('نسيت كلمة المرور', [['email', 'إيميلك المسجل في الموقع', $('xu').value.trim(), 'email']], 'أرسل الطلب', '<p class="xsm">يصل طلبك إلى الإدارة، وترسل لك كلمة مرور مؤقتة على هذا الإيميل.</p>');
+    if (!f) return;
+    const r = await exApi('forgot', { email: f.email });
+    $('xer') && ($('xer').hidden = true);
+    if ($('xfm')) ($('xfm').hidden = false), ($('xfm').textContent = r.text);
+  });
   on('xow', exTeacher);
   on('xlr', () => exResult(EXM.s.last));
   on('xdm', exDemo);
@@ -33195,6 +33230,60 @@ function exCert(c) {
   };
   scrollTo(0, 0);
   $('xpr').onclick = () => certPrint(c);
+}
+// ---- حساب الطالب: يرى بياناته ويعدّلها
+async function exMe() {
+  const H = (b) => ($('pgb').innerHTML = `<div class="xam"><p class="crm0"><a href="#exam">الامتحان</a> / حسابي</p><h1>حسابي</h1>${b}</div>`),
+    at = () => location.hash == '#account';
+  if (window.DA_EXAM && !HOST) {
+    H(`<div class="xcd xmx"><p>حسابك في صفحة الامتحان.</p><a class="b1" id="xgo" href="${esc(window.DA_EXAM)}/#account">افتح حسابي</a><p class="xsm" id="xgs" role="status" hidden></p></div>`);
+    return void ($('xgo').onclick = exGo);
+  }
+  H('<p class="ld">جارٍ التحميل…</p>');
+  let m;
+  try {
+    m = await exApi('me');
+  } catch (e) {
+    if (at()) H(`<div class="xcd xmx"><p>${e.off ? esc(e.message) : 'ادخل بحسابك أولًا لترى إعداداتك.'}</p>${e.status == 400 && !/الجلسة/.test(e.message) ? `<p class="xsm">${esc(e.message)}</p>` : ''}<a class="b1" href="#exam">صفحة الامتحان</a></div>`);
+    return;
+  }
+  const draw = (done) => {
+    if (!at()) return;
+    H(`${done ? `<p class="xap" role="status">${esc(done)}</p>` : ''}<div class="xacg"><section class="xcd"><h2>بياناتي</h2><dl class="xdl"><dt>الاسم</dt><dd>${esc(m.full || 'لم تكتبه بعد')}</dd><dt>الإيميل</dt><dd><bdi dir="ltr">${esc(m.email || 'غير مسجل')}</bdi></dd><dt>اسم المستخدم</dt><dd><bdi dir="ltr">${esc(m.user)}</bdi></dd>${m.created ? `<dt>تاريخ التسجيل</dt><dd>${new Date(m.created * 1000).toLocaleDateString('ar-IQ-u-nu-latn', { dateStyle: 'medium' })}</dd>` : ''}<dt>أوراق سلّمتها</dt><dd>${m.papers}</dd>${m.classes.length ? `<dt>صفي</dt><dd>${m.classes.map(esc).join('، ')}</dd>` : ''}</dl><a class="b2" href="#exam">نتائجي وشهادتي</a></section>
+<form class="xcd" data-f="me_name"><h2>الاسم في الشهادة</h2>${m.ask ? `<p class="xap">طلبت تعديله إلى <b>${esc(m.ask)}</b>، وينتظر موافقة الإدارة. <button class="lk" type="button" id="xan">ألغِ الطلب</button></p>` : m.last ? `<p class="xap">${m.last.ok ? 'وافقت الإدارة على اسمك الجديد' : `لم توافق الإدارة على الاسم ${esc(m.last.body)}`}${m.last.why ? '. السبب: ' + esc(m.last.why) : ''}</p>` : ''}<p class="xsm">${m.fixed ? 'بدأت الامتحان، فتعديل الاسم يحتاج موافقة الإدارة.' : 'عدّله الآن إذا فيه خطأ. بعد أول امتحان يحتاج التعديل موافقة الإدارة.'}</p><label>الاسم الكامل<input class="fld" name="full" required maxlength="60" autocomplete="name" value="${esc(m.ask || m.full)}"></label><button class="b1">${m.fixed ? 'أرسل الطلب' : 'احفظ الاسم'}</button><p class="xer" role="alert" hidden></p></form>
+<form class="xcd" data-f="me_email"><h2>الإيميل</h2><p class="xsm">تدخل به إلى حسابك، وتصلك عليه كلمة المرور المؤقتة إذا نسيت كلمتك. تأكد أنه صحيح.</p><label>الإيميل الجديد<input class="fld" name="email" type="email" dir="ltr" required maxlength="120" autocomplete="email"></label><label>كلمة المرور الحالية<input class="fld" name="old" type="password" required maxlength="128" autocomplete="current-password"></label><button class="b1">احفظ الإيميل</button><p class="xer" role="alert" hidden></p></form>
+<form class="xcd" data-f="me_pass"><h2>كلمة المرور</h2><p class="xsm">بعد التغيير يخرج حسابك من كل الأجهزة الأخرى${m.others ? `، وعددها الآن ${m.others}` : ''}.</p><input type="text" name="u" value="${esc(m.email || m.user)}" autocomplete="username" hidden><label>كلمة المرور الحالية<input class="fld" name="old" type="password" required maxlength="128" autocomplete="current-password"></label><label>الجديدة، 10 أحرف على الأقل<input class="fld" name="password" type="password" required minlength="10" maxlength="128" autocomplete="new-password"></label><label>أعد كتابة الجديدة<input class="fld" name="again" type="password" required maxlength="128" autocomplete="new-password"></label><button class="b1">غيّر كلمة المرور</button><p class="xer" role="alert" hidden></p></form></div><div class="xrw"><button class="b2" id="xmo">تسجيل الخروج</button></div>`);
+    for (const f of $('pgb').querySelectorAll('[data-f]'))
+      f.onsubmit = async (e) => {
+        e.preventDefault();
+        const a = f.dataset.f,
+          { u, again, ...d } = Object.fromEntries(new FormData(f)),
+          b = f.querySelector('.b1'),
+          x = f.querySelector('.xer');
+        x.hidden = true;
+        try {
+          if (a == 'me_pass' && again != d.password) throw Error('الكلمتان الجديدتان غير متطابقتين');
+          b.disabled = true;
+          const was = m.fixed;
+          m = await exApi(a, d);
+          EXM.s = null;
+          draw(a == 'me_name' ? (was ? 'وصل طلبك إلى الإدارة' : 'حُفظ اسمك') : a == 'me_email' ? 'حُفظ إيميلك. ادخل به من الآن' : 'تغيرت كلمة المرور');
+          scrollTo(0, 0);
+        } catch (e) {
+          b.disabled = false;
+          x.textContent = e.message;
+          x.hidden = false;
+        }
+      };
+    if ($('xan')) $('xan').onclick = async () => ((m = await exApi('me_cancel').catch(() => m)), draw('أُلغي الطلب'));
+    $('xmo').onclick = async () => {
+      await exApi('logout', {}, '/campus').catch(() => {});
+      delete exSt.daSession;
+      LOCAL.wait = LOCAL.me = EXM.s = null;
+      location.hash = 'exam';
+    };
+  };
+  draw();
 }
 function exVerify(code) {
   $('pgb').innerHTML = `<div class="xam xvf"><h1>التحقق من شهادة</h1><p class="ld">اكتب رمز التحقق المطبوع أسفل الشهادة.</p><form id="xvr" class="xrw"><input class="fld" id="xvc" dir="ltr" maxlength="20" required value="${esc(code)}" aria-label="رمز التحقق" autocomplete="off"><button class="b1">تحقق</button></form><div id="xvo" aria-live="polite"></div></div>`;
@@ -37674,6 +37763,22 @@ const EN_ = {
 const ENT_ = [
   ["لها نموذج بمكتبتها {}. ما تكتبه هنا شرح إضافي.", "Has a model using its own library, {}. What you write here is extra explanation."],
 ["{} قطعة اختُبرت وتنتظر الاعتماد العلمي", "{} tested parts await approval"],
+["طلبات الطلاب", "Student requests"],
+["يطلب تعديل اسمه إلى:", "Asks to change their name to:"],
+["نسي كلمة المرور", "Forgot their password"],
+["وافق", "Approve"],
+["أعطه كلمة مؤقتة", "Give a temporary password"],
+["ارفض", "Reject"],
+["رفض الطلب", "Reject the request"],
+["السبب، يراه الطالب", "Reason, shown to the student"],
+["تغير الاسم", "Name changed"],
+["رُفض الطلب", "Request rejected"],
+["شهادته ما زالت بالاسم القديم. أعد إصدارها بالاسم الجديد؟ القديمة تُلغى ويتغير رقمها ورمزها.", "The certificate still has the old name. Reissue it with the new one? The old one is cancelled, and its number and code change."],
+["لاحقًا", "Later"],
+["صدرت الشهادة بالاسم الجديد", "Certificate issued with the new name"],
+["أرسلها على إيميله", "Send it to their email"],
+["غيّر اسمك أو إيميلك أو كلمة المرور", "Change your name, email or password"],
+["{} طلب من الطلاب", "{} student request(s)"],
 ["توقف حفظ البيانات. نتائج الطلاب الجديدة قد تضيع إذا نام الخادم", "Saving has stopped. New student results may be lost if the server sleeps"],
 ["نزّل نسخة كاملة الآن، ثم افحص رمز GitHub في Render", "Download a full copy now, then check the GitHub token in Render"],
 ["آخر حفظ ناجح:", "Last successful save:"],
@@ -38313,7 +38418,7 @@ const TOP = {
   me: (b) => {
     const m = (HOST?.local && LOCAL.me) || null,
       w = who_(),
-      d = pop(b, `<div class="mhd">${face(w)}<div><b translate="no">${esc(w.n)}</b><small>${esc(w.r)}</small></div></div>${m ? `<p class="${m.mfa ? 'ok' : 'no'}">${m.mfa ? `التحقق بخطوتين مفعّل. رموز الاسترداد الباقية: ${m.codes}` : 'التحقق بخطوتين غير مفعّل'}</p><button data-m="face">${I('user')}<span>${m.pic ? 'غيّر صورتك' : 'أضف صورتك'}</span></button>${m.pic ? `<button data-m="faceX">${I('trash')}<span>احذف صورتك</span></button>` : ''}${m.mfa ? `<button data-m="codes">${I('shield')}<span>رموز استرداد جديدة</span></button><button data-m="move">${I('phone')}<span>انقل التحقق إلى هاتف آخر</span></button>` : `<button data-m="mfa">${I('shield')}<span>فعّل التحقق بخطوتين</span></button>`}` : ''}<button class="sml" data-top="add">${I('plus')}<span>إضافة</span></button><button class="sml" data-top="dark">${I(ADM.dark ? 'sun' : 'moon')}<span>${ADM.dark ? 'الوضع النهاري' : 'الوضع الليلي'}</span></button><a href="#">${I('eye')}<span>شاهد الموقع</span></a>${HOST ? `<button data-out>${I('out')}<span>خروج</span></button>` : ''}`, 'mn');
+      d = pop(b, `<div class="mhd">${face(w)}<div><b translate="no">${esc(w.n)}</b><small>${esc(w.r)}</small></div></div>${m ? `<a href="/#account">${I('user')}<span>غيّر اسمك أو إيميلك أو كلمة المرور</span></a><p class="${m.mfa ? 'ok' : 'no'}">${m.mfa ? `التحقق بخطوتين مفعّل. رموز الاسترداد الباقية: ${m.codes}` : 'التحقق بخطوتين غير مفعّل'}</p><button data-m="face">${I('user')}<span>${m.pic ? 'غيّر صورتك' : 'أضف صورتك'}</span></button>${m.pic ? `<button data-m="faceX">${I('trash')}<span>احذف صورتك</span></button>` : ''}${m.mfa ? `<button data-m="codes">${I('shield')}<span>رموز استرداد جديدة</span></button><button data-m="move">${I('phone')}<span>انقل التحقق إلى هاتف آخر</span></button>` : `<button data-m="mfa">${I('shield')}<span>فعّل التحقق بخطوتين</span></button>`}` : ''}<button class="sml" data-top="add">${I('plus')}<span>إضافة</span></button><button class="sml" data-top="dark">${I(ADM.dark ? 'sun' : 'moon')}<span>${ADM.dark ? 'الوضع النهاري' : 'الوضع الليلي'}</span></button><a href="#">${I('eye')}<span>شاهد الموقع</span></a>${HOST ? `<button data-out>${I('out')}<span>خروج</span></button>` : ''}`, 'mn');
     d.onclick = (e) => {
       const k = e.target.closest('[data-m]')?.dataset.m;
       if (k) popX(), k.startsWith('face') ? sFace(k) : sMfa(k);
@@ -38380,6 +38485,7 @@ const NT = {
   held: (x) => `${x.n} شهادة معلّقة`,
   ident: (x) => `${x.n} طالب أكمل المستويات وهويته غير مؤكدة`,
   proof: (x) => `${x.n} قطعة اختُبرت وتنتظر الاعتماد العلمي`,
+  asks: (x) => `${x.n} طلب من الطلاب`,
   drill: (x) => 'فشل فحص نسخة احتياطية: ' + x.x,
   review: (x) => `${x.n} سؤال ينتظر الاعتماد`,
   fix: (x) => `${x.n} سؤال رجع إليك للتصحيح`,
@@ -40433,11 +40539,35 @@ const SU = { q: '', state: '', page: 0 };
 function sUsers() {
   stuLoad('admin-users', 'المستخدمون', () => stu('users', SU), (r, b) => {
     if (!$('u-q')) {
-      b.innerHTML = `<div class="tlb"><label class="qx"><span class="vh">بحث</span>${I('search')}<input class="fld" id="u-q" type="search" placeholder="ابحث بالاسم أو الحساب" value="${esc(SU.q)}"></label><select class="fld" id="u-s" aria-label="الحالة">${opt([['', 'كل الحسابات'], ['ok', 'هويته مؤكدة'], ['never', 'لم يدخل بعد'], ['off', 'الموقوفة']], SU.state)}</select></div><div id="u-t"></div>`;
+      b.innerHTML = `<div class="tlb"><label class="qx"><span class="vh">بحث</span>${I('search')}<input class="fld" id="u-q" type="search" placeholder="ابحث بالاسم أو الحساب" value="${esc(SU.q)}"></label><select class="fld" id="u-s" aria-label="الحالة">${opt([['', 'كل الحسابات'], ['ok', 'هويته مؤكدة'], ['never', 'لم يدخل بعد'], ['off', 'الموقوفة']], SU.state)}</select></div><div id="u-a"></div><div id="u-t"></div>`;
       let t;
       $('u-q').oninput = (e) => ((SU.q = e.target.value), (SU.page = 0), clearTimeout(t), (t = setTimeout(sUsers, 250)));
       $('u-s').onchange = (e) => ((SU.state = e.target.value), (SU.page = 0), sUsers());
     }
+    $('u-a').innerHTML = r.asks.length
+      ? `<section class="card uak"><h2>طلبات الطلاب</h2><ul>${r.asks.map((x) => `<li><div><b>${esc(x.full)}</b><small><bdi dir="ltr">${esc(x.email || x.name)}</bdi>، ${when(x.stamp)}</small><p>${x.kind == 'name' ? `<span>يطلب تعديل اسمه إلى:</span> <b>${esc(x.body)}</b>` : '<span>نسي كلمة المرور</span>'}</p></div><div class="xrw"><button class="b1 sm" data-ok="${x.id}">${x.kind == 'name' ? 'وافق' : 'أعطه كلمة مؤقتة'}</button><button class="b2 sm" data-no="${x.id}">ارفض</button></div></li>`).join('')}</ul></section>`
+      : '';
+    $('u-a').onclick = (e) => {
+      const b = e.target.closest('[data-ok],[data-no]'),
+        x = b && r.asks.find((x) => x.id == (b.dataset.ok || b.dataset.no));
+      if (!x) return;
+      busy(b, async () => {
+        const ok = !!b.dataset.ok;
+        let why = '';
+        if (!ok) {
+          const f = await exForm('رفض الطلب', [['why', x.kind == 'name' ? '?السبب، يراه الطالب' : '?السبب، يُحفظ في السجل']], 'ارفض');
+          if (!f) return;
+          why = f.why;
+        }
+        const p = await stu('ask', { id: x.id, ok, why });
+        if (p.password) sPass([[x.email || x.name, x.full, p.password]], x.email);
+        else toast(ok ? 'تغير الاسم' : 'رُفض الطلب');
+        if (ok && x.kind == 'name' && x.cert && may('exams') && (await exAsk('شهادته ما زالت بالاسم القديم. أعد إصدارها بالاسم الجديد؟ القديمة تُلغى ويتغير رقمها ورمزها.', 'أعد إصدارها', 'لاحقًا'))) await exApi('reissue', { name: x.name, why: 'تعديل الاسم بطلب الطالب' }), toast('صدرت الشهادة بالاسم الجديد');
+        ADM.at = 0;
+        noteLoad(1);
+        sUsers();
+      });
+    };
     const n = Math.ceil(r.total / 50);
     $('u-t').innerHTML = r.items.length
       ? `<div class="tbw"><table class="s-tb"><thead><tr><th>الحساب</th><th>الجامعة والقسم</th><th>آخر دخول</th><th>أوراق</th><th>الحالة</th></tr></thead><tbody>${r.items.map((x) => `<tr><td><button class="s-lk" data-u="${esc(x.name)}"><b>${esc(x.full || x.name)}</b></button>${x.full ? `<small dir="ltr">${esc(x.name)}</small>` : ''}</td><td>${esc([x.uni, x.dept, x.stage].filter(Boolean).join('، ')) || '<span class="s-mu">غير مسجل</span>'}</td><td>${x.last ? when(x.last) : 'لم يدخل'}</td><td>${x.tries}</td><td>${x.off ? '<span class="bdg bad">موقوف</span>' : x.online ? '<span class="bdg inf">متصل</span>' : x.cert ? '<span class="bdg gld">له شهادة</span>' : '<span class="bdg">فعّال</span>'}</td></tr>`).join('')}</tbody></table></div>${n > 1 ? `<div class="s-pg"><button class="b2 sm" data-p="${r.page - 1}" ${r.page ? '' : 'disabled'}>السابق</button><span>${r.page + 1} من ${n}</span><button class="b2 sm" data-p="${r.page + 1}" ${r.page + 1 < n ? '' : 'disabled'}>التالي</button></div>` : ''}<p class="xsm">${r.total} حساب. أعضاء الفريق في صفحة الفريق.</p>`
@@ -40465,8 +40595,8 @@ function sUsers() {
       fileSave('accounts.csv', new Blob([csv([['الحساب', 'الاسم', 'الجامعة', 'القسم الدراسي', 'المرحلة', 'آخر دخول', 'أوراق', 'له شهادة', 'موقوف'], ...R.map((x) => [x.name, x.full, x.uni, x.dept, x.stage, x.last ? new Date(x.last * 1000).toISOString() : '', x.tries, x.cert ? 'نعم' : '', x.off ? 'نعم' : ''])])], { type: 'text/csv' }));
     });
 }
-const sPass = (L) => {
-  const d = dlg(`<h2>${L.length == 1 ? 'كلمة المرور المؤقتة' : 'كلمات المرور المؤقتة'}</h2><p class="xsm">تظهر هذه المرة فقط. يختار صاحب الحساب كلمة جديدة عند أول دخول.</p><div class="tbw"><table class="s-tb"><tbody>${L.map((x) => `<tr><td dir="ltr">${esc(x[0])}</td><td>${esc(x[1] || '')}</td><td><b class="cd1" dir="ltr">${esc(x[2])}</b></td></tr>`).join('')}</tbody></table></div><div class="xrw"><button class="b1" data-s>${I('down')}نزّلها CSV</button><button class="b2" data-x>إغلاق</button></div>`);
+const sPass = (L, mail) => {
+  const d = dlg(`<h2>${L.length == 1 ? 'كلمة المرور المؤقتة' : 'كلمات المرور المؤقتة'}</h2><p class="xsm">تظهر هذه المرة فقط. يختار صاحب الحساب كلمة جديدة عند أول دخول.</p><div class="tbw"><table class="s-tb"><tbody>${L.map((x) => `<tr><td dir="ltr">${esc(x[0])}</td><td>${esc(x[1] || '')}</td><td><b class="cd1" dir="ltr">${esc(x[2])}</b></td></tr>`).join('')}</tbody></table></div><div class="xrw"><button class="b1" data-s>${I('down')}نزّلها CSV</button>${mail ? `<a class="b2" href="mailto:${encodeURIComponent(mail)}?subject=${encodeURIComponent('كلمة المرور المؤقتة | Decoding Arduino')}&body=${encodeURIComponent(`كلمة المرور المؤقتة: ${L[0][2]}\n\nادخل بها من ${location.origin}/#exam ثم اختر كلمة جديدة.`)}">أرسلها على إيميله</a>` : ''}<button class="b2" data-x>إغلاق</button></div>`);
   d.querySelector('[data-s]').onclick = () => fileSave('new-accounts.csv', new Blob([csv([['الحساب', 'الاسم', 'كلمة المرور المؤقتة'], ...L])], { type: 'text/csv' }));
 };
 function sImport() {
@@ -40998,7 +41128,7 @@ function sImages(h, keep) {
       if (k) return () => pOff(k);
     }
     if (h == 'admin' || h.startsWith('admin-')) return () => pAdmin(h);
-    if (h == 'exam' || /^verify(-|$)/.test(h)) return () => pExam(h);
+    if (h == 'exam' || h == 'account' || /^verify(-|$)/.test(h)) return () => pExam(h);
     if (h == 'parts') return pParts;
     let m = h.match(/^parts-(\w+)$/);
     if (m && (SEC[m[1]] || m[1] == 'sens'))
@@ -41072,7 +41202,7 @@ function sImages(h, keep) {
         ? 'parts'
         : h.startsWith('board')
           ? 'boards'
-          : h.startsWith('verify')
+          : h.startsWith('verify') || h == 'account'
             ? 'exam'
             : h.startsWith('project')
             ? 'projects'
