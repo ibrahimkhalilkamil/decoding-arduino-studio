@@ -3174,6 +3174,9 @@ html.lab #ctb,
 html.adm #ctb {
   display: none !important;
 }
+#ctb.away {
+  visibility: hidden;
+}
 #cto {
   border-radius: 26px;
   min-height: 52px;
@@ -7860,6 +7863,23 @@ dialog .afr label em {
 }
 dialog .afr label {
   align-self: start;
+}
+
+html.stu .card.svx {
+  background: #a3161a;
+  border-color: #a3161a;
+  color: #fff;
+  margin-bottom: 18px !important;
+}
+html.stu .card.svx h2,
+html.stu .card.svx p {
+  color: #fff;
+}
+html.stu .card.svx .b1 {
+  margin-top: 12px;
+  background: #fff;
+  color: #a3161a;
+  box-shadow: none;
 }
 /* ألوان اللوحة: كحلي وأزرق وتركوازي. لا تتبع مظهر الموقع */
 html.adm.t-adm {
@@ -32877,8 +32897,10 @@ const exLink = (l) => {
 };
 
 // ---- الشهادة
+// الاستضافة المجانية تنام، فرمز QR يفتح الموقع العام. وهو يوقظ الخادم وينتقل إليه
+const EX_SITE = 'https://ibrahimkhalilkamil.github.io/decoding-arduino-studio/';
 function certHtml(c) {
-  const url = /^https:/.test(location.protocol) ? location.origin + pubPath() + '#verify-' + c.code : '';
+  const url = /^https:/.test(location.protocol) ? (/\.onrender\.com$/.test(location.hostname) ? EX_SITE : location.origin + pubPath()) + '#verify-' + c.code : '';
   let qr = '';
   if (url && c.code) {
     const q = qrcode(0, 'M');
@@ -33179,6 +33201,15 @@ function exVerify(code) {
   const go = async () => {
     const o = $('xvo');
     o.textContent = 'جارٍ البحث…';
+    if (window.DA_EXAM && !HOST) {
+      const v = $('xvc').value.trim().toUpperCase().replace(/[^A-Z0-9-]/g, '');
+      o.textContent = 'نتصل بسجل الشهادات. قد يأخذ دقيقة، والنتيجة تفتح وحدها.';
+      const ok = await exWake();
+      if (!o.isConnected) return; // ترك الصفحة وهو ينتظر
+      if (ok) return void (location.href = window.DA_EXAM + '/#verify-' + v);
+      o.innerHTML = '<div class="xcd bad"><p>لم يرد الخادم. تأكد من الاتصال واضغط "تحقق" مرة أخرى.</p></div>';
+      return;
+    }
     try {
       const { cert: c } = await exApi('verify', { code: $('xvc').value });
       o.innerHTML = !c
@@ -36049,6 +36080,28 @@ document.body.insertAdjacentHTML(
   'beforeend',
   `<div id="ctb" hidden><div id="ctl" class="fl" hidden></div><button class="b1" id="cto" aria-expanded="false">${I('chat')}<span>راسلنا</span></button></div>`,
 );
+// يختفي زر المراسلة وهو فوق زر آخر، ويرجع بعد التمرير
+let ctT = 0;
+const ctGo = () => {
+  ctT ||= requestAnimationFrame(() => {
+    ctT = 0;
+    const c = $('ctb');
+    if (c.hidden || !$('ctl').hidden) return c.classList.remove('away');
+    const a = $('cto').getBoundingClientRect();
+    c.classList.toggle(
+      'away',
+      [...document.querySelectorAll('#pgb :is(.b1, .b2, input, select, textarea)')].some((e) => {
+        const r = e.getBoundingClientRect();
+        return r.width && r.left < a.right + 6 && r.right > a.left - 6 && r.top < a.bottom + 6 && r.bottom > a.top - 6;
+      }),
+    );
+  });
+};
+addEventListener('scroll', ctGo, { passive: true });
+addEventListener('resize', ctGo);
+addEventListener('hashchange', () => setTimeout(ctGo, 300));
+new MutationObserver(ctGo).observe($('pgb'), { childList: true, subtree: true });
+new MutationObserver(ctGo).observe($('ctb'), { attributes: true, attributeFilter: ['hidden'], subtree: true });
 $('cto').onclick = () => {
   const l = $('ctl');
   l.hidden = !l.hidden;
@@ -37621,6 +37674,11 @@ const EN_ = {
 const ENT_ = [
   ["لها نموذج بمكتبتها {}. ما تكتبه هنا شرح إضافي.", "Has a model using its own library, {}. What you write here is extra explanation."],
 ["{} قطعة اختُبرت وتنتظر الاعتماد العلمي", "{} tested parts await approval"],
+["توقف حفظ البيانات. نتائج الطلاب الجديدة قد تضيع إذا نام الخادم", "Saving has stopped. New student results may be lost if the server sleeps"],
+["نزّل نسخة كاملة الآن، ثم افحص رمز GitHub في Render", "Download a full copy now, then check the GitHub token in Render"],
+["آخر حفظ ناجح:", "Last successful save:"],
+["لا يوجد", "None"],
+["السبب:", "Reason:"],
 ["فشل فحص نسخة احتياطية: {}", "Backup check failed: {}"],
 ["ملف واحد فيه القاعدة والصور التي رفعتها ومحركات التصحيح القديمة. هو الذي تحتاجه إذا غيّرت الجهاز أو الاستضافة. {}. نزّله واحفظه خارج هذا الجهاز.", "One file with the database, the images you uploaded and the old marking engines. It is the one you need if you change computer or hosting. {}. Download it and keep it off this computer."],
 ["لها نموذج مكتوب في المختبر ({}). معادلاته في الكود، وهنا تشرحها وتوثق حدودها.", "It has a built-in lab model ({}). Its equations are in the code. Explain them here and record their limits."],
@@ -38316,6 +38374,7 @@ async function sMfa(k) {
 // ---- الإشعارات: حالات قائمة الآن من الخادم. تختفي عندما تُحل، ولا تُحذف بزر
 const NT = {
   block: (x) => 'الامتحان متوقف: ' + x.x,
+  save: () => 'توقف حفظ البيانات. نتائج الطلاب الجديدة قد تضيع إذا نام الخادم',
   stuck: (x) => `${x.n} مشروع تعذر فحصه، ينتظر أستاذًا`,
   appeals: (x) => `${x.n} اعتراض بلا رد`,
   held: (x) => `${x.n} شهادة معلّقة`,
@@ -40294,7 +40353,8 @@ function sHome() {
     ADM.notes = r.notes;
     ADM.at = Date.now();
     noteDot();
-    b.innerHTML = `${spanBar(r)}
+    const sv = r.notes.find((x) => x.k == 'save');
+    b.innerHTML = `${sv ? `<section class="card svx" role="alert"><h2>${NT.save()}</h2><p><span>نزّل نسخة كاملة الآن، ثم افحص رمز GitHub في Render</span></p><p><span>آخر حفظ ناجح: </span>${sv.n ? when(sv.n) : '<span>لا يوجد</span>'}</p><p><span>السبب: </span><bdi>${esc(sv.x)}</bdi></p>${sv.to == 'admin-copies' ? '<a class="b1" href="#admin-copies">النسخ الاحتياطية</a>' : ''}</section>` : ''}${spanBar(r)}
 <div class="kgr">${K('user', 'الطلاب', nf(r.users.n), `${nf(r.users.new)} حساب جديد في المدة`, trend(r.users.new, r.users.was), r.users.line, may('users') ? 'admin-users' : '', 1)}${K('edit', 'أوراق مصححة', nf(r.papers.n), `من ${nf(P.students)} طالب`, trend(r.papers.n, r.papers.was), r.papers.line, may('teach exams') ? 'admin-results' : '', 1)}${K('check', 'نجاح الأوراق', pct(P.papers, r.papers.n), `${nf(P.papers)} ورقة ناجحة من ${nf(r.papers.n)}`, '', P.line, 'admin-reports', 1)}${K('users', 'نجاح الطلاب', pct(P.won, P.students), `${nf(P.won)} نجحوا في مستوى واحد على الأقل، من ${nf(P.students)}`, '', null, 'admin-reports', 1)}${K('award', 'الشهادات السارية', nf(C.live), `${nf(C.new)} صدرت في المدة`, trend(C.new, C.was), C.line, may('exams') ? 'admin-certs' : '', 1)}${K('eye', 'الزوار', nf(r.visits.n), `${nf(r.visits.views)} صفحة`, trend(r.visits.n, r.visits.was), r.visits.line, 'admin-visits', 0)}${K('chat', 'أسئلة المساعد', nf(r.chat.n), 'في المدة', trend(r.chat.n, r.chat.was), r.chat.line, '', 0)}${K('bolt', 'المتصلون الآن', nf(r.online), 'نشاط في آخر 5 دقائق', '', null, '', 3)}</div>
 <div class="hgr"><section class="card w2"><h2>الأوراق المصححة</h2>${cols(r, [['ناجحة', P.line, '--ok'], ['غير ناجحة', r.papers.line.map((v, i) => v - P.line[i]), '--no']], 'الأوراق المصححة في المدة')}</section><section class="card"><h2>يحتاج عملًا</h2>${noteHtml(r.notes)}</section>
 <section class="card w2"><h2>الزوار</h2>${cols(r, [['زائر', r.visits.line, '--gold']], 'الزوار في المدة')}</section><section class="card"><h2>الخادم</h2><dl class="sdl"><dt>يعمل منذ</dt><dd>${up < 60 ? up + ' دقيقة' : up < 2880 ? Math.round(up / 60) + ' ساعة' : Math.round(up / 1440) + ' يومًا'}</dd><dt>الطلبات</dt><dd>${nf(H.requests)}</dd><dt>الأخطاء</dt><dd>${nf(H.errors)}</dd><dt>أبطأ رد</dt><dd>${H.slowest} ث</dd><dt>القاعدة</dt><dd><bdi>${size(H.db)}</bdi></dd><dt>الباقي على القرص</dt><dd><bdi>${size(H.free)}</bdi></dd><dt>آخر نسخة</dt><dd>${when(H.copy)}</dd><dt>ينتظر الفحص</dt><dd>${nf(H.wait)}</dd></dl></section>
